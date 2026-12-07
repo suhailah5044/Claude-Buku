@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:'JBM';src:url(assets/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2');font-weight:500;font-style:normal;}@font-face{font-family:'PJS';src:url(assets/fonts/plus-jakarta-sans-latin-700-normal.woff2) format('woff2');font-weight:700;font-style:normal;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#111}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;color:#fff;font-family:Inter,sans-serif}
+#bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.30) 0%,rgba(0,0,0,.12) 40%,rgba(0,0,0,.18) 100%)}
+#cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+#fx{position:absolute;inset:0;transform-origin:50% 50%}
+#fx video{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;border-radius:inherit}
+#fx{border-radius:0px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.el{position:absolute;inset:0;pointer-events:none;text-shadow:0 2px 16px rgba(0,0,0,.35)}
+
+.b3,.bs,.bu,.bi{position:absolute}
+.mono{font-family:JBM;font-weight:500;font-size:19px;letter-spacing:.08em;opacity:.85}
+.ty{font-family:PJS;font-weight:700;font-size:46px;letter-spacing:-.02em;margin-top:8px;line-height:1.1}
+.cur{display:inline-block;width:3px;height:40px;background:#fff;margin-left:6px;vertical-align:-4px}
+.ur{font-family:JBM;font-weight:500;font-size:25px;line-height:1.55}
+.ur .mk{display:inline-block;width:34px;opacity:.7}
+.ul2{margin-top:8px}
+.sw{opacity:.2}
+.bi{display:flex;align-items:center;gap:26px}
+.ph{flex:none;background-size:cover;background-position:center;outline:1.5px solid rgba(255,255,255,.9);outline-offset:6px}
+.brk{position:absolute;width:44px;height:44px;border:0 solid #fff}
+
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="36.892" data-width="1080" data-height="1920">
+<video id="bg" src="assets/bg.mp4" data-start="0" data-duration="36.892" data-media-start="0" data-track-index="1" class="clip" muted playsinline></video>
+<div id="shade"></div>
+<div id="cam"><div id="fx">
+<video id="ft" src="assets/footage.mp4" data-start="0" data-duration="36.892" data-media-start="0" data-track-index="2" class="clip" muted playsinline></video>
+<div id="brk" style="position:absolute;inset:0;pointer-events:none"><div class="brk" style="left:-22px;top:-22px;border-left-width:5px;border-top-width:5px"></div><div class="brk" style="right:-22px;top:-22px;border-right-width:5px;border-top-width:5px"></div><div class="brk" style="left:-22px;bottom:-22px;border-left-width:5px;border-bottom-width:5px"></div><div class="brk" style="right:-22px;bottom:-22px;border-right-width:5px;border-bottom-width:5px"></div></div>
+</div></div>
+
+<div class="el" id="e0"><div class="b3" style="left:110px;top:165px;width:860px"><div class="mono">[ eksperimen_01 ]</div><div class="ty"><span class="tw" data-txt="sains + komik = seronok"></span><span class="cur"></span></div></div></div>
+<div class="el" id="e1" style="opacity:0"><div class="b3" style="left:110px;top:165px;width:860px"><div class="mono">[ umur ]</div><div class="ty"><span class="tw" data-txt="7+ tahun"></span><span class="cur"></span></div></div></div>
+<div class="el" id="e2" style="opacity:0"><div class="b3" style="left:110px;top:165px;width:860px"><div class="mono">[ format ]</div><div class="ty"><span class="tw" data-txt="Q&amp;A interaktif"></span><span class="cur"></span></div></div></div>
+<div class="el" id="e3" style="opacity:0"><div class="b3" style="left:110px;top:165px;width:860px"><div class="mono">[ visual ]</div><div class="ty"><span class="tw" data-txt="komik berwarna"></span><span class="cur"></span></div></div></div>
+<div class="el" id="e4" style="opacity:0"><div class="bi" style="left:110px;top:175px;width:860px"><div class="ph pv3" style="background-image:url(assets/img/img4997.jpg);width:230px;height:230px"></div><div class="bit"><div class="mono">[ bonus ]</div><div class="ty"><span class="tw" data-txt="AI tips + AI extension"></span><span class="cur"></span></div></div></div></div>
+<div class="el" id="e5" style="opacity:0"><div class="bu uv3" style="left:110px;top:175px;width:860px;text-align:left"><div class="mono">[ hasil_ujikaji ]</div><div class="ul2"><div class="ur" id="ur0"><span class="mk">›</span>fun learning</div><div class="ur" id="ur1"><span class="mk">›</span>boost curiosity</div><div class="ur" id="ur2"><span class="mk">›</span>explore science</div><div class="ur" id="ur3"><span class="mk">›</span>scientific thinking</div></div></div></div>
+<div class="el" id="e6" style="opacity:0"><div class="b3" style="left:110px;top:165px;width:860px"><div class="mono">[ cara guna ]</div><div class="ty"><span class="sw" id="sw0">selak</span> <span class="sw" id="sw1">baca</span> <span class="sw" id="sw2">faham</span></div></div></div>
+<div class="el" id="e7" style="opacity:0"><div class="b3" style="left:110px;top:165px;width:860px"><div class="mono">[ output ]</div><div class="ty"><span class="tw" data-txt="pemikiran saintifik"></span><span class="cur"></span></div></div></div>
+<div class="el" id="e8" style="opacity:0"><div class="b3" style="left:110px;top:165px;width:860px"><div class="mono">[ set ]</div><div class="ty"><span class="tw" data-txt="physics + chemistry"></span><span class="cur"></span></div></div></div>
+<div class="el" id="e9" style="opacity:0"><div class="bi" style="left:110px;top:175px;width:860px"><div class="ph pv3" style="background-image:url(assets/img/img5002.jpg);width:230px;height:230px"></div><div class="bit"><div class="mono">[ 2 books set ]</div><div class="ty"><span class="tw" data-txt="kids 7+"></span><span class="cur"></span></div></div></div></div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+gsap.set("#cam",{x:140.4,y:350,scale:0.74});
+tl.to("#cam",{x:0,y:0,scale:1,duration:.5,ease:"power3.inOut"},5.5);
+tl.to("#cam",{x:140.4,y:350,scale:0.74,duration:.5,ease:"power3.inOut"},7.1);
+tl.to("#cam",{x:0,y:0,scale:1,duration:.5,ease:"power3.inOut"},10.95);
+tl.to("#cam",{x:140.4,y:350,scale:0.74,duration:.5,ease:"power3.inOut"},11.95);
+tl.to("#cam",{x:216.0,y:660,scale:0.6,duration:.5,ease:"power3.inOut"},17.7);
+tl.to("#cam",{x:140.4,y:350,scale:0.74,duration:.5,ease:"power3.inOut"},26.775);
+tl.to("#cam",{x:216.0,y:660,scale:0.6,duration:.5,ease:"power3.inOut"},32.575);
+tl.fromTo("#fx",{scale:1.09,filter:"blur(10px)"},{scale:1,filter:"blur(0px)",duration:.38,ease:"expo.out",immediateRender:false},5.7);
+tl.fromTo("#fx",{scale:1.09,filter:"blur(10px)"},{scale:1,filter:"blur(0px)",duration:.38,ease:"expo.out",immediateRender:false},8.67);
+tl.fromTo("#fx",{scale:1.09,filter:"blur(10px)"},{scale:1,filter:"blur(0px)",duration:.38,ease:"expo.out",immediateRender:false},18.1);
+tl.fromTo("#fx",{scale:1.09,filter:"blur(10px)"},{scale:1,filter:"blur(0px)",duration:.38,ease:"expo.out",immediateRender:false},21.73);
+tl.fromTo("#fx",{scale:1.09,filter:"blur(10px)"},{scale:1,filter:"blur(0px)",duration:.38,ease:"expo.out",immediateRender:false},26.6);
+tl.fromTo("#fx",{scale:1.09,filter:"blur(10px)"},{scale:1,filter:"blur(0px)",duration:.38,ease:"expo.out",immediateRender:false},26.619);
+tl.fromTo("#fx",{scale:1.09,filter:"blur(10px)"},{scale:1,filter:"blur(0px)",duration:.38,ease:"expo.out",immediateRender:false},31.225);
+tl.fromTo("#fx",{scale:1.09,filter:"blur(10px)"},{scale:1,filter:"blur(0px)",duration:.38,ease:"expo.out",immediateRender:false},31.325);
+document.querySelectorAll("#e0 .tw").forEach(el=>el.textContent=el.dataset.txt);
+tl.to("#e0 .ul path",{strokeDashoffset:0,duration:.5,ease:"power2.out"},0.4);
+tl.to("#e0",{opacity:0,duration:.28,ease:"power1.in"},5.17);
+tl.fromTo("#e1",{opacity:0},{opacity:1,duration:.3,ease:"power1.out"},7.6499999999999995);
+(function(){const el=document.querySelector("#e1 .tw"); if(!el) return; const s=el.dataset.txt; const o={n:0};tl.to(o,{n:s.length,duration:0.8999999999999999,ease:"none",onUpdate:()=>{el.textContent=s.slice(0,Math.round(o.n))}},7.6499999999999995);el.textContent="";})();
+tl.fromTo("#e1 .cur",{opacity:1},{opacity:0,duration:.25,repeat:1,yoyo:true,ease:"steps(1)"},7.6499999999999995);
+tl.to("#e1",{opacity:0,duration:.28,ease:"power1.in"},8.34);
+tl.fromTo("#e2",{opacity:0},{opacity:1,duration:.3,ease:"power1.out"},8.85);
+(function(){const el=document.querySelector("#e2 .tw"); if(!el) return; const s=el.dataset.txt; const o={n:0};tl.to(o,{n:s.length,duration:0.8999999999999999,ease:"none",onUpdate:()=>{el.textContent=s.slice(0,Math.round(o.n))}},8.85);el.textContent="";})();
+tl.fromTo("#e2 .cur",{opacity:1},{opacity:0,duration:.25,repeat:4,yoyo:true,ease:"steps(1)"},8.85);
+tl.to("#e2",{opacity:0,duration:.28,ease:"power1.in"},10.62);
+tl.fromTo("#e3",{opacity:0},{opacity:1,duration:.3,ease:"power1.out"},12.5);
+(function(){const el=document.querySelector("#e3 .tw"); if(!el) return; const s=el.dataset.txt; const o={n:0};tl.to(o,{n:s.length,duration:0.8999999999999999,ease:"none",onUpdate:()=>{el.textContent=s.slice(0,Math.round(o.n))}},12.5);el.textContent="";})();
+tl.fromTo("#e3 .cur",{opacity:1},{opacity:0,duration:.25,repeat:10,yoyo:true,ease:"steps(1)"},12.5);
+tl.to("#e3",{opacity:0,duration:.28,ease:"power1.in"},17.32);
+tl.fromTo("#e4",{opacity:0},{opacity:1,duration:.3,ease:"power1.out"},18.25);
+(function(){const el=document.querySelector("#e4 .tw"); if(!el) return; const s=el.dataset.txt; const o={n:0};tl.to(o,{n:s.length,duration:0.8999999999999999,ease:"none",onUpdate:()=>{el.textContent=s.slice(0,Math.round(o.n))}},18.25);el.textContent="";})();
+tl.fromTo("#e4 .cur",{opacity:1},{opacity:0,duration:.25,repeat:7,yoyo:true,ease:"steps(1)"},18.25);
+tl.fromTo("#e4 .ph",{scale:.85,rotation:0},{scale:1,rotation:0,duration:.6,ease:"back.out(1.5)"},18.25);
+tl.to("#e4",{opacity:0,duration:.28,ease:"power1.in"},21.87);
+tl.fromTo("#e5",{opacity:0},{opacity:1,duration:.3,ease:"power1.out"},22.400000000000002);
+(function(){const el=document.querySelector("#e5 .tw"); if(!el) return; const s=el.dataset.txt; const o={n:0};tl.to(o,{n:s.length,duration:0.8999999999999999,ease:"none",onUpdate:()=>{el.textContent=s.slice(0,Math.round(o.n))}},22.400000000000002);el.textContent="";})();
+tl.fromTo("#e5 .cur",{opacity:1},{opacity:0,duration:.25,repeat:8,yoyo:true,ease:"steps(1)"},22.400000000000002);
+tl.to("#e5",{opacity:0,duration:.28,ease:"power1.in"},26.22);
+tl.fromTo("#ur0",{opacity:0,x:-14},{opacity:1,x:0,duration:.4,ease:"power2.out"},22.6);
+tl.fromTo("#ur1",{opacity:0,x:-14},{opacity:1,x:0,duration:.4,ease:"power2.out"},23.3);
+tl.fromTo("#ur2",{opacity:0,x:-14},{opacity:1,x:0,duration:.4,ease:"power2.out"},24.1);
+tl.fromTo("#ur3",{opacity:0,x:-14},{opacity:1,x:0,duration:.4,ease:"power2.out"},24.95);
+gsap.set(".ur",{opacity:0});
+tl.fromTo("#e6",{opacity:0},{opacity:1,duration:.3,ease:"power1.out"},27.325000000000003);
+(function(){const el=document.querySelector("#e6 .tw"); if(!el) return; const s=el.dataset.txt; const o={n:0};tl.to(o,{n:s.length,duration:0.8999999999999999,ease:"none",onUpdate:()=>{el.textContent=s.slice(0,Math.round(o.n))}},27.325000000000003);el.textContent="";})();
+tl.fromTo("#e6 .cur",{opacity:1},{opacity:0,duration:.25,repeat:3,yoyo:true,ease:"steps(1)"},27.325000000000003);
+tl.to("#e6",{opacity:0,duration:.28,ease:"power1.in"},28.976);
+tl.fromTo("#sw0",{opacity:.2},{opacity:1,duration:.22,ease:"power1.out"},27.319);
+tl.fromTo("#sw1",{opacity:.2},{opacity:1,duration:.22,ease:"power1.out"},27.881);
+tl.fromTo("#sw2",{opacity:.2},{opacity:1,duration:.22,ease:"power1.out"},28.444);
+gsap.set(".sw",{opacity:.2});
+tl.fromTo("#e7",{opacity:0},{opacity:1,duration:.3,ease:"power1.out"},29.450000000000003);
+(function(){const el=document.querySelector("#e7 .tw"); if(!el) return; const s=el.dataset.txt; const o={n:0};tl.to(o,{n:s.length,duration:0.8999999999999999,ease:"none",onUpdate:()=>{el.textContent=s.slice(0,Math.round(o.n))}},29.450000000000003);el.textContent="";})();
+tl.fromTo("#e7 .cur",{opacity:1},{opacity:0,duration:.25,repeat:3,yoyo:true,ease:"steps(1)"},29.450000000000003);
+tl.to("#e7",{opacity:0,duration:.28,ease:"power1.in"},30.914);
+tl.fromTo("#e8",{opacity:0},{opacity:1,duration:.3,ease:"power1.out"},31.575000000000003);
+(function(){const el=document.querySelector("#e8 .tw"); if(!el) return; const s=el.dataset.txt; const o={n:0};tl.to(o,{n:s.length,duration:0.8999999999999999,ease:"none",onUpdate:()=>{el.textContent=s.slice(0,Math.round(o.n))}},31.575000000000003);el.textContent="";})();
+tl.fromTo("#e8 .cur",{opacity:1},{opacity:0,duration:.25,repeat:2,yoyo:true,ease:"steps(1)"},31.575000000000003);
+tl.to("#e8",{opacity:0,duration:.28,ease:"power1.in"},32.645);
+tl.fromTo("#e9",{opacity:0},{opacity:1,duration:.3,ease:"power1.out"},33.125);
+(function(){const el=document.querySelector("#e9 .tw"); if(!el) return; const s=el.dataset.txt; const o={n:0};tl.to(o,{n:s.length,duration:0.8999999999999999,ease:"none",onUpdate:()=>{el.textContent=s.slice(0,Math.round(o.n))}},33.125);el.textContent="";})();
+tl.fromTo("#e9 .cur",{opacity:1},{opacity:0,duration:.25,repeat:7,yoyo:true,ease:"steps(1)"},33.125);
+tl.fromTo("#e9 .ph",{scale:.85,rotation:0},{scale:1,rotation:0,duration:.6,ease:"back.out(1.5)"},33.125);
+window.__timelines["main"] = tl;
+</script>
+</body></html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:'Caveat';src:url(assets/fonts/caveat-latin-600-normal.woff2) format('woff2');font-weight:600;font-style:normal;}@font-face{font-family:'Caveat';src:url(assets/fonts/caveat-latin-700-normal.woff2) format('woff2');font-weight:700;font-style:normal;}@font-face{font-family:'Inter';src:url(assets/fonts/inter-latin-500-normal.woff2) format('woff2');font-weight:500;font-style:normal;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#111}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;color:#fff;font-family:Inter,sans-serif}
+#bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.30) 0%,rgba(0,0,0,.12) 40%,rgba(0,0,0,.18) 100%)}
+#cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+#fx{position:absolute;inset:0;transform-origin:50% 50%}
+#fx video{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;border-radius:inherit}
+#fx{box-shadow:0 0 0 23px #fff, 0 30px 60px rgba(0,0,0,.45);border-radius:6px}
+.el{position:absolute;inset:0;pointer-events:none;text-shadow:0 2px 16px rgba(0,0,0,.35)}
+
+.b1,.bs,.bu,.bi{position:absolute}
+.sm{font:500 19px Inter;letter-spacing:.2em;text-transform:uppercase;opacity:.9}
+.hw{font-family:Caveat;font-weight:700;font-size:64px;line-height:1.02;margin-top:2px}
+.ul{display:block;width:62%;height:16px;margin:2px auto 0}
+.ul path{fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:320}
+.ur{font-family:Caveat;font-weight:600;font-size:40px;line-height:1.15}
+.ur .mk{display:inline-block;width:34px;font-weight:700}
+.ul2{display:inline-block;text-align:left;margin-top:6px}
+.bi{display:flex;align-items:center;gap:26px}
+.ph{flex:none;border-radius:4px;background-size:cover;background-position:center;border:8px solid #fff;box-shadow:0 14px 30px rgba(0,0,0,.35);transform:rotate(-3deg)}
+
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="39.667" data-width="1080" data-height="1920">
+<video id="bg" src="assets/bg.mp4" data-start="0" data-duration="39.667" data-media-start="0" data-track-index="1" class="clip" muted playsinline></video>
+<div id="shade"></div>
+<div id="cam"><div id="fx">
+<video id="ft" src="assets/footage.mp4" data-start="0" data-duration="39.667" data-media-start="0" data-track-index="2" class="clip" muted playsinline></video>
+
+</div></div>
+
+<div class="el" id="e0"><div class="b1" style="left:110px;top:165px;width:860px;text-align:center"><div class="sm">Belajar sains,</div><div class="hw"><span class="wr">cara komik!</span></div><svg class="ul" viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M4 12 C 80 4, 160 18, 296 8"/></svg></div></div>
+<div class="el" id="e1" style="opacity:0"><div class="b1" style="left:110px;top:165px;width:860px;text-align:center"><div class="sm">untuk anak</div><div class="hw"><span class="wr">7 tahun +</span></div><svg class="ul" viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M4 12 C 80 4, 160 18, 296 8"/></svg></div></div>
+<div class="el" id="e2" style="opacity:0"><div class="b1" style="left:110px;top:165px;width:860px;text-align:center"><div class="sm">soalan &amp; jawapan</div><div class="hw"><span class="wr">senang faham</span></div><svg class="ul" viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M4 12 C 80 4, 160 18, 296 8"/></svg></div></div>
+<div class="el" id="e3" style="opacity:0"><div class="b1" style="left:110px;top:165px;width:860px;text-align:center"><div class="sm">ilustrasi</div><div class="hw"><span class="wr">warna-warni</span></div><svg class="ul" viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M4 12 C 80 4, 160 18, 296 8"/></svg></div></div>
+<div class="el" id="e4" style="opacity:0"><div class="bi" style="left:110px;top:175px;width:860px"><div class="ph pv1" style="background-image:url(assets/img/img4997.jpg);width:230px;height:230px"></div><div class="bit"><div class="sm">bonus</div><div class="hw" style="font-size:50px">AI Tips</div><div class="sm" style="margin-top:2px">+ penerangan lebih mendalam</div></div></div></div>
+<div class="el" id="e5" style="opacity:0"><div class="bu uv1" style="left:110px;top:175px;width:860px;text-align:center"><div class="hw" style="font-size:52px">kenapa anak suka</div><div class="ul2"><div class="ur" id="ur0"><span class="mk">✓</span>fun Q&amp;A learning</div><div class="ur" id="ur1"><span class="mk">✓</span>colourful illustrations</div><div class="ur" id="ur2"><span class="mk">✓</span>AI tips &amp; extensions</div><div class="ur" id="ur3"><span class="mk">✓</span>boost curiosity</div></div></div></div>
+<div class="el" id="e6" style="opacity:0"><div class="bs" style="left:110px;top:185px;width:860px;text-align:center"><div class="hw"><span class="sw" id="sw0">selak</span>&nbsp; <span class="sw" id="sw1">baca</span>&nbsp; <span class="sw" id="sw2">faham!</span></div></div></div>
+<div class="el" id="e7" style="opacity:0"><div class="b1" style="left:110px;top:165px;width:860px;text-align:center"><div class="sm">bina</div><div class="hw"><span class="wr">pemikiran saintifik</span></div><svg class="ul" viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M4 12 C 80 4, 160 18, 296 8"/></svg></div></div>
+<div class="el" id="e8" style="opacity:0"><div class="b1" style="left:110px;top:165px;width:860px;text-align:center"><div class="sm">2 buku</div><div class="hw"><span class="wr">Physics + Chemistry</span></div><svg class="ul" viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M4 12 C 80 4, 160 18, 296 8"/></svg></div></div>
+<div class="el" id="e9" style="opacity:0"><div class="bi" style="left:110px;top:175px;width:860px"><div class="ph pv1" style="background-image:url(assets/img/img5002.jpg);width:230px;height:230px"></div><div class="bit"><div class="sm">Set 2 buku</div><div class="hw" style="font-size:50px">7 tahun ke atas</div></div></div></div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+gsap.set("#cam",{x:162.0,y:360,scale:0.7});
+tl.to("#cam",{x:237.6,y:690,scale:0.56,duration:.5,ease:"power3.inOut"},17.7);
+tl.to("#cam",{x:162.0,y:360,scale:0.7,duration:.5,ease:"power3.inOut"},27.15);
+tl.to("#cam",{x:237.6,y:690,scale:0.56,duration:.5,ease:"power3.inOut"},35.35);
+tl.fromTo("#fx",{y:-90,rotation:2.4,opacity:.0},{y:0,rotation:0.80,opacity:1,duration:.42,ease:"back.out(1.4)",immediateRender:false},5.7);
+tl.fromTo("#fx",{y:-90,rotation:-2,opacity:.0},{y:0,rotation:-0.67,opacity:1,duration:.42,ease:"back.out(1.4)",immediateRender:false},8.67);
+tl.fromTo("#fx",{y:-90,rotation:3.4,opacity:.0},{y:0,rotation:1.13,opacity:1,duration:.42,ease:"back.out(1.4)",immediateRender:false},18.1);
+tl.fromTo("#fx",{y:-90,rotation:-3.2,opacity:.0},{y:0,rotation:-1.07,opacity:1,duration:.42,ease:"back.out(1.4)",immediateRender:false},21.73);
+tl.fromTo("#fx",{y:-90,rotation:-3.2,opacity:.0},{y:0,rotation:-1.07,opacity:1,duration:.42,ease:"back.out(1.4)",immediateRender:false},26.63);
+tl.fromTo("#fx",{y:-90,rotation:-3.2,opacity:.0},{y:0,rotation:-1.07,opacity:1,duration:.42,ease:"back.out(1.4)",immediateRender:false},34.1);
+gsap.set("#fx",{rotation:-1.2});
+document.querySelectorAll("#e0 .tw").forEach(el=>el.textContent=el.dataset.txt);
+tl.to("#e0 .ul path",{strokeDashoffset:0,duration:.5,ease:"power2.out"},0.4);
+tl.to("#e0",{opacity:0,duration:.28,ease:"power1.in"},5.17);
+tl.fromTo("#e1",{opacity:0},{opacity:1,duration:.3,ease:"power1.out"},7.6499999999999995);
+tl.fromTo("#e1 .hw, #e1 .bit",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:.7,ease:"power1.inOut"},7.6499999999999995);
+tl.to("#e1 .ul path",{strokeDashoffset:0,duration:.45,ease:"power2.out"},8.25);
+tl.to("#e1",{opacity:0,duration:.28,ease:"power1.in"},8.34);
+tl.fromTo("#e2",{opacity:0},{opacity:1,duration:.3,ease:"power1.out"},8.85);
+tl.fromTo("#e2 .hw, #e2 .bit",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:.7,ease:"power1.inOut"},8.85);
+tl.to("#e2 .ul path",{strokeDashoffset:0,duration:.45,ease:"power2.out"},9.45);
+tl.to("#e2",{opacity:0,duration:.28,ease:"power1.in"},10.62);
+tl.fromTo("#e3",{opacity:0},{opacity:1,duration:.3,ease:"power1.out"},12.5);
+tl.fromTo("#e3 .hw, #e3 .bit",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:.7,ease:"power1.inOut"},12.5);
+tl.to("#e3 .ul path",{strokeDashoffset:0,duration:.45,ease:"power2.out"},13.1);
+tl.to("#e3",{opacity:0,duration:.28,ease:"power1.in"},17.32);
+tl.fromTo("#e4",{opacity:0},{opacity:1,duration:.3,ease:"power1.out"},18.25);
+tl.fromTo("#e4 .hw, #e4 .bit",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:.7,ease:"power1.inOut"},18.25);
+tl.to("#e4 .ul path",{strokeDashoffset:0,duration:.45,ease:"power2.out"},18.85);
+tl.fromTo("#e4 .ph",{scale:.85,rotation:-8},{scale:1,rotation:-3,duration:.6,ease:"back.out(1.5)"},18.25);
+tl.to("#e4",{opacity:0,duration:.28,ease:"power1.in"},21.87);
+tl.fromTo("#e5",{opacity:0},{opacity:1,duration:.3,ease:"power1.out"},22.400000000000002);
+tl.fromTo("#e5 .hw, #e5 .bit",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:.7,ease:"power1.inOut"},22.400000000000002);
+tl.to("#e5 .ul path",{strokeDashoffset:0,duration:.45,ease:"power2.out"},23.000000000000004);
+tl.to("#e5",{opacity:0,duration:.28,ease:"power1.in"},26.22);
+tl.fromTo("#ur0",{opacity:0,x:-14},{opacity:1,x:0,duration:.4,ease:"power2.out"},22.6);
+tl.fromTo("#ur1",{opacity:0,x:-14},{opacity:1,x:0,duration:.4,ease:"power2.out"},23.3);
+tl.fromTo("#ur2",{opacity:0,x:-14},{opacity:1,x:0,duration:.4,ease:"power2.out"},24.1);
+tl.fromTo("#ur3",{opacity:0,x:-14},{opacity:1,x:0,duration:.4,ease:"power2.out"},24.95);
+gsap.set(".ur",{opacity:0});
+tl.fromTo("#e6",{opacity:0},{opacity:1,duration:.3,ease:"power1.out"},27.700000000000003);
+tl.fromTo("#e6 .hw, #e6 .bit",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:.7,ease:"power1.inOut"},27.700000000000003);
+tl.to("#e6 .ul path",{strokeDashoffset:0,duration:.45,ease:"power2.out"},28.300000000000004);
+tl.to("#e6",{opacity:0,duration:.28,ease:"power1.in"},30.57);
+tl.fromTo("#sw0",{opacity:.2},{opacity:1,duration:.22,ease:"power1.out"},27.75);
+tl.fromTo("#sw1",{opacity:.2},{opacity:1,duration:.22,ease:"power1.out"},28.65);
+tl.fromTo("#sw2",{opacity:.2},{opacity:1,duration:.22,ease:"power1.out"},29.55);
+gsap.set(".sw",{opacity:.2});
+tl.fromTo("#e7",{opacity:0},{opacity:1,duration:.3,ease:"power1.out"},31.1);
+tl.fromTo("#e7 .hw, #e7 .bit",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:.7,ease:"power1.inOut"},31.1);
+tl.to("#e7 .ul path",{strokeDashoffset:0,duration:.45,ease:"power2.out"},31.700000000000003);
+tl.to("#e7",{opacity:0,duration:.28,ease:"power1.in"},33.67);
+tl.fromTo("#e8",{opacity:0},{opacity:1,duration:.3,ease:"power1.out"},34.35);
+tl.fromTo("#e8 .hw, #e8 .bit",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:.7,ease:"power1.inOut"},34.35);
+tl.to("#e8 .ul path",{strokeDashoffset:0,duration:.45,ease:"power2.out"},34.95);
+tl.to("#e8",{opacity:0,duration:.28,ease:"power1.in"},35.42);
+tl.fromTo("#e9",{opacity:0},{opacity:1,duration:.3,ease:"power1.out"},35.9);
+tl.fromTo("#e9 .hw, #e9 .bit",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:.7,ease:"power1.inOut"},35.9);
+tl.to("#e9 .ul path",{strokeDashoffset:0,duration:.45,ease:"power2.out"},36.5);
+tl.fromTo("#e9 .ph",{scale:.85,rotation:-8},{scale:1,rotation:-3,duration:.6,ease:"back.out(1.5)"},35.9);
+window.__timelines["main"] = tl;
+</script>
+</body></html>

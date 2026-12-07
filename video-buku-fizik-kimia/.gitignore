@@ -2,3 +2,6 @@
 .media/
 assets/footage.mp4
 renders/
+variants/*/assets/footage.mp4
+variants/*/assets/bg.mp4
+variants/*/.hyperframes/
