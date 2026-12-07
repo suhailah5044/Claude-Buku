@@ -17,7 +17,8 @@ ln = (f"loudnorm=I=-11:TP=-1.5:LRA=7:linear=true:measured_I={m['input_i']}:measu
 pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", raw, "-af", af + "," + ln, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
 voice = np.frombuffer(pcm, np.float32)
 mix = np.zeros(int(vdur * SR), np.float32); n = min(len(voice), len(mix)); mix[:n] = voice[:n]
-mix += make_track(json.load(open(f"{PROJ}/sfx.json")), vdur)[:len(mix)]
+SFXJ = sys.argv[4] if len(sys.argv) > 4 else f"{PROJ}/sfx.json"
+mix += make_track(json.load(open(SFXJ)), vdur)[:len(mix)]
 tmp = tempfile.NamedTemporaryFile(suffix=".wav", delete=False).name
 w = wave.open(tmp, "w"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
 w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()

@@ -155,34 +155,35 @@ def text_html(v, k, T, region):
                 "v3": f'<div class="mono">[ {esc(T["usp_h"])} ]</div>', "v4": f'<span class="pill">{esc(T["usp_h"])}</span>',
                 "v5": f'<div class="kick">{esc(T["usp_h"])}</div>'}[v]
         al = "center" if v in ("v1", "v4", "v5") else "left"
-        return f'<div class="bu u{v}" style="left:{x0}px;top:{y0}px;width:{ww}px;text-align:{al}">{head}<div class="ul2">{rows}</div></div>'
+        return (f'<div class="bu u{v}" style="left:{x0}px;top:{y0}px;width:{ww}px;height:{y1-y0}px;text-align:{al};display:flex;flex-direction:column;justify-content:center;'
+                f'align-items:{"center" if al=="center" else "flex-start"}"><div>{head}</div><div class="ul2">{rows}</div></div>')
     if k in ("ai", "end"):
         img = "img4997" if k == "ai" else "img5002"
         a, b = t
-        side = 230
+        side = 300
         ph = f'<div class="ph p{v}" style="background-image:url(assets/img/{img}.jpg);width:{side}px;height:{side}px"></div>'
         # gambar kiri + teks kanan dalam ruang atas
         if v == "v3":
             tx = f'<div class="mono">[ {esc(a)} ]</div><div class="ty"><span class="tw" data-txt="{esc(b)}"></span><span class="cur"></span></div>'
         elif v == "v1":
-            tx = f'<div class="sm">{esc(a if k=="end" else "bonus")}</div><div class="hw" style="font-size:50px">{esc(b if k=="end" else a)}</div>' + ("" if k == "end" else f'<div class="sm" style="margin-top:2px">{esc(b)}</div>')
+            tx = f'<div class="sm">{esc(a if k=="end" else "bonus")}</div><div class="hw" style="font-size:58px">{esc(b if k=="end" else a)}</div>' + ("" if k == "end" else f'<div class="sm" style="margin-top:2px">{esc(b)}</div>')
         elif v == "v2":
             tx = f'<div class="cap2"><span class="ln"></span>{esc(a)}</div><div class="ser" style="font-size:40px">{esc(b)}</div>'
         elif v == "v4":
             tx = f'<span class="pill">{esc(a)}</span><div class="tt4" style="font-size:38px">{esc(b)}</div>'
         else:
             tx = f'<div class="kick">{esc(a)}</div><div class="pf" style="font-size:44px">{esc(b)}</div>'
-        return (f'<div class="bi" style="left:{x0}px;top:{y0}px;width:{ww}px">{ph}<div class="bit">{tx}</div></div>')
+        return (f'<div class="bi" style="left:{x0}px;top:{y0}px;width:{ww}px;height:{y1-y0}px;justify-content:center">{ph}<div class="bit">{tx}</div></div>')
     return ""
 
 CSS = {
  "v1": """
 .b1,.bs,.bu,.bi{position:absolute}
-.sm{font:500 19px Inter;letter-spacing:.2em;text-transform:uppercase;opacity:.9}
-.hw{font-family:Caveat;font-weight:700;font-size:64px;line-height:1.02;margin-top:2px}
+.sm{font:500 21px Inter;letter-spacing:.2em;text-transform:uppercase;opacity:.9}
+.hw{font-family:Caveat;font-weight:700;font-size:70px;line-height:1.02;margin-top:2px}
 .ul{display:block;width:62%;height:16px;margin:2px auto 0}
 .ul path{fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:320}
-.ur{font-family:Caveat;font-weight:600;font-size:40px;line-height:1.15}
+.ur{font-family:Caveat;font-weight:600;font-size:46px;line-height:1.12}
 .ur .mk{display:inline-block;width:34px;font-weight:700}
 .ul2{display:inline-block;text-align:left;margin-top:6px}
 .bi{display:flex;align-items:center;gap:26px}
@@ -203,10 +204,10 @@ CSS = {
 """,
  "v3": """
 .b3,.bs,.bu,.bi{position:absolute}
-.mono{font-family:JBM;font-weight:500;font-size:19px;letter-spacing:.08em;opacity:.85}
-.ty{font-family:PJS;font-weight:700;font-size:46px;letter-spacing:-.02em;margin-top:8px;line-height:1.1}
-.cur{display:inline-block;width:3px;height:40px;background:#fff;margin-left:6px;vertical-align:-4px}
-.ur{font-family:JBM;font-weight:500;font-size:25px;line-height:1.55}
+.mono{font-family:JBM;font-weight:500;font-size:21px;letter-spacing:.08em;opacity:.85}
+.ty{font-family:PJS;font-weight:700;font-size:54px;letter-spacing:-.02em;margin-top:8px;line-height:1.1}
+.cur{display:inline-block;width:3px;height:46px;background:#fff;margin-left:6px;vertical-align:-4px}
+.ur{font-family:JBM;font-weight:500;font-size:30px;line-height:1.5}
 .ur .mk{display:inline-block;width:34px;opacity:.7}
 .ul2{margin-top:8px}
 .sw{opacity:.2}
@@ -227,10 +228,10 @@ CSS = {
 """,
  "v5": """
 .b5,.bs,.bu,.bi{position:absolute}
-.kick{font:500 16px Inter;letter-spacing:.42em;text-transform:uppercase;opacity:.9}
-.pf{font-family:Playfair;font-style:italic;font-weight:500;font-size:54px;line-height:1.05;margin-top:10px}
+.kick{font:500 18px Inter;letter-spacing:.42em;text-transform:uppercase;opacity:.9}
+.pf{font-family:Playfair;font-style:italic;font-weight:500;font-size:60px;line-height:1.05;margin-top:10px}
 .rule{width:70px;height:1.5px;background:#fff;margin:16px auto 0}
-.ur{font-family:Playfair;font-weight:400;font-size:31px;line-height:1.35}
+.ur{font-family:Playfair;font-weight:400;font-size:38px;line-height:1.32}
 .ur .mk{display:inline-block;width:44px;font:500 15px Inter;letter-spacing:.12em;opacity:.8;vertical-align:4px}
 .ul2{display:inline-block;text-align:left;margin-top:10px}
 .bi{display:flex;align-items:center;gap:28px}
@@ -262,7 +263,9 @@ def build(v):
             e2 = round(seg[3] + (seg[1] - seg[0]) / seg[2], 3) if seg else None
         if e2 is None or e2 - s2 < 0.9: continue
         beats.append(dict(k=k, s=s2, e=min(e2, DUR), lay=lay))
-    cuts = sorted(set([round(o[3], 3) for o in outs[1:]] + [x for x in (m(c) for c in CUTS) if x is not None]))
+    cuts = []
+    for c in sorted(set([round(o[3], 3) for o in outs[1:]] + [x for x in (m(c) for c in CUTS) if x is not None])):
+        if not cuts or c - cuts[-1] > 0.5: cuts.append(c)   # buang cut berganda (sambungan potongan ~ cut asal)
 
     # --- geometri bingkai
     def geo(mode):
@@ -344,7 +347,7 @@ def build(v):
         elif a == "soft":
             js.append(f'tl.fromTo("#{eid} > div",{{y:18,filter:"blur(6px)"}},{{y:0,filter:"blur(0px)",duration:.55,ease:"power2.out"}},{ts});')
         else:
-            js.append(f'tl.fromTo("#{eid} .pf, #{eid} .kick",{{letterSpacing:"0.6em",opacity:0}},{{letterSpacing:(i,el)=>el.classList.contains("kick")?"0.42em":"0em",opacity:1,duration:.7,ease:"power3.out",stagger:.08}},{ts});')
+            js.append(f'tl.fromTo("#{eid} .pf, #{eid} .kick",{{scaleX:1.18,opacity:0,filter:"blur(6px)"}},{{scaleX:1,opacity:1,filter:"blur(0px)",duration:.7,ease:"power3.out",stagger:.1}},{ts});')
             js.append(f'tl.fromTo("#{eid} .rule",{{scaleX:0}},{{scaleX:1,duration:.5,ease:"power2.out"}},{ts+0.3});')
         if k in ("ai", "end"):
             js.append(f'tl.fromTo("#{eid} .ph",{{scale:.85,rotation:{-8 if v=="v1" else 0}}},{{scale:1,rotation:{-3 if v=="v1" else 0},duration:.6,ease:"back.out(1.5)"}},{ts});')

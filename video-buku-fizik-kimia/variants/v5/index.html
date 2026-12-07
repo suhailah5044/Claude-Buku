@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:'Playfair';src:url(assets/fonts/playfair-display-latin-500-italic.woff2) format('woff2');font-weight:500;font-style:italic;}@font-face{font-family:'Playfair';src:url(assets/fonts/playfair-display-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;}@font-face{font-family:'Inter';src:url(assets/fonts/inter-latin-500-normal.woff2) format('woff2');font-weight:500;font-style:normal;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#111}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;color:#fff;font-family:Inter,sans-serif}
+#bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.30) 0%,rgba(0,0,0,.12) 40%,rgba(0,0,0,.18) 100%)}
+#cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+#fx{position:absolute;inset:0;transform-origin:50% 50%}
+#fx video{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;border-radius:inherit}
+#fx{box-shadow:0 30px 60px rgba(0,0,0,.45)}#fx::after{content:'';position:absolute;inset:-34px;border:3px solid #fff;pointer-events:none}
+.el{position:absolute;inset:0;pointer-events:none;text-shadow:0 2px 16px rgba(0,0,0,.35)}
+
+.b5,.bs,.bu,.bi{position:absolute}
+.kick{font:500 18px Inter;letter-spacing:.42em;text-transform:uppercase;opacity:.9}
+.pf{font-family:Playfair;font-style:italic;font-weight:500;font-size:60px;line-height:1.05;margin-top:10px}
+.rule{width:70px;height:1.5px;background:#fff;margin:16px auto 0}
+.ur{font-family:Playfair;font-weight:400;font-size:38px;line-height:1.32}
+.ur .mk{display:inline-block;width:44px;font:500 15px Inter;letter-spacing:.12em;opacity:.8;vertical-align:4px}
+.ul2{display:inline-block;text-align:left;margin-top:10px}
+.bi{display:flex;align-items:center;gap:28px}
+.ph{flex:none;background-size:cover;background-position:center;outline:1.5px solid #fff;outline-offset:8px}
+
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="28.497" data-width="1080" data-height="1920">
+<video id="bg" src="assets/bg.mp4" data-start="0" data-duration="28.497" data-media-start="0" data-track-index="1" class="clip" muted playsinline></video>
+<div id="shade"></div>
+<div id="cam"><div id="fx">
+<video id="ft" src="assets/footage.mp4" data-start="0" data-duration="28.497" data-media-start="0" data-track-index="2" class="clip" muted playsinline></video>
+
+</div></div>
+
+<div class="el" id="e0"><div class="b5" style="left:110px;top:165px;width:860px;text-align:center"><div class="kick">Vol. 01 — Set Buku Sains</div><div class="pf">Science, made fun.</div><div class="rule"></div></div></div>
+<div class="el" id="e1" style="opacity:0"><div class="b5" style="left:110px;top:165px;width:860px;text-align:center"><div class="kick">Edisi kanak-kanak</div><div class="pf">7 tahun ke atas</div><div class="rule"></div></div></div>
+<div class="el" id="e2" style="opacity:0"><div class="b5" style="left:110px;top:165px;width:860px;text-align:center"><div class="kick">No. 01</div><div class="pf">Q&amp;A yang interaktif</div><div class="rule"></div></div></div>
+<div class="el" id="e3" style="opacity:0"><div class="b5" style="left:110px;top:165px;width:860px;text-align:center"><div class="kick">No. 02</div><div class="pf">Sains dalam bentuk komik</div><div class="rule"></div></div></div>
+<div class="el" id="e4" style="opacity:0"><div class="bi" style="left:110px;top:175px;width:860px;height:485px;justify-content:center"><div class="ph pv5" style="background-image:url(assets/img/img4997.jpg);width:300px;height:300px"></div><div class="bit"><div class="kick">No. 03</div><div class="pf" style="font-size:44px">AI tips &amp; extensions</div></div></div></div>
+<div class="el" id="e5" style="opacity:0"><div class="bu uv5" style="left:110px;top:175px;width:860px;height:485px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center"><div><div class="kick">Dalam set ini</div></div><div class="ul2"><div class="ur" id="ur0"><span class="mk">01</span>Ilustrasi berwarna-warni</div><div class="ur" id="ur1"><span class="mk">02</span>Fun learning</div><div class="ur" id="ur2"><span class="mk">03</span>Boost curiosity</div><div class="ur" id="ur3"><span class="mk">04</span>Scientific thinking</div></div></div></div>
+<div class="el" id="e6" style="opacity:0"><div class="bs" style="left:110px;top:185px;width:860px;text-align:center"><div class="pf"><span class="sw" id="sw0">selak</span>&nbsp; <span class="sw" id="sw1">baca</span>&nbsp; <span class="sw" id="sw2">faham</span></div></div></div>
+<div class="el" id="e7" style="opacity:0"><div class="b5" style="left:110px;top:165px;width:860px;text-align:center"><div class="kick">Physics + Chemistry</div><div class="pf">2 books set.</div><div class="rule"></div></div></div>
+<div class="el" id="e8" style="opacity:0"><div class="bi" style="left:110px;top:175px;width:860px;height:485px;justify-content:center"><div class="ph pv5" style="background-image:url(assets/img/img5002.jpg);width:300px;height:300px"></div><div class="bit"><div class="kick">Set 2 buku</div><div class="pf" style="font-size:44px">Kids 7+</div></div></div></div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+gsap.set("#cam",{x:162.0,y:370,scale:0.7});
+tl.to("#cam",{x:237.6,y:700,scale:0.56,duration:.5,ease:"power3.inOut"},13.08);
+tl.to("#cam",{x:162.0,y:370,scale:0.7,duration:.5,ease:"power3.inOut"},19.63);
+tl.to("#cam",{x:237.6,y:700,scale:0.56,duration:.5,ease:"power3.inOut"},24.18);
+tl.fromTo("#fx",{x:-260,skewX:4,opacity:.3},{x:0,skewX:0,opacity:1,duration:.42,ease:"power3.out",immediateRender:false},5.7);
+tl.fromTo("#fx",{x:260,skewX:-4,opacity:.3},{x:0,skewX:0,opacity:1,duration:.42,ease:"power3.out",immediateRender:false},8.65);
+tl.fromTo("#fx",{x:-260,skewX:4,opacity:.3},{x:0,skewX:0,opacity:1,duration:.42,ease:"power3.out",immediateRender:false},10.88);
+tl.fromTo("#fx",{x:260,skewX:-4,opacity:.3},{x:0,skewX:0,opacity:1,duration:.42,ease:"power3.out",immediateRender:false},13.48);
+tl.fromTo("#fx",{x:260,skewX:-4,opacity:.3},{x:0,skewX:0,opacity:1,duration:.42,ease:"power3.out",immediateRender:false},16.18);
+tl.fromTo("#fx",{x:260,skewX:-4,opacity:.3},{x:0,skewX:0,opacity:1,duration:.42,ease:"power3.out",immediateRender:false},19.78);
+tl.fromTo("#fx",{x:-260,skewX:4,opacity:.3},{x:0,skewX:0,opacity:1,duration:.42,ease:"power3.out",immediateRender:false},22.88);
+document.querySelectorAll("#e0 .tw").forEach(el=>el.textContent=el.dataset.txt);
+tl.to("#e0 .ul path",{strokeDashoffset:0,duration:.5,ease:"power2.out"},0.4);
+tl.to("#e0",{opacity:0,duration:.28,ease:"power1.in"},5.17);
+tl.fromTo("#e1",{opacity:0},{opacity:1,duration:.3,ease:"power1.out"},7.6499999999999995);
+tl.fromTo("#e1 .pf, #e1 .kick",{scaleX:1.18,opacity:0,filter:"blur(6px)"},{scaleX:1,opacity:1,filter:"blur(0px)",duration:.7,ease:"power3.out",stagger:.1},7.6499999999999995);
+tl.fromTo("#e1 .rule",{scaleX:0},{scaleX:1,duration:.5,ease:"power2.out"},7.949999999999999);
+tl.to("#e1",{opacity:0,duration:.28,ease:"power1.in"},8.34);
+tl.fromTo("#e2",{opacity:0},{opacity:1,duration:.3,ease:"power1.out"},8.83);
+tl.fromTo("#e2 .pf, #e2 .kick",{scaleX:1.18,opacity:0,filter:"blur(6px)"},{scaleX:1,opacity:1,filter:"blur(0px)",duration:.7,ease:"power3.out",stagger:.1},8.83);
+tl.fromTo("#e2 .rule",{scaleX:0},{scaleX:1,duration:.5,ease:"power2.out"},9.13);
+tl.to("#e2",{opacity:0,duration:.28,ease:"power1.in"},10.6);
+tl.fromTo("#e3",{opacity:0},{opacity:1,duration:.3,ease:"power1.out"},10.98);
+tl.fromTo("#e3 .pf, #e3 .kick",{scaleX:1.18,opacity:0,filter:"blur(6px)"},{scaleX:1,opacity:1,filter:"blur(0px)",duration:.7,ease:"power3.out",stagger:.1},10.98);
+tl.fromTo("#e3 .rule",{scaleX:0},{scaleX:1,duration:.5,ease:"power2.out"},11.280000000000001);
+tl.to("#e3",{opacity:0,duration:.28,ease:"power1.in"},13.2);
+tl.fromTo("#e4",{opacity:0},{opacity:1,duration:.3,ease:"power1.out"},13.629999999999999);
+tl.fromTo("#e4 .pf, #e4 .kick",{scaleX:1.18,opacity:0,filter:"blur(6px)"},{scaleX:1,opacity:1,filter:"blur(0px)",duration:.7,ease:"power3.out",stagger:.1},13.629999999999999);
+tl.fromTo("#e4 .rule",{scaleX:0},{scaleX:1,duration:.5,ease:"power2.out"},13.93);
+tl.fromTo("#e4 .ph",{scale:.85,rotation:0},{scale:1,rotation:0,duration:.6,ease:"back.out(1.5)"},13.629999999999999);
+tl.to("#e4",{opacity:0,duration:.28,ease:"power1.in"},16.45);
+tl.fromTo("#e5",{opacity:0},{opacity:1,duration:.3,ease:"power1.out"},16.98);
+tl.fromTo("#e5 .pf, #e5 .kick",{scaleX:1.18,opacity:0,filter:"blur(6px)"},{scaleX:1,opacity:1,filter:"blur(0px)",duration:.7,ease:"power3.out",stagger:.1},16.98);
+tl.fromTo("#e5 .rule",{scaleX:0},{scaleX:1,duration:.5,ease:"power2.out"},17.28);
+tl.to("#e5",{opacity:0,duration:.28,ease:"power1.in"},19.5);
+tl.fromTo("#ur0",{opacity:0,x:-14},{opacity:1,x:0,duration:.4,ease:"power2.out"},17.18);
+tl.fromTo("#ur1",{opacity:0,x:-14},{opacity:1,x:0,duration:.4,ease:"power2.out"},17.88);
+tl.fromTo("#ur2",{opacity:0,x:-14},{opacity:1,x:0,duration:.4,ease:"power2.out"},18.68);
+tl.fromTo("#ur3",{opacity:0,x:-14},{opacity:1,x:0,duration:.4,ease:"power2.out"},19.53);
+gsap.set(".ur",{opacity:0});
+tl.fromTo("#e6",{opacity:0},{opacity:1,duration:.3,ease:"power1.out"},20.18);
+tl.fromTo("#e6 .pf, #e6 .kick",{scaleX:1.18,opacity:0,filter:"blur(6px)"},{scaleX:1,opacity:1,filter:"blur(0px)",duration:.7,ease:"power3.out",stagger:.1},20.18);
+tl.fromTo("#e6 .rule",{scaleX:0},{scaleX:1,duration:.5,ease:"power2.out"},20.48);
+tl.to("#e6",{opacity:0,duration:.28,ease:"power1.in"},22.6);
+tl.fromTo("#sw0",{opacity:.2},{opacity:1,duration:.22,ease:"power1.out"},20.23);
+tl.fromTo("#sw1",{opacity:.2},{opacity:1,duration:.22,ease:"power1.out"},21.13);
+tl.fromTo("#sw2",{opacity:.2},{opacity:1,duration:.22,ease:"power1.out"},22.03);
+gsap.set(".sw",{opacity:.2});
+tl.fromTo("#e7",{opacity:0},{opacity:1,duration:.3,ease:"power1.out"},23.18);
+tl.fromTo("#e7 .pf, #e7 .kick",{scaleX:1.18,opacity:0,filter:"blur(6px)"},{scaleX:1,opacity:1,filter:"blur(0px)",duration:.7,ease:"power3.out",stagger:.1},23.18);
+tl.fromTo("#e7 .rule",{scaleX:0},{scaleX:1,duration:.5,ease:"power2.out"},23.48);
+tl.to("#e7",{opacity:0,duration:.28,ease:"power1.in"},24.25);
+tl.fromTo("#e8",{opacity:0},{opacity:1,duration:.3,ease:"power1.out"},24.73);
+tl.fromTo("#e8 .pf, #e8 .kick",{scaleX:1.18,opacity:0,filter:"blur(6px)"},{scaleX:1,opacity:1,filter:"blur(0px)",duration:.7,ease:"power3.out",stagger:.1},24.73);
+tl.fromTo("#e8 .rule",{scaleX:0},{scaleX:1,duration:.5,ease:"power2.out"},25.03);
+tl.fromTo("#e8 .ph",{scale:.85,rotation:0},{scale:1,rotation:0,duration:.6,ease:"back.out(1.5)"},24.73);
+window.__timelines["main"] = tl;
+</script>
+</body></html>
