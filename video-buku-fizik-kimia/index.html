@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:'PJS';src:url(assets/fonts/plus-jakarta-sans-latin-700-normal.woff2) format('woff2');font-weight:700;}@font-face{font-family:'PJS';src:url(assets/fonts/plus-jakarta-sans-latin-800-normal.woff2) format('woff2');font-weight:800;}@font-face{font-family:'Inter';src:url(assets/fonts/inter-latin-500-normal.woff2) format('woff2');font-weight:500;}@font-face{font-family:'Inter';src:url(assets/fonts/inter-latin-600-normal.woff2) format('woff2');font-weight:600;}
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; color:#fff; font-family:'Inter',sans-serif; }
+#pun, #cam { position:absolute; inset:0; transform-origin:50% 50%; }
+#cam video { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+.el { position:absolute; inset:0; z-index:20; pointer-events:none; }
+.box { position:absolute; background:rgba(25,25,28,.26); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  border:1.5px solid rgba(255,255,255,.28); border-radius:26px; padding:22px 30px 24px;
+  text-shadow:0 2px 14px rgba(0,0,0,.35); }
+.eb { font:600 22px 'Inter'; letter-spacing:.3em; text-transform:uppercase; opacity:.92; }
+.eb.sm { font-size:19px; }
+.tt { font-family:'PJS'; font-weight:700; letter-spacing:-.025em; line-height:1.05; }
+.row { display:flex; align-items:center; gap:16px; margin-top:12px; font:600 30px 'Inter'; white-space:nowrap; }
+.card { position:absolute; width:380px; }
+.ph { width:380px; height:380px; border-radius:22px; background-size:cover; background-position:center;
+  border:3px solid rgba(255,255,255,.85); box-shadow:0 18px 40px rgba(0,0,0,.35); }
+.ph.sq { width:240px; height:240px; margin:0 auto; }
+.box.cap { position:relative; margin-top:14px; padding:14px 20px; border-radius:18px; font:500 24px 'Inter'; line-height:1.35; }
+.box.cap b { font:600 28px 'Inter'; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="39.65" data-width="1080" data-height="1920">
+<div id="pun"><div id="cam">
+<video id="ft" src="assets/footage.mp4" data-start="0" data-duration="39.65" data-media-start="0" data-track-index="1" class="clip" muted playsinline></video>
+</div></div>
+<div class="el" id="hook"><div class="box" style="left:120px;top:280px"><div class="eb">AI Comic Lab &middot; Fizik &amp; Kimia</div><div class="tt" style="font-size:78px;margin-top:12px">sains dalam<br>bentuk komik.</div></div></div>
+<div class="el" id="age" style="opacity:0"><div class="box" style="left:150px;top:1060px"><div class="eb sm">Suitable for kids</div><div class="tt" style="font-size:76px">7 tahun+</div></div></div>
+<div class="el" id="qa" style="opacity:0"><div class="box" style="left:430px;top:300px"><div class="eb sm">Fun Q&amp;A learning</div><div class="tt" style="font-size:58px">soalan &amp; jawapan<br>mudah faham.</div></div></div>
+<div class="el" id="komik" style="opacity:0"><div class="box" style="left:130px;top:1130px"><div class="eb sm">Belajar sains</div><div class="tt" style="font-size:60px">cara komik.</div></div></div>
+<div class="el" id="ai" style="opacity:0"><div class="card" style="left:560px;top:1000px"><div class="ph" style="background-image:url(assets/img/img4997.jpg)"></div><div class="box cap"><b>AI Tips &amp; Extensions</b><br>tip &amp; penerangan lebih mendalam</div></div></div>
+<div class="el" id="usp" style="opacity:0"><div class="box" style="left:130px;top:330px"><div class="eb sm">Kelebihan dia</div><div class="tt" style="font-size:54px;margin:4px 0 18px">kenapa anak suka</div><div class="row" id="r1"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-.8 1.6-1.6 0-1.4-1.2-1.6-1.2-2.8 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><span>Colourful illustrations</span></div><div class="row" id="r2"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M12 8.5a1.6 1.6 0 1 1 1.6 1.6c-.6 0-1.6.4-1.6 1.4"/></svg><span>Fun Q&amp;A learning</span></div><div class="row" id="r3"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>AI tips &amp; extensions</span></div><div class="row" id="r4"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Boost kids&#39; curiosity</span></div></div></div>
+<div class="el" id="selak" style="opacity:0"><div class="box" style="left:600px;top:330px"><div class="tt" style="font-size:58px;line-height:1.08"><span id="w1">selak,</span><br><span id="w2">baca,</span><br><span id="w3">faham.</span></div></div></div>
+<div class="el" id="sci" style="opacity:0"><div class="box" style="left:560px;top:290px"><div class="eb sm">Build</div><div class="tt" style="font-size:60px">scientific<br>thinking.</div></div></div>
+<div class="el" id="set" style="opacity:0"><div class="box" style="left:540px;top:280px;transform:translateX(-50%);text-align:center;white-space:nowrap"><div class="eb">Physics + Chemistry</div><div class="tt" style="font-size:72px;margin-top:6px">2 books set.</div></div></div>
+<div class="el" id="end" style="opacity:0"><div class="box" style="left:115px;top:270px;text-align:center;padding:18px 22px 18px"><div class="ph sq" style="background-image:url(assets/img/img5002.jpg)"></div><div class="eb sm" style="margin-top:12px;font-size:17px;letter-spacing:.22em">Set 2 buku<br>7 tahun+</div></div></div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo("#cam",{scale:1.09,filter:"blur(10px)"},{scale:1,filter:"blur(0px)",duration:.38,ease:"expo.out",immediateRender:false},5.7);
+tl.fromTo("#cam",{scale:1.09,filter:"blur(10px)"},{scale:1,filter:"blur(0px)",duration:.38,ease:"expo.out",immediateRender:false},8.67);
+tl.fromTo("#cam",{scale:1.09,filter:"blur(10px)"},{scale:1,filter:"blur(0px)",duration:.38,ease:"expo.out",immediateRender:false},18.1);
+tl.fromTo("#cam",{filter:"blur(0px)"},{filter:"blur(9px)",duration:.12,ease:"power1.in",yoyo:true,repeat:1,immediateRender:false},21.61);
+tl.fromTo("#cam",{scale:1.09,filter:"blur(10px)"},{scale:1,filter:"blur(0px)",duration:.38,ease:"expo.out",immediateRender:false},26.63);
+tl.fromTo("#cam",{scale:1.09,filter:"blur(10px)"},{scale:1,filter:"blur(0px)",duration:.38,ease:"expo.out",immediateRender:false},34.1);
+tl.fromTo("#pun",{scale:1},{scale:1.035,duration:.16,ease:"expo.out",yoyo:true,repeat:1,immediateRender:false},34.27);
+tl.fromTo("#pun",{scale:1},{scale:1.03,duration:.16,ease:"expo.out",yoyo:true,repeat:1,immediateRender:false},24.97);
+tl.fromTo("#hook .box",{y:0},{y:-10,duration:5.45,ease:"sine.inOut"},0);
+tl.to("#hook",{opacity:0,y:-14,filter:"blur(6px)",duration:.3,ease:"power1.in"},5.15);
+tl.fromTo("#age",{opacity:0,y:26,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.5,ease:"power2.out"},7.62);
+tl.to("#age",{opacity:0,y:-14,filter:"blur(6px)",duration:.3,ease:"power1.in"},8.32);
+tl.fromTo("#qa",{opacity:0,y:26,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.5,ease:"power2.out"},8.8);
+tl.to("#qa",{opacity:0,y:-14,filter:"blur(6px)",duration:.3,ease:"power1.in"},10.55);
+tl.fromTo("#komik",{opacity:0,y:26,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.5,ease:"power2.out"},12.4);
+tl.to("#komik",{opacity:0,y:-14,filter:"blur(6px)",duration:.3,ease:"power1.in"},17.4);
+tl.fromTo("#ai",{opacity:0,y:26,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.5,ease:"power2.out"},18.15);
+tl.to("#ai",{opacity:0,y:-14,filter:"blur(6px)",duration:.3,ease:"power1.in"},21.85);
+tl.fromTo("#usp",{opacity:0,y:26,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.5,ease:"power2.out"},22.25);
+tl.to("#usp",{opacity:0,y:-14,filter:"blur(6px)",duration:.3,ease:"power1.in"},26.2);
+tl.fromTo("#r1",{opacity:0,x:-18},{opacity:1,x:0,duration:.4,ease:"power2.out"},22.55);
+tl.fromTo("#r2",{opacity:0,x:-18},{opacity:1,x:0,duration:.4,ease:"power2.out"},23.25);
+tl.fromTo("#r3",{opacity:0,x:-18},{opacity:1,x:0,duration:.4,ease:"power2.out"},24.1);
+tl.fromTo("#r4",{opacity:0,x:-18},{opacity:1,x:0,duration:.4,ease:"power2.out"},24.95);
+tl.fromTo("#selak",{opacity:0,y:26,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.5,ease:"power2.out"},27.7);
+tl.to("#selak",{opacity:0,y:-14,filter:"blur(6px)",duration:.3,ease:"power1.in"},30.5);
+tl.fromTo("#w1",{opacity:.18},{opacity:1,duration:.25,ease:"power1.out"},27.8);
+tl.fromTo("#w2",{opacity:.18},{opacity:1,duration:.25,ease:"power1.out"},28.7);
+tl.fromTo("#w3",{opacity:.18},{opacity:1,duration:.25,ease:"power1.out"},29.6);
+tl.fromTo("#sci",{opacity:0,y:26,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.5,ease:"power2.out"},31.0);
+tl.to("#sci",{opacity:0,y:-14,filter:"blur(6px)",duration:.3,ease:"power1.in"},33.65);
+tl.fromTo("#set",{opacity:0,y:26,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.5,ease:"power2.out"},34.25);
+tl.to("#set",{opacity:0,y:-14,filter:"blur(6px)",duration:.3,ease:"power1.in"},35.4);
+tl.fromTo("#end",{opacity:0,y:26,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.5,ease:"power2.out"},35.78);
+tl.fromTo("#ai .ph",{scale:.92},{scale:1,duration:.6,ease:"back.out(1.6)"},18.15);
+tl.fromTo("#end .ph",{scale:.92},{scale:1,duration:.6,ease:"back.out(1.6)"},35.78);
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
