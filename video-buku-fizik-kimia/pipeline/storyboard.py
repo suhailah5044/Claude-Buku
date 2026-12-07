@@ -21,7 +21,7 @@ def panel(img, ov, t, vo, notes, sfx, tr):
 panel('m_1.5.jpg', '''
 <div class="abs smoke" style="left:120px;top:280px">
  <div class="eb">AI Comic Lab &middot; Fizik &amp; Kimia</div>
- <div class="serif" style="font-size:88px;line-height:.95;margin-top:12px">sains dalam<br>bentuk komik.</div></div>''',
+ <div class="serif" style="font-size:72px;line-height:.95;margin-top:12px">sains dalam<br>bentuk komik.</div></div>''',
  '0:00 – 0:04.5', '🔊 SUARA ANAK (asal): "…from rocks and trees to our own bodies."',
  'HOOK dari frame 1. Teks dalam kaca asap nipis atas muka surat kiri (perenggan biasa) — tak tutup kotak AI Extension, jari & jam. Suara anak dipotong selepas "bodies" (elak ayat tergantung "is made of…").',
  'tiada (biar suara anak jelas) — shimmer sangat halus masa teks masuk', 'buka: blur-in 0.4 s')
@@ -34,7 +34,7 @@ panel('m_6.4.jpg', '',
 panel('m_8.3.jpg', '''
 <div class="abs smoke" style="left:150px;top:1060px">
  <div class="eb" style="font-size:20px">Suitable for kids</div>
- <div class="serif" style="font-size:84px;line-height:1">7 tahun+</div></div>''',
+ <div class="serif" style="font-size:68px;line-height:1">7 tahun+</div></div>''',
  '0:07.5 – 0:09', '🔇 SFX',
  'Muka surat tajuk — teks di ruang putih kosong halaman (bawah tajuk, kiri tangan).',
  'pop lembut', 'cut biasa')
@@ -42,7 +42,7 @@ panel('m_8.3.jpg', '''
 panel('m_9.6.jpg', '''
 <div class="abs smoke" style="left:430px;top:300px">
  <div class="eb" style="font-size:20px">Fun Q&amp;A learning</div>
- <div class="serif" style="font-size:64px;line-height:1.02">soalan &amp; jawapan<br>mudah faham.</div></div>''',
+ <div class="serif" style="font-size:52px;line-height:1.02">soalan &amp; jawapan<br>mudah faham.</div></div>''',
  '0:09 – 0:10.6', '🔇 SFX',
  'Halaman soalan ("Why is oxygen important for life?") — sama dengan apa yang ditulis. Teks di kanan atas (perenggan biasa) — soalan, komik & kotak AI tak ditutup.',
  'tap "enter"', '—')
@@ -50,7 +50,7 @@ panel('m_9.6.jpg', '''
 panel('m_13.jpg', '''
 <div class="abs smoke" style="left:130px;top:1130px">
  <div class="eb" style="font-size:19px">Belajar sains</div>
- <div class="serif" style="font-size:66px;line-height:1">cara komik.</div></div>''',
+ <div class="serif" style="font-size:54px;line-height:1">cara komik.</div></div>''',
  '0:11 – 0:17.5', '🔇 SFX',
  'Cover Chemistry Explored — SATU ayat kecil sahaja di kiri bawah (ilustrasi tepi), tajuk & tangan tak ditutup. Tak serabut.',
  'whoosh (masuk shot) + pop', 'whip flip muka surat (11 s)')
@@ -66,16 +66,16 @@ panel('m_18.6.jpg', '''
 panel('m_22.5.jpg', '''
 <div class="abs smoke" style="left:130px;top:330px">
  <div class="eb" style="font-size:19px">Kelebihan dia</div>
- <div class="serif" style="font-size:60px;margin:2px 0 16px">kenapa anak suka</div>
+ <div class="serif" style="font-size:49px;margin:2px 0 16px">kenapa anak suka</div>
  '''+row('palette','Colourful illustrations')+row('chat','Fun Q&amp;A learning')+'''</div>''',
  '0:21.5 – 0:23.5', '🔇 SFX',
- 'GAYA USP (rujukan Style 1) atas marmar (whip pan = ruang kosong penuh). Eyebrow + tajuk serif + baris ikon putih (ikon tanpa kotak sendiri — tak "kotak dalam kotak"). Baris masuk satu-satu.',
+ 'GAYA USP (rujukan Style 1) atas marmar (whip pan = ruang kosong penuh). Eyebrow + tajuk + baris ikon putih (ikon tanpa kotak sendiri — tak "kotak dalam kotak"). Baris masuk satu-satu.',
  'whoosh panjang + tap x2', 'whip pan (asal footage) + motion blur')
 
 panel('m_25.jpg', '''
 <div class="abs smoke" style="left:130px;top:330px">
  <div class="eb" style="font-size:19px">Kelebihan dia</div>
- <div class="serif" style="font-size:60px;margin:2px 0 16px">kenapa anak suka</div>
+ <div class="serif" style="font-size:49px;margin:2px 0 16px">kenapa anak suka</div>
  '''+row('palette','Colourful illustrations')+row('chat','Fun Q&amp;A learning')+row('bulb','AI tips &amp; extensions')+row('search','Boost kids&#39; curiosity')+'''</div>''',
  '0:23.5 – 0:26.5', '🔇 SFX',
  'Senarai sama BERSAMBUNG ke shot cover (kekal di tempat sama, kiri atas atas marmar) — tambah 2 baris lagi. Hujung shot: keluar fade-up.',
@@ -83,7 +83,7 @@ panel('m_25.jpg', '''
 
 panel('m_28.jpg', '''
 <div class="abs smoke" style="left:600px;top:330px">
- <div class="serif" style="font-size:64px;line-height:1">selak,<br>baca,<br>faham.</div></div>''',
+ <div class="serif" style="font-size:52px;line-height:1">selak,<br>baca,<br>faham.</div></div>''',
  '0:26.5 – 0:29.5', '🔇 SFX',
  'Anak selak laju — kinetic 3 perkataan ikut setiap selakan (sync dengan bunyi). Atas marmar kanan atas.',
  'selak kertas x3 (bertukar)', 'speed ramp ringan (pilihan)')
@@ -91,7 +91,7 @@ panel('m_28.jpg', '''
 panel('m_30.5.jpg', '''
 <div class="abs smoke" style="left:560px;top:290px">
  <div class="eb" style="font-size:19px">Build</div>
- <div class="serif" style="font-size:66px;line-height:1">scientific<br>thinking.</div></div>''',
+ <div class="serif" style="font-size:54px;line-height:1">scientific<br>thinking.</div></div>''',
  '0:29.5 – 0:33.5', '🔇 SFX',
  'Halaman eksperimen (termometer) — teks atas marmar kanan atas; ilustrasi & kotak AI Tip tak ditutup.',
  'click halus', '—')
@@ -99,7 +99,7 @@ panel('m_30.5.jpg', '''
 panel('m_35.jpg', '''
 <div class="abs smoke" style="left:50%;transform:translateX(-50%);top:280px;text-align:center;white-space:nowrap">
  <div class="eb">Physics + Chemistry</div>
- <div class="serif" style="font-size:80px;line-height:1;margin-top:6px">2 books set.</div></div>''',
+ <div class="serif" style="font-size:66px;line-height:1;margin-top:6px">2 books set.</div></div>''',
  '0:33.5 – 0:36.5', '🔇 SFX',
  'Teaser set 2 buku — atas cover, atas marmar (ruang kosong atas). Tajuk buku tak ditutup.',
  'whoosh + pop', 'cut ke shot cover')
@@ -124,7 +124,7 @@ css += '.smoke{background:rgba(25,25,28,.26);backdrop-filter:blur(12px);-webkit-
 html = f'''<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body>
 <h1>Storyboard — Set Buku Sains AI Comic Lab (Fizik &amp; Kimia)</h1>
 <div class="meta"><b>TikTok 9:16 · ±39 s · TIADA muzik</b> · suara anak asal untuk intro sahaja (0–4.5 s), selebihnya <b>SFX</b> ikut gerakan (selak kertas, whoosh, tap, pop, shimmer — gaya rujukan).
-<b>Font 2 kombinasi:</b> <i style="font-family:'Instrument Serif';font-size:21px;color:#fff">Instrument Serif Italic</i> + <b>Inter</b> (eyebrow huruf besar jarak lebar). <b>Putih sahaja</b>, saiz kecil, animasi lembut ~50% (fade/blur-in, slide pendek — sesuai buku). Kotak = kaca asap nipis lut sinar (tak heavy) supaya teks putih jelas atas kertas/marmar putih.
+<b>Font 2 kombinasi:</b> <span style="font-family:'Plus Jakarta Sans';font-weight:700;color:#fff">Plus Jakarta Sans Bold</span> (tajuk, huruf kecil kemas) + <b>Inter</b> (eyebrow huruf besar jarak lebar &amp; senarai). <b>Putih sahaja</b>, saiz kecil, animasi lembut ~50% (fade/blur-in, slide pendek — sesuai buku). Kotak = kaca asap nipis lut sinar (tak heavy) supaya teks putih jelas atas kertas/marmar putih.
 Teks sentiasa dalam zon selamat (tak terlalu atas/bawah/kiri/kanan) dan di ruang kosong setiap shot — marmar / ruang putih halaman / perenggan biasa; tak tutup tajuk, komik, kotak AI, tangan. Warna footage asal (HLG → SDR terus, tiada filter).</div>
 <div class="grid">{cells}</div></body></html>'''
 open(sys.argv[1], 'w').write(html)
