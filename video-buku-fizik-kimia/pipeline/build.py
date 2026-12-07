@@ -27,13 +27,13 @@ EL = [
  ("hook", 0.0, 5.45, '<div class="box" style="left:120px;top:280px"><div class="eb">AI Comic Lab &middot; Fizik &amp; Kimia</div>'
                       '<div class="tt" style="font-size:78px;margin-top:12px">sains dalam<br>bentuk komik.</div></div>', None),
  ("age", 7.62, 8.62, '<div class="box" style="left:150px;top:1060px"><div class="eb sm">Suitable for kids</div>'
-                     '<div class="tt" style="font-size:76px">7 tahun+</div></div>', "pop"),
+                     '<div class="tt" style="font-size:76px">7 tahun+</div></div>', "tick"),
  ("qa", 8.80, 10.85, '<div class="box" style="left:430px;top:300px"><div class="eb sm">Fun Q&amp;A learning</div>'
-                     '<div class="tt" style="font-size:58px">soalan &amp; jawapan<br>mudah faham.</div></div>', "click"),
+                     '<div class="tt" style="font-size:58px">soalan &amp; jawapan<br>mudah faham.</div></div>', "scribble"),
  ("komik", 12.40, 17.70, '<div class="box" style="left:130px;top:1130px"><div class="eb sm">Belajar sains</div>'
-                         '<div class="tt" style="font-size:60px">cara komik.</div></div>', "pop"),
+                         '<div class="tt" style="font-size:60px">cara komik.</div></div>', "scribble"),
  ("ai", 18.15, 22.15, '<div class="card" style="left:560px;top:1000px"><div class="ph" style="background-image:url(assets/img/img4997.jpg)"></div>'
-                      '<div class="box cap"><b>AI Tips &amp; Extensions</b><br>tip &amp; penerangan lebih mendalam</div></div>', "shimmer"),
+                      '<div class="box cap"><b>AI Tips &amp; Extensions</b><br>tip &amp; penerangan lebih mendalam</div></div>', "pageturn"),
  ("usp", 22.25, 26.50, '<div class="box" style="left:130px;top:330px"><div class="eb sm">Kelebihan dia</div>'
                        '<div class="tt" style="font-size:54px;margin:4px 0 18px">kenapa anak suka</div>'
                        + row("r1", "palette", "Colourful illustrations") + row("r2", "chat", "Fun Q&amp;A learning")
@@ -41,18 +41,18 @@ EL = [
  ("selak", 27.70, 30.80, '<div class="box" style="left:600px;top:330px"><div class="tt" style="font-size:58px;line-height:1.08">'
                          '<span id="w1">selak,</span><br><span id="w2">baca,</span><br><span id="w3">faham.</span></div></div>', None),
  ("sci", 31.00, 33.95, '<div class="box" style="left:560px;top:290px"><div class="eb sm">Build</div>'
-                       '<div class="tt" style="font-size:60px">scientific<br>thinking.</div></div>', "click"),
+                       '<div class="tt" style="font-size:60px">scientific<br>thinking.</div></div>', "underline"),
  ("set", 34.25, 35.70, '<div class="box" style="left:540px;top:280px;transform:translateX(-50%);text-align:center;white-space:nowrap">'
-                       '<div class="eb">Physics + Chemistry</div><div class="tt" style="font-size:72px;margin-top:6px">2 books set.</div></div>', "pop"),
+                       '<div class="eb">Physics + Chemistry</div><div class="tt" style="font-size:72px;margin-top:6px">2 books set.</div></div>', "thud"),
  ("end", 35.78, DUR, '<div class="box" style="left:115px;top:270px;text-align:center;padding:18px 22px 18px"><div class="ph sq" style="background-image:url(assets/img/img5002.jpg)"></div>'
-                     '<div class="eb sm" style="margin-top:12px;font-size:17px;letter-spacing:.22em">Set 2 buku<br>7 tahun+</div></div>', "shimmer"),
+                     '<div class="eb sm" style="margin-top:12px;font-size:17px;letter-spacing:.22em">Set 2 buku<br>7 tahun+</div></div>', "tick"),
 ]
-SUB = {"usp": [("r1", 22.55, "tap"), ("r2", 23.25, "tap"), ("r3", 24.10, "tap"), ("r4", 24.95, "tap")],
+SUB = {"usp": [("r1", 22.55, "tick"), ("r2", 23.25, "tick"), ("r3", 24.10, "tick"), ("r4", 24.95, "tick")],
        "selak": [("w1", 27.80, None), ("w2", 28.70, None), ("w3", 29.60, None)]}
 # bunyi gerakan footage (selak kertas / whoosh) - bertukar-tukar
-MOVE_SFX = [(5.62, "paper"), (5.70, "whoosh"), (7.50, "paper"), (8.67, "whoosh"), (11.0, "paper"), (18.10, "whoosh"),
-            (21.73, "whooshL"), (26.63, "whoosh"), (27.45, "paper"), (28.55, "paper"), (29.50, "paper"), (30.75, "paper"),
-            (32.40, "paper"), (34.10, "whoosh"), (36.70, "paper")]
+MOVE_SFX = [(5.55, "pageturn"), (7.45, "pageturn"), (8.67, "pageturn"), (10.95, "pageturn"), (18.10, "pageturn"),
+            (21.60, "slide"), (26.63, "pageturn"), (27.70, "pageturn"), (28.62, "pageturn"), (29.52, "pageturn"), (30.55, "riffle"),
+            (32.30, "pageturn"), (34.10, "slide"), (36.55, "slide"), (36.95, "thud")]
 
 def build():
     font = "".join(f"@font-face{{font-family:'{f}';src:url(assets/fonts/{fn}.woff2) format('woff2');font-weight:{w};}}"
@@ -85,7 +85,7 @@ def build():
     js.append('tl.fromTo("#ai .ph",{scale:.92},{scale:1,duration:.6,ease:"back.out(1.6)"},18.15);')
     js.append('tl.fromTo("#end .ph",{scale:.92},{scale:1,duration:.6,ease:"back.out(1.6)"},35.78);')
     sfx += [[t, k] for t, k in MOVE_SFX]
-    sfx.append([0.05, "shimmer_soft"])
+    sfx.append([0.10, "scribble_soft"])   # pensel halus bawah suara anak
     els = "\n".join(f'<div class="el" id="{k}"{"" if k == "hook" else " style=\"opacity:0\""}>{html}</div>' for k, s, e, html, snd in EL)
     sets = ""
     doc = f"""<!doctype html>
