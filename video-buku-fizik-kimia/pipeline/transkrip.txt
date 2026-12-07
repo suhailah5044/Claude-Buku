@@ -1,0 +1,4 @@
+Footage: 39 s, iPhone HLG 10-bit (dah diedit; tukar HLG->SDR terus, tiada filter). Tiada muka - tangan anak + buku.
+Audio: suara anak baca (English) 0.00-5.96 s, selebihnya senyap digital (-91 dB) -> SFX sahaja.
+[0.00-4.50] "...from rocks and trees to our own bodies"   (potong di sini)
+[4.50-5.96] "is made of"  (buang - ayat tergantung)
