@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""assets/aroll.mp4: potong & susun segmen, speed 1.1x (pitch kekal), naik skala 576x1024 -> 1080x1920.
+Tiada ubah warna/cahaya (footage dah diedit). Fade audio 10 ms di setiap potongan.
+Guna: python3 pipeline/aroll.py /path/raw.mov"""
+import sys, os, subprocess
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from edl import SEGS, SPEED, HOLD
+src = sys.argv[1]
+out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets/aroll.mp4")
+fc, cat = [], ""
+for i, (a, b, _) in enumerate(SEGS):
+    d = b - a
+    fc.append(f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS[v{i}]")
+    fc.append(f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.010,afade=t=out:st={d-0.010:.3f}:d=0.010[a{i}]")
+    cat += f"[v{i}][a{i}]"
+fc.append(f"{cat}concat=n={len(SEGS)}:v=1:a=1[vc][ac]")
+fc.append(f"[vc]setpts=PTS/{SPEED},fps=30,scale=1080:1920:flags=lanczos,format=yuv420p,tpad=stop_mode=clone:stop_duration={HOLD}[v]")
+fc.append(f"[ac]atempo={SPEED},apad=pad_dur={HOLD}[a]")
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]",
+                "-c:v", "libx264", "-crf", "14", "-preset", "slow", "-g", "15", "-c:a", "aac", "-b:a", "256k", "-ar", "48000",
+                "-shortest", "-movflags", "+faststart", out], check=True)
+print("ok", out)

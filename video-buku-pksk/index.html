@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:'Montserrat';src:url('assets/fonts/Montserrat-600.woff2') format('woff2');font-weight:600;font-display:block}
+@font-face{font-family:'Montserrat';src:url('assets/fonts/Montserrat-700.woff2') format('woff2');font-weight:700;font-display:block}
+@font-face{font-family:'Poppins';src:url('assets/fonts/Poppins-500.woff2') format('woff2');font-weight:500;font-display:block}
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; }
+#cam { position:absolute; left:0; top:0; width:1080px; height:1920px; z-index:2; }
+#aroll { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+#logo { position:absolute; left:71px; top:235px; width:248px; height:190px; filter:drop-shadow(0 3px 6px rgba(0,0,0,.35)); }
+#fade { position:absolute; inset:0; background:#000; opacity:0; z-index:40; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="55.693" data-width="1080" data-height="1920">
+<div id="cam"><video id="aroll" class="clip" src="assets/aroll.mp4" data-start="0" data-duration="55.693" data-media-start="0" data-track-index="1" playsinline data-has-audio="true"></video>
+<img id="logo" class="clip" src="assets/logo-mrsm.png" data-start="2.455" data-duration="3.575" data-track-index="5" /></div>
+<div id="gfx" data-composition-id="gfx" data-composition-src="compositions/gfx.html" data-start="0" data-duration="55.693" data-track-index="30" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:20"></div>
+<div id="fade" class="clip" data-start="55.093" data-duration="0.6" data-track-index="40"></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.set("#cam",{scale:1,transformOrigin:"50% 58%"},0);
+tl.fromTo("#cam",{scale:1.0},{scale:1.035,duration:2.457,ease:"sine.inOut"},0);
+tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:4.664,ease:"sine.inOut",immediateRender:false},2.457);
+tl.fromTo("#cam",{scale:1.0},{scale:1.035,duration:5.636,ease:"sine.inOut",immediateRender:false},7.121);
+tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:5.091,ease:"sine.inOut",immediateRender:false},12.757);
+tl.fromTo("#cam",{scale:1.0},{scale:1.035,duration:5.364,ease:"sine.inOut",immediateRender:false},17.848);
+tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:3.045,ease:"sine.inOut",immediateRender:false},23.212);
+tl.fromTo("#cam",{scale:1.0},{scale:1.035,duration:3.591,ease:"sine.inOut",immediateRender:false},26.257);
+tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:6.364,ease:"sine.inOut",immediateRender:false},29.848);
+tl.fromTo("#cam",{scale:1.0},{scale:1.035,duration:4.636,ease:"sine.inOut",immediateRender:false},36.212);
+tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:4.06,ease:"sine.inOut",immediateRender:false},40.848);
+tl.fromTo("#cam",{scale:1.0},{scale:1.035,duration:4.091,ease:"sine.inOut",immediateRender:false},44.908);
+tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:4.0,ease:"sine.inOut",immediateRender:false},48.999);
+tl.fromTo("#cam",{scale:1.0},{scale:1.035,duration:2.694,ease:"sine.inOut",immediateRender:false},52.999);
+tl.fromTo("#aroll",{scale:1.06,filter:"blur(8px)"},{scale:1,filter:"blur(0px)",duration:.32,ease:"expo.out",immediateRender:false},2.394);
+tl.fromTo("#aroll",{scale:1.06,filter:"blur(8px)"},{scale:1,filter:"blur(0px)",duration:.32,ease:"expo.out",immediateRender:false},44.242);
+tl.fromTo("#fade",{opacity:0},{opacity:1,duration:.5,ease:"power1.in"},55.193);
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
