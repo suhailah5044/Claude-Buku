@@ -47,8 +47,17 @@ def toing(var=0):
     click = np.diff(np.concatenate([[0], rng.standard_normal(len(t))])) * np.exp(-t / 0.0018) * 0.10
     return _norm(body + thump + click)
 
-KIT = {"toing": [toing(i) for i in range(3)], "whoosh": [whoosh(0), whoosh(1, .36)], "pop": [pop(0), pop(1)], "air": [air(0)], "tap": [tap(0)]}
-GAIN = {"toing": 0.26, "whoosh": 0.13, "pop": 0.22, "air": 0.07, "tap": 0.18}
+def boom(seed=0):
+    """Hentakan rendah lembut untuk hook (bukan muzik, bukan 'ting')."""
+    t = np.arange(int(0.45 * SR)) / SR
+    f = 48 + 70 * np.exp(-t / 0.05)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * (1 - np.exp(-t / 0.002)) * np.exp(-t / 0.16)
+    rng = np.random.default_rng(5 + seed); n = rng.standard_normal(len(t))
+    hit = (_lp(n, 1800) - _lp(n, 300)) * np.exp(-t / 0.02) * 0.5
+    return _norm(body + hit)
+
+KIT = {"boom": [boom(0)], "toing": [toing(i) for i in range(3)], "whoosh": [whoosh(0), whoosh(1, .36)], "pop": [pop(0), pop(1)], "air": [air(0)], "tap": [tap(0)]}
+GAIN = {"boom": 0.42, "toing": 0.26, "whoosh": 0.13, "pop": 0.22, "air": 0.07, "tap": 0.18}
 LEAD = {"whoosh": 0.12, "air": 0.15}
 
 def make_track(events, dur):

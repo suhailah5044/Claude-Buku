@@ -69,7 +69,8 @@ if CFG:   # varian: overlay SATU baris sahaja, tiada subtitle ("xbk dua 3 line, 
     CUTS = sorted(set([round(out_t(a, l), 3) for l, a, _ in PARTS[1:]] + [B1]))   # zoom-blur setiap sambungan ayat (sorok crossfade asal)
     fs = lambda t, mx=54: min(mx, round(960 / (0.6 * len(t))))
     ovs = sorted([(w(i) - .1, t, a, x) for i, t, a, x in CFG["ov"] if w(i) is not None])
-    hook_e = min(HOOK_END, ovs[0][0] - .12, 4.2)
+    hook_e = min(HOOK_END, max(2.8, ovs[0][0] - .12), 4.2)      # hook kekal sekurang-kurangnya 2.8 s
+    ovs = [(max(st, hook_e + .12), t, a, x) for st, t, a, x in ovs]
     EL = [dict(o(0.0, hook_e, CFG["hook"], None, y=262, anim="hookv", sfx="pop", cls="hook one"), fs=fs(CFG["hook"], 62))]
     for k, (st, t, a, x) in enumerate(ovs):
         last = k == len(ovs) - 1

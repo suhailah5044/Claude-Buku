@@ -54,12 +54,12 @@ def _words(text):
 def _fit(text, style, hook):
     n = len(text.replace("*", ""))
     if style == "reel":
-        base, k = (88 if hook else 74), 0.42
+        base, k = (124 if hook else 74), 0.5
     elif style == "algebra":
-        base, k = (70 if hook else 60), 0.66
+        base, k = (88 if hook else 60), 0.7
     else:
-        base, k = (44 if hook else 38), 0.6
-    room = 920 if style in ("reel", "algebra") else 860
+        base, k = (62 if hook else 38), 0.6
+    room = (880 if style in ("reel", "algebra") else 820) if hook else (920 if style in ("reel", "algebra") else 860)   # hook: sebesar mungkin (paling kuat di depan)
     return min(base, int(room / (k * n)))
 
 def render(EL, style):
@@ -82,7 +82,10 @@ def render(EL, style):
         if hook:   # frame 0 penuh (thumbnail) + punch
             if style == "algebra":
                 pass
-            js.append(f'tl.fromTo("#{i}-in",{{scale:1}},{{scale:1.1,duration:.16,ease:"power3.out",yoyo:true,repeat:1}},0.12);')
+            # hook paling kuat: hentak dari besar ke saiz (frame 0 dah nampak teks), denyut lagi 2x
+            js.append(f'tl.fromTo("#{i}-in",{{scale:1.12}},{{scale:1,duration:.38,ease:"back.out(2.4)"}},0);')
+            js.append(f'tl.fromTo("#{i}-in",{{scale:1}},{{scale:1.08,duration:.14,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false}},1.05);')
+            js.append(f'tl.fromTo("#{i}-in",{{scale:1}},{{scale:1.06,duration:.14,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false}},2.2);')
             if style == "kaca": js.append(f'tl.fromTo("#{i}-sh",{{xPercent:-150}},{{xPercent:450,duration:.9,ease:"power2.inOut"}},0.35);')
         elif style == "kuning":
             js.append(f'tl.fromTo("#{i}-in",{{opacity:0,scale:.4,y:24}},{{opacity:1,scale:1,y:0,duration:.45,ease:"back.out(2.2)"}},{t});')
@@ -103,6 +106,7 @@ def render(EL, style):
             js.append(f'tl.to("#{i}-in",{{opacity:0,y:-20,duration:.2,ease:"power2.in"}},{round(en-.22,3)});')
         js.append(f'tl.fromTo("#{i}",{{y:0}},{{y:-8,duration:{d},ease:"none"}},{t});')
         # SFX ikut gaya
+        if hook: sfx.append([0.0, "boom"])                                     # hentakan di frame pertama
         if style == "kuning": sfx.append([st, "toing"])                       # bunyi setiap kotak
         elif style == "kaca":
             if hook or e["sfx"] in ("pop", "whoosh"): sfx.append([st, "pop" if (hook or e["sfx"] == "pop") else "whoosh"])   # jarang
