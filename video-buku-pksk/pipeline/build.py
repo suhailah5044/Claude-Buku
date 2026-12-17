@@ -66,7 +66,7 @@ if CFG:   # varian: overlay SATU baris sahaja, tiada subtitle ("xbk dua 3 line, 
     HOOK_END = out_t(PARTS[0][2], PARTS[0][0])
     B0, B1 = out_t(BROLL[0], "SC1"), out_t(BROLL[1], "SC1")
     INTRO_END = HOOK_END
-    CUTS = [HOOK_END, B0, B1]
+    CUTS = sorted(set([round(out_t(a, l), 3) for l, a, _ in PARTS[1:]] + [B1]))   # zoom-blur setiap sambungan ayat (sorok crossfade asal)
     fs = lambda t, mx=54: min(mx, round(960 / (0.6 * len(t))))
     ovs = sorted([(w(i) - .1, t, a, x) for i, t, a, x in CFG["ov"] if w(i) is not None])
     hook_e = min(HOOK_END, ovs[0][0] - .12, 4.2)

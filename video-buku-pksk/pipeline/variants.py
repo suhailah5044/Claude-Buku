@@ -25,7 +25,7 @@ V = {
  "2": dict(
     order=["S2", "S1", "S4", "S5", "S6", "S7", "S8", "SI", "SC1", "SC2"],
     hook="Tahun 6 nak mula dengan apa?", hook_word=None,
-    wall=("LEDAKAN BOOSTER PKSK", "BOOSTER"), end_wall="2027",
+    wall=("PERSEDIAAN PKSK TAHUN 6", "BOOSTER"), end_wall="2027",
     crop="crop=368:654:104:370",
     ov=[(59, "Ledakan Booster PKSK", "drop", "whoosh"),
         (34, "Bukan setakat BM · BI · Math · Sains", "pop", None),
@@ -55,7 +55,7 @@ V = {
     order=["S6", "S1", "S2", "S5", "S7", "S8", "SC1", "SC2"],
     hook="80 jenis karangan untuk PKSK!", hook_word=None,
     wall=("JENIS KARANGAN", "80"), end_wall="2027",
-    crop="crop=392:697:92:350",
+    crop="crop=360:640:120:384",
     ov=[(125, "Artikulasi Penulisan", "slideL", "pop"),
         (38, "Bukan setakat BM · BI · Math · Sains", "rise", None),
         (59, "Mula dengan Ledakan Booster", "drop", "whoosh"),
