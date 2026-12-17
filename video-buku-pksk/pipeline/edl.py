@@ -6,7 +6,8 @@ SPEED = 1.1
 HOLD = 1.3
 PARTS = [  # (label, mula, tamat)
     ("intro", 46.767, 49.400),   # "Selalunya anak-anak kita mesti blank kalau dapat soalan pengetahuan am."
-    ("main", 0.000, 46.033),     # "Ibu ayah jangan tunggu bulan 8..." -> "...bahagian A, B dan juga C"
+    ("main", 5.267, 46.033),     # "PKSK pula bukan setakat..." -> "...bahagian A, B dan juga C"
+                                 # (0–5.27 "jangan tunggu bulan 8 / pendaftaran buka nanti" DIBUANG: rujukan tarikh 2026)
     ("cta", 49.367, 60.533),     # "Ibu ayah nak dapatkan set lengkap..." -> "Mula daripada sekarang tau ibu ayah."
 ]
 DROP = [(14.43, 14.77, "So"), (17.68, 18.00, "terus (ulang)"), (21.98, 22.37, "Okey,"),

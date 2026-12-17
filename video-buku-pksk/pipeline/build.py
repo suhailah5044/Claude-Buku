@@ -18,9 +18,7 @@ we = lambda i: out_t(WD[i][2], WD[i][0])         # tamat perkataan i
 
 # ------------------------------------------------------------------ subtitle baru (indeks perkataan, teks betul)
 SUBS = [(0, 4, "Selalunya anak-anak kita mesti"), (5, 8, "blank kalau dapat soalan"), (9, 11, "Pengetahuan Am"),
-        (12, 17, "Ibu ayah, jangan tunggu bulan 8"), (18, 23, "baru nak cari buku PKSK tau"),
-        (24, 28, "Pendaftaran buka nanti, masa"), (29, 33, "memang rasa laju sangat-sangat"),
-        (34, 37, "PKSK pula bukan setakat"), (38, 43, "BM, BI, Math dan Sains tau"),
+        # (34–43 "PKSK pula bukan setakat BM, BI, Math dan Sains" -> overlay "Bukan setakat" sahaja, tak double)
         (45, 52, "Ibu ayah tak tahu nak mula dengan apa?"), (53, 58, "Ibu ayah boleh mula dulu dengan"),
         (59, 62, "buku Ledakan Booster PKSK"), (63, 68, "khas untuk anak-anak Tahun 6"),
         (69, 75, "Kalau ibu ayah tak nak pening"), (76, 84, "terus je ambil set combo macam ni"),
@@ -42,12 +40,11 @@ def o(s, e, title, sub=None, items=None, y=380, anim="rise", sfx=None, pre=None,
                 pre=pre, align=align, final=final, lines=lines, grid=grid, cls=cls)
 
 INTRO_END = out_t(49.40, "intro")
-LOGO = (out_t(0.0, "main"), out_t(4.0, "main"))
+LOGO = None   # ayat "bulan 8 / pendaftaran" (rujukan tarikh) dibuang -> logo terbakar pun tiada lagi
 B0, B1 = out_t(BROLL[0], "cta"), out_t(BROLL[1], "cta")
 CHECK = ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Pengetahuan Am", "Kecerdasan Insaniah", "Keperibadian", "Artikulasi Penulisan"]
 EL = [
  o(0.0, INTRO_END, "Anak Tahun 6 nak masuk|MRSM · SMKA · SBP?", None, y=262, anim="hook", sfx="pop", cls="hook"),
- o(LOGO[0] + .1, LOGO[1], "Jangan tunggu bulan 8!", "Target MRSM · SBP · SMKA", y=620, anim="rise"),
  o(w(34) - .1, w(34) + 3.4, "Bukan setakat", items=[("BM", w(38)), ("BI", w(39)), ("Math", w(40)), ("Sains", w(42))], anim="words", sfx="pop"),
  o(w(60) - .15, w(60) + 3.5, "Ledakan Booster PKSK", "Khusus untuk calon PKSK Tahun 6", anim="slideL"),
  o(w(80), w(80) + 3.9, "Set Combo PKSK", "Semua lengkap · Tak perlu beli satu-satu", pre="Sebahagian daripada", anim="blur", sfx="air"),
@@ -144,7 +141,7 @@ def build_gfx():
         if not e["final"]:
             js.append(f'tl.to("#{i}-in",{{opacity:0,filter:"blur(6px)",duration:.3,ease:"power2.in"}},{round(en-.32,3)});')
     # subtitle baru: disorok semasa logo/hook kedua (sama dengan suara -> tak double)
-    hide = [(LOGO[0], LOGO[1]), (0.0, INTRO_END), (EL[-1]["s"], DUR + 1)]   # hook: teks hook + tulisan dinding sahaja (tak serabut)
+    hide = [(0.0, INTRO_END), (EL[-1]["s"], DUR + 1)]   # hook: teks hook + tulisan dinding sahaja (tak serabut)
     for n, (a, b, text) in enumerate(SUBS):
         s0 = w(a) - .03
         s1 = (w(SUBS[n + 1][0]) - .03) if n + 1 < len(SUBS) and w(SUBS[n + 1][0]) - we(b) < .6 else we(b) + .25
@@ -172,9 +169,9 @@ window.__timelines["gfx"] = tl;
 
 def build_root():
     from PIL import Image
-    L0, L1 = LOGO; LD = round(L1 - L0, 3)
+    L0, L1 = LOGO or (-99, -99); LD = round(L1 - L0, 3)
     logos = []
-    for k, (f, lw, cx) in enumerate([("logo-mrsm", 230, 195), ("logo-smka", 290, 540), ("logo-sbp", 280, 888)]):
+    for k, (f, lw, cx) in enumerate([("logo-mrsm", 230, 195), ("logo-smka", 290, 540), ("logo-sbp", 280, 888)] if LOGO else []):
         iw, ih = Image.open(f"{PROJ}/assets/{f}.png").size; lh = round(lw * ih / iw)
         logos.append(f'<img id="lg{k}" class="clip lg" src="assets/{f}.png" data-start="{L0}" data-duration="{LD}" data-track-index="{6+k}" '
                      f'style="left:{round(cx-lw/2)}px;top:{round(335-lh/2)}px;width:{lw}px;height:{lh}px" />')
@@ -196,13 +193,14 @@ def build_root():
             alt ^= 1; last = acc
             js.append(f'tl.set("#punch",{{scale:{1.05 if alt else 1.0}}},{round(acc,3)});')
         acc = acc_next
-    for k in range(3):
+    for k in range(3 if LOGO else 0):
         js.append(f'tl.fromTo("#lg{k}",{{opacity:0,scale:.82,y:14}},{{opacity:1,scale:1,y:0,duration:.5,ease:"back.out(1.6)"}},{round(L0+.05+k*.14,3)});')
         js.append(f'tl.to("#lg{k}",{{opacity:0,duration:.22,ease:"power1.in"}},{round(L1-.26,3)});')
     js.append(f'tl.fromTo("#fade",{{opacity:0}},{{opacity:1,duration:.5,ease:"power1.in"}},{round(DUR-.5,3)});')
     ff = "\n".join(f"@font-face{{font-family:'{f}';src:url('assets/fonts/{f}-{wt}.woff2') format('woff2');font-weight:{wt};font-display:block}}"
                    for f, wt in [("Montserrat", 600), ("Montserrat", 700), ("Poppins", 500)])
     ff += "\n@font-face{font-family:'Poppins';src:url('assets/fonts/Poppins-600.woff2') format('woff2');font-weight:600;font-display:block}"
+    plate = f'<img id="plate" class="clip" src="assets/plate-logo.png" data-start="{L0}" data-duration="{LD}" data-track-index="5" />\n' if LOGO else ""
     return f"""<!doctype html>
 <html lang="ms">
 <head>
@@ -226,8 +224,7 @@ html, body {{ width:{W}px; height:{H}px; overflow:hidden; background:#000; }}
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-width="{W}" data-height="{H}">
 <div id="cam"><div id="inner"><div id="punch"><video id="aroll" class="clip" src="assets/aroll.mp4" data-start="0" data-duration="{DUR}" data-media-start="0" data-track-index="1" playsinline data-has-audio="true"></video>
-<img id="plate" class="clip" src="assets/plate-logo.png" data-start="{L0}" data-duration="{LD}" data-track-index="5" />
-{chr(10).join(logos)}</div></div></div>
+{plate}{chr(10).join(logos)}</div></div></div>
 <div id="gfx" data-composition-id="gfx" data-composition-src="compositions/gfx.html" data-start="0" data-duration="{DUR}" data-track-index="30" data-track-kind="graphics" data-width="{W}" data-height="{H}" style="z-index:20"></div>
 <div id="fade" class="clip" data-start="{round(DUR-.6,3)}" data-duration="0.6" data-track-index="40"></div>
 </div>
