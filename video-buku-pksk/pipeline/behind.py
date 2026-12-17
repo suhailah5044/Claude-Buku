@@ -35,6 +35,9 @@ def matte(im):
     body = set(np.unique(lab[sm > .5])) - {0}
     keep = np.array([i in body or st[i, cv2.CC_STAT_AREA] > 6000 for i in range(n)]); keep[0] = False
     dm = dm * keep[lab]
+    # beza-plate hanya dipercayai dekat badan (buku di tangan); jauh dari badan = dinding/pokok bergoyang -> abaikan
+    near = cv2.dilate((sm > .5).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (181, 181))) > 0
+    dm = dm * near
     m = np.maximum(sm, dm)
     m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)); m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
     return cv2.dilate(m, np.ones((5, 5), np.uint8))
