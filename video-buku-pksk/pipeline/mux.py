@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audio akhir: suara A-roll diproses (intro +2 dB paling kuat di depan, highpass, compressor,
+"""Audio akhir: suara A-roll diproses (intro +3.5 dB paling kuat di depan, highpass, compressor,
 loudnorm 2-pass -11 LUFS TP -1.5) + SFX lembut (pipeline/sfx.json) -> ganti audio render HyperFrames.
 Guna: python3 pipeline/mux.py render.mp4 out.mp4"""
 import sys, os, json, subprocess, tempfile, wave
@@ -10,7 +10,7 @@ from edl import out_t
 src, out = sys.argv[1], sys.argv[2]
 AR = os.path.join(os.path.dirname(HERE), "assets/aroll.mp4")
 INTRO = out_t(49.40, "intro")
-pre = (f"volume='if(lt(t,{INTRO}),1.26,1)':eval=frame,highpass=f=75,"
+pre = (f"volume='if(lt(t,{INTRO}),1.5,1)':eval=frame,highpass=f=75,"
        "acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2")
 r = subprocess.run(["ffmpeg", "-hide_banner", "-i", AR, "-vn", "-af", pre + ",loudnorm=I=-11:TP=-1.5:LRA=11:print_format=json",
                     "-f", "null", "-"], capture_output=True, text=True).stderr

@@ -46,7 +46,7 @@ LOGO = (out_t(0.0, "main"), out_t(4.0, "main"))
 B0, B1 = out_t(BROLL[0], "cta"), out_t(BROLL[1], "cta")
 CHECK = ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Pengetahuan Am", "Kecerdasan Insaniah", "Keperibadian", "Artikulasi Penulisan"]
 EL = [
- o(0.0, INTRO_END, "Anak Tahun 6 nak masuk|MRSM · SMKA · SBP?", "Persediaan awal PKSK 2027", y=400, anim="hook", sfx="whoosh", cls="hook"),
+ o(0.0, INTRO_END, "Anak Tahun 6 nak masuk|MRSM · SMKA · SBP?", "Persediaan awal PKSK 2027", y=400, anim="hook", sfx="pop", cls="hook"),
  o(LOGO[0] + .1, LOGO[1], "Jangan tunggu bulan 8!", "Target MRSM · SBP · SMKA", y=620, anim="rise"),
  o(w(34) - .1, w(34) + 3.4, "Bukan setakat", items=[("BM", w(38)), ("BI", w(39)), ("Math", w(40)), ("Sains", w(42))], anim="words", sfx="pop"),
  o(w(60) - .15, w(60) + 3.5, "Ledakan Booster PKSK", "Khusus untuk calon PKSK Tahun 6", anim="slideL"),
@@ -68,7 +68,9 @@ CSS = f"""
 .in{{display:inline-block;}}
 .pre{{display:block;font:500 22px/1 'Poppins',sans-serif;letter-spacing:.3em;text-transform:uppercase;margin-bottom:12px;opacity:.95}}
 .tt{{display:block;font:700 56px/1.08 'Montserrat',sans-serif;letter-spacing:-.005em;}}
-.hook .tt{{font-size:64px;line-height:1.12}}
+.tl{{display:inline-block}}
+.hook .tt{{font-size:56px;line-height:1.1}}
+.hook .tl1{{font-size:84px;letter-spacing:.01em;margin-top:4px}}
 .hook .sub{{font-size:28px}}
 .sub{{display:block;margin-top:14px;font:500 25px/1.3 'Poppins',sans-serif;letter-spacing:.18em;text-transform:uppercase;}}
 .items{{display:block;margin-top:14px;font:500 34px/1.2 'Poppins',sans-serif;letter-spacing:.06em;}}
@@ -84,8 +86,9 @@ CSS = f"""
 
 def enter(sel, anim, t, js, dur):
     t = round(t, 3)
-    if anim == "hook":   # frame 0 penuh (thumbnail) -> denyut + tajuk 'punch'
-        js.append(f'tl.fromTo("{sel} .tt",{{scale:1}},{{scale:1.07,duration:.22,ease:"power2.out",yoyo:true,repeat:1}},0.30);')
+    if anim == "hook":   # frame 0 penuh (thumbnail) -> punch kuat pada MRSM · SMKA · SBP + denyut kedua pada "blank"
+        js.append(f'tl.fromTo("{sel[:-3]}-t1",{{scale:1}},{{scale:1.12,duration:.16,ease:"power3.out",yoyo:true,repeat:1}},0.12);')
+        js.append(f'tl.fromTo("{sel[:-3]}-t1",{{scale:1}},{{scale:1.06,duration:.18,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false}},{round(w(5),3)});')
         js.append(f'tl.fromTo("{sel[:-3]}",{{y:0}},{{y:-8,duration:{round(dur,3)},ease:"none"}},0);')
         return
     m = {
@@ -109,7 +112,7 @@ def build_gfx():
         i = f"o{n}"; st, en = e["s"], e["e"]; d = round(en - st, 3)
         parts = []
         if e["pre"]: parts.append(f'<span class="pre" id="{i}-pre">{esc(e["pre"])}</span>')
-        if e["title"]: parts.append(f'<span class="tt">{"<br>".join(esc(x) for x in e["title"].split("|"))}</span>')
+        if e["title"]: parts.append('<span class="tt">' + "<br>".join(f'<span class="tl tl{k}" id="{i}-t{k}">{esc(x)}</span>' for k, x in enumerate(e["title"].split("|"))) + '</span>')
         if e["sub"]: parts.append(f'<span class="sub" id="{i}-sub">{esc(e["sub"])}</span>')
         if e["items"]:
             its = []
@@ -182,6 +185,7 @@ def build_root():
         z0, z1 = (1.0, 1.035) if k % 2 == 0 else (1.035, 1.0)
         ir = "" if k == 0 else ",immediateRender:false"
         js.append(f'tl.fromTo("#cam",{{scale:{z0}}},{{scale:{z1},duration:{round(b-a,3)},ease:"sine.inOut"{ir}}},{a});')
+    js.append('tl.fromTo("#punch",{scale:1.10},{scale:1,duration:.55,ease:"expo.out"},0);')   # hook: zoom-in pantas
     for c in CUTS:
         js.append(f'tl.fromTo("#inner",{{scale:1.06,filter:"blur(8px)"}},{{scale:1,filter:"blur(0px)",duration:.32,ease:"expo.out",immediateRender:false}},{round(c,3)});')
     # jump cut -> punch-in bergilir (bukan dalam B-roll produk / logo)
