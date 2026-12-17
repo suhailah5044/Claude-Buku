@@ -18,6 +18,10 @@ for i, (lab, a, b) in enumerate(SEGS):
     d = b - a
     if a == 0.0:   # 2 frame pertama footage = shot lain ("Set Combo PKSK") -> ganti dengan frame 0.067 (audio kekal)
         fc.append(f"[0:v]trim=0.0667:{b},setpts=PTS-STARTPTS,tpad=start_mode=clone:start_duration=0.0667[v{i}]")
+    elif lab == "intro" and b > 49.06:   # crossfade asal TikTok mula 49.1 -> beku frame bersih terakhir
+        fc.append(f"[0:v]trim={a}:49.067,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={b-49.067:.3f}[v{i}]")
+    elif lab == "cta" and a < 49.5:      # hujung crossfade -> mula video pada 49.5
+        fc.append(f"[0:v]trim=49.5:{b},setpts=PTS-STARTPTS,{CROP},tpad=start_mode=clone:start_duration={49.5-a:.3f}[v{i}]")
     else:
         cr = "," + CROP if (lab == "cta" and a < BROLL[1] - 1e-3) else ""
         fc.append(f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS{cr}[v{i}]")

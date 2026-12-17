@@ -7,7 +7,7 @@ Footage: video TikTok lama pengguna (576×1024, dah ada subtitle & logo terbakar
 - **Subtitle baru** (Poppins 600, putih, band atas) dari transkrip yang dibetulkan; disorok semasa logo (tak double).
 - **Jeda & gagap dibuang** (`pipeline/cutlist.py`): jeda > 0.14 s → 0.08 s; "So", "terus" ulang, "Okey,", dan
   "sangat-sangat lengkap… beli satu-satu" (ulang) dibuang. Jump cut → punch-in 1.00/1.05 bergilir.
-- **Hook:** "Anak Tahun 6? · Persediaan awal PKSK 2027" atas shot 0:47 sumber.
+- **Hook:** "Anak Tahun 6 nak masuk MRSM · SMKA · SBP? · Persediaan awal PKSK 2027" atas shot 0:47 sumber (crossfade asal TikTok 49.1–49.5 dielak: beku frame bersih).
 - **Overlay point** (fakta dari pengguna): Bukan setakat BM·BI·Math·Sains / Ledakan Booster PKSK — khusus calon PKSK Tahun 6 /
   Set Combo PKSK / Pelbagai subjek satu buku (8 ✓) / Kecerdasan Insaniah / Karangan Artikulasi / 30 Tip Cemerlang /
   Ujian Setara A·B·C / Nota & Latihan · Contoh Soalan · Penerangan Jawapan / Khusus calon PKSK · Target MRSM·SBP·SMKA.

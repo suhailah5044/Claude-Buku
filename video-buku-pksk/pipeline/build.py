@@ -46,7 +46,7 @@ LOGO = (out_t(0.0, "main"), out_t(4.0, "main"))
 B0, B1 = out_t(BROLL[0], "cta"), out_t(BROLL[1], "cta")
 CHECK = ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Pengetahuan Am", "Kecerdasan Insaniah", "Keperibadian", "Artikulasi Penulisan"]
 EL = [
- o(0.0, INTRO_END, "Anak Tahun 6?", "Persediaan awal PKSK 2027", y=430, anim="hook", sfx="whoosh", cls="hook"),
+ o(0.0, INTRO_END, "Anak Tahun 6 nak masuk|MRSM · SMKA · SBP?", "Persediaan awal PKSK 2027", y=400, anim="hook", sfx="whoosh", cls="hook"),
  o(LOGO[0] + .1, LOGO[1], "Jangan tunggu bulan 8!", "Target MRSM · SBP · SMKA", y=620, anim="rise"),
  o(w(34) - .1, w(34) + 3.4, "Bukan setakat", items=[("BM", w(38)), ("BI", w(39)), ("Math", w(40)), ("Sains", w(42))], anim="words", sfx="pop"),
  o(w(60) - .15, w(60) + 3.5, "Ledakan Booster PKSK", "Khusus untuk calon PKSK Tahun 6", anim="slideL"),
@@ -68,7 +68,7 @@ CSS = f"""
 .in{{display:inline-block;}}
 .pre{{display:block;font:500 22px/1 'Poppins',sans-serif;letter-spacing:.3em;text-transform:uppercase;margin-bottom:12px;opacity:.95}}
 .tt{{display:block;font:700 56px/1.08 'Montserrat',sans-serif;letter-spacing:-.005em;}}
-.hook .tt{{font-size:76px}}
+.hook .tt{{font-size:64px;line-height:1.12}}
 .hook .sub{{font-size:28px}}
 .sub{{display:block;margin-top:14px;font:500 25px/1.3 'Poppins',sans-serif;letter-spacing:.18em;text-transform:uppercase;}}
 .items{{display:block;margin-top:14px;font:500 34px/1.2 'Poppins',sans-serif;letter-spacing:.06em;}}
@@ -109,7 +109,7 @@ def build_gfx():
         i = f"o{n}"; st, en = e["s"], e["e"]; d = round(en - st, 3)
         parts = []
         if e["pre"]: parts.append(f'<span class="pre" id="{i}-pre">{esc(e["pre"])}</span>')
-        if e["title"]: parts.append(f'<span class="tt">{esc(e["title"])}</span>')
+        if e["title"]: parts.append(f'<span class="tt">{"<br>".join(esc(x) for x in e["title"].split("|"))}</span>')
         if e["sub"]: parts.append(f'<span class="sub" id="{i}-sub">{esc(e["sub"])}</span>')
         if e["items"]:
             its = []
@@ -147,6 +147,8 @@ def build_gfx():
         s1 = (w(SUBS[n + 1][0]) - .03) if n + 1 < len(SUBS) and w(SUBS[n + 1][0]) - we(b) < .6 else we(b) + .25
         if any(h0 - .05 < s0 < h1 for h0, h1 in hide): continue
         if s1 <= s0 + .3: s1 = (w(SUBS[n + 1][0]) - .03) if n + 1 < len(SUBS) else s0 + 1.0   # perkataan di sempadan potongan
+        for h0, h1 in hide:
+            if s0 < h0 < s1: s1 = h0 - .02          # jangan terbawa ke bahagian logo
         s0, s1 = round(s0, 3), round(min(s1, DUR), 3)
         i = f"s{n}"
         body.append(f'<div id="{i}" class="clip sb" data-start="{s0}" data-duration="{round(s1-s0,3)}" data-track-index="{10+n%2}">{esc(text)}</div>')
