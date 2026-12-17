@@ -1,97 +1,170 @@
 <template>
 <style>
 #gfx{position:absolute;inset:0;color:#fff;}
-.ov{position:absolute;left:0;width:1080px;text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.55),0 0 1px rgba(0,0,0,.4);}
-.ov.l{left:54px;width:330px;text-align:left;}
+.ov{position:absolute;left:0;width:1080px;text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.6),0 0 1px rgba(0,0,0,.45);}
 .in{display:inline-block;}
-.num{display:block;font:500 22px/1 'Poppins',sans-serif;letter-spacing:.32em;margin-bottom:12px;opacity:.95}
-.num::after{content:"";display:block;width:34px;height:2px;background:#fff;margin:10px auto 0;box-shadow:0 1px 4px rgba(0,0,0,.5)}
-.ov.l .num::after{margin-left:0}
+.pre{display:block;font:500 22px/1 'Poppins',sans-serif;letter-spacing:.3em;text-transform:uppercase;margin-bottom:12px;opacity:.95}
 .tt{display:block;font:700 56px/1.08 'Montserrat',sans-serif;letter-spacing:-.005em;}
-.ov.l .tt{font-size:48px}
-.hook .tt{font-size:64px}
-.sub{display:block;margin-top:14px;font:500 26px/1.3 'Poppins',sans-serif;letter-spacing:.22em;text-transform:uppercase;}
+.hook .tt{font-size:76px}
+.hook .sub{font-size:28px}
+.sub{display:block;margin-top:14px;font:500 25px/1.3 'Poppins',sans-serif;letter-spacing:.18em;text-transform:uppercase;}
 .items{display:block;margin-top:14px;font:500 34px/1.2 'Poppins',sans-serif;letter-spacing:.06em;}
 .it{display:inline-block;margin:0 6px}
 .dot{display:inline-block;margin:0 4px;opacity:.8}
+.grid{display:grid;grid-template-columns:auto auto;column-gap:46px;row-gap:12px;margin:22px auto 0;width:max-content;text-align:left;
+  font:500 29px/1.15 'Poppins',sans-serif;}
+.gi::before{content:"✓";font-weight:700;margin-right:12px;}
+.ln{display:block;font:700 42px/1.2 'Montserrat',sans-serif;}
 .w{display:inline-block;white-space:pre}
+.sb{position:absolute;left:60px;right:60px;top:236px;text-align:center;font:600 36px/1.25 'Poppins',sans-serif;text-shadow:0 2px 14px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.6),0 0 1px rgba(0,0,0,.45);}
 </style>
 <div id="gfx" data-composition-id="gfx" data-width="1080" data-height="1920" data-layout-allow-overlap>
-<div id="o0" class="clip ov hook" data-start="0.0" data-duration="2.394" data-track-index="2" style="top:400px"><div class="in" id="o0-in"><span class="tt">Anak selalu blank?</span><span class="sub" id="o0-sub">Soalan Pengetahuan Am</span></div></div>
-<div id="o1" class="clip ov" data-start="2.457" data-duration="3.573" data-track-index="3" style="top:600px"><div class="in" id="o1-in"><span class="tt">Jangan tunggu bulan 8!</span><span class="sub" id="o1-sub">Persediaan PKSK 2027</span></div></div>
-<div id="o2" class="clip ov" data-start="7.121" data-duration="3.454" data-track-index="2" style="top:360px"><div class="in" id="o2-in"><span class="tt">Bukan setakat</span><span class="items"><span class="it" id="o2-i0">BM</span><span class="dot" id="o2-d1">·</span><span class="it" id="o2-i1">BI</span><span class="dot" id="o2-d2">·</span><span class="it" id="o2-i2">Math</span><span class="dot" id="o2-d3">·</span><span class="it" id="o2-i3">Sains</span></span></div></div>
-<div id="o3" class="clip ov" data-start="12.757" data-duration="3.273" data-track-index="3" style="top:360px"><div class="in" id="o3-in"><span class="tt">Ledakan Booster PKSK</span><span class="sub" id="o3-sub">Khas Tahun 6</span></div></div>
-<div id="o4" class="clip ov" data-start="17.848" data-duration="4.182" data-track-index="2" style="top:360px"><div class="in" id="o4-in"><span class="tt">Set Combo</span><span class="sub" id="o4-sub">Semua lengkap dalam satu set</span></div></div>
-<div id="o5" class="clip ov" data-start="23.212" data-duration="2.954" data-track-index="3" style="top:360px"><div class="in" id="o5-in"><span class="num">01</span><span class="tt">Latihan Akademik</span><span class="sub" id="o5-sub">Ledakan Booster</span></div></div>
-<div id="o6" class="clip ov" data-start="26.257" data-duration="2.909" data-track-index="2" style="top:360px"><div class="in" id="o6-in"><span class="num">02</span><span class="tt">EQ &amp; SQ</span><span class="sub" id="o6-sub">Psikometrik</span></div></div>
-<div id="o7" class="clip ov" data-start="29.848" data-duration="4.0" data-track-index="3" style="top:360px"><div class="in" id="o7-in"><span class="num">03</span><span class="tt">Karangan Artikulasi</span><span class="sub" id="o7-sub">± 80 jenis karangan</span></div></div>
-<div id="o8" class="clip ov" data-start="36.212" data-duration="4.0" data-track-index="2" style="top:360px"><div class="in" id="o8-in"><span class="num">04</span><span class="tt">30 Tip Cemerlang</span><span class="sub" id="o8-sub">Matematik · Teknik menjawab</span></div></div>
-<div id="o9" class="clip ov" data-start="40.848" data-duration="3.394" data-track-index="3" style="top:360px"><div class="in" id="o9-in"><span class="num">05</span><span class="tt">Ujian Setara</span><span class="items"><span class="it" id="o9-i0">Bahagian A</span><span class="dot" id="o9-d1">·</span><span class="it" id="o9-i1">B</span><span class="dot" id="o9-d2">·</span><span class="it" id="o9-i2">C</span></span></div></div>
-<div id="o10" class="clip ov l" data-start="44.908" data-duration="3.818" data-track-index="2" style="top:370px"><div class="in" id="o10-in"><span class="tt">Set Lengkap<br>PKSK</span><span class="sub" id="o10-sub">Semua dalam<br>satu set</span></div></div>
-<div id="o11" class="clip ov l" data-start="48.999" data-duration="3.636" data-track-index="3" style="top:370px"><div class="in" id="o11-in"><span class="tt">Memang<br>berbaloi</span><span class="sub" id="o11-sub">Sangat-sangat<br>lengkap</span></div></div>
-<div id="o12" class="clip ov" data-start="52.999" data-duration="2.694" data-track-index="2" style="top:430px"><div class="in" id="o12-in"><span class="tt">Mula dari sekarang</span><span class="sub" id="o12-sub">Persediaan PKSK 2027</span></div></div>
+<div id="o0" class="clip ov hook" data-start="0.0" data-duration="2.394" data-track-index="2" style="top:430px"><div class="in" id="o0-in"><span class="tt">Anak Tahun 6?</span><span class="sub" id="o0-sub">Persediaan awal PKSK 2027</span></div></div>
+<div id="o1" class="clip ov " data-start="2.494" data-duration="3.415" data-track-index="3" style="top:620px"><div class="in" id="o1-in"><span class="tt">Jangan tunggu bulan 8!</span><span class="sub" id="o1-sub">Target MRSM · SBP · SMKA</span></div></div>
+<div id="o2" class="clip ov " data-start="6.96" data-duration="3.5" data-track-index="2" style="top:380px"><div class="in" id="o2-in"><span class="tt">Bukan setakat</span><span class="items"><span class="it" id="o2-i0">BM</span><span class="dot" id="o2-d1">·</span><span class="it" id="o2-i1">BI</span><span class="dot" id="o2-d2">·</span><span class="it" id="o2-i2">Math</span><span class="dot" id="o2-d3">·</span><span class="it" id="o2-i3">Sains</span></span></div></div>
+<div id="o3" class="clip ov " data-start="12.49" data-duration="3.65" data-track-index="3" style="top:380px"><div class="in" id="o3-in"><span class="tt">Ledakan Booster PKSK</span><span class="sub" id="o3-sub">Khusus untuk calon PKSK Tahun 6</span></div></div>
+<div id="o4" class="clip ov " data-start="16.62" data-duration="3.9" data-track-index="2" style="top:380px"><div class="in" id="o4-in"><span class="pre" id="o4-pre">Sebahagian daripada</span><span class="tt">Set Combo PKSK</span><span class="sub" id="o4-sub">Semua lengkap · Tak perlu beli satu-satu</span></div></div>
+<div id="o5" class="clip ov " data-start="21.18" data-duration="3.15" data-track-index="3" style="top:360px"><div class="in" id="o5-in"><span class="tt">Pelbagai subjek, satu buku</span><div class="grid"><span class="gi" id="o5-g0">Bahasa Melayu</span><span class="gi" id="o5-g4">Pengetahuan Am</span><span class="gi" id="o5-g1">Bahasa Inggeris</span><span class="gi" id="o5-g5">Kecerdasan Insaniah</span><span class="gi" id="o5-g2">Matematik</span><span class="gi" id="o5-g6">Keperibadian</span><span class="gi" id="o5-g3">Sains</span><span class="gi" id="o5-g7">Artikulasi Penulisan</span></div></div></div>
+<div id="o6" class="clip ov " data-start="24.38" data-duration="2.74" data-track-index="2" style="top:380px"><div class="in" id="o6-in"><span class="tt">Kecerdasan Insaniah</span><span class="sub" id="o6-sub">Buku EQ &amp; SQ · Psikometrik</span></div></div>
+<div id="o7" class="clip ov " data-start="27.2" data-duration="3.8" data-track-index="3" style="top:380px"><div class="in" id="o7-in"><span class="tt">Karangan Artikulasi</span><span class="sub" id="o7-sub">± 80 jenis karangan</span></div></div>
+<div id="o8" class="clip ov " data-start="33.3" data-duration="3.9" data-track-index="2" style="top:380px"><div class="in" id="o8-in"><span class="tt">30 Tip Cemerlang</span><span class="sub" id="o8-sub">Matematik · Teknik menjawab</span></div></div>
+<div id="o9" class="clip ov " data-start="37.4" data-duration="3.4" data-track-index="3" style="top:380px"><div class="in" id="o9-in"><span class="tt">Ujian Setara</span><span class="items"><span class="it" id="o9-i0">Bahagian A</span><span class="dot" id="o9-d1">·</span><span class="it" id="o9-i1">B</span><span class="dot" id="o9-d2">·</span><span class="it" id="o9-i2">C</span></span></div></div>
+<div id="o10" class="clip ov " data-start="40.92" data-duration="3.3" data-track-index="2" style="top:290px"><div class="in" id="o10-in"><span class="ln" id="o10-l0">Nota &amp; Latihan</span><span class="ln" id="o10-l1">Contoh Soalan</span><span class="ln" id="o10-l2">Penerangan Jawapan</span></div></div>
+<div id="o11" class="clip ov " data-start="45.816" data-duration="2.544" data-track-index="3" style="top:400px"><div class="in" id="o11-in"><span class="pre" id="o11-pre">Khusus untuk calon PKSK</span><span class="tt">Mula dari sekarang!</span><span class="sub" id="o11-sub">Target MRSM · SBP · SMKA</span></div></div>
+<div id="s0" class="clip sb" data-start="-0.03" data-duration="1.06" data-track-index="10">Selalunya anak-anak kita mesti</div>
+<div id="s1" class="clip sb" data-start="1.03" data-duration="0.86" data-track-index="11">blank kalau dapat soalan</div>
+<div id="s2" class="clip sb" data-start="1.89" data-duration="0.64" data-track-index="10">Pengetahuan Am</div>
+<div id="s6" class="clip sb" data-start="6.11" data-duration="0.92" data-track-index="10">memang rasa laju sangat-sangat</div>
+<div id="s7" class="clip sb" data-start="7.03" data-duration="0.76" data-track-index="11">PKSK pula bukan setakat</div>
+<div id="s8" class="clip sb" data-start="7.79" data-duration="1.56" data-track-index="10">BM, BI, Math dan Sains tau</div>
+<div id="s9" class="clip sb" data-start="9.35" data-duration="1.44" data-track-index="11">Ibu ayah tak tahu nak mula dengan apa?</div>
+<div id="s10" class="clip sb" data-start="10.79" data-duration="1.54" data-track-index="10">Ibu ayah boleh mula dulu dengan</div>
+<div id="s11" class="clip sb" data-start="12.33" data-duration="1.4" data-track-index="11">buku Ledakan Booster PKSK</div>
+<div id="s12" class="clip sb" data-start="13.73" data-duration="0.94" data-track-index="10">khas untuk anak-anak Tahun 6</div>
+<div id="s13" class="clip sb" data-start="14.67" data-duration="1.02" data-track-index="11">Kalau ibu ayah tak nak pening</div>
+<div id="s14" class="clip sb" data-start="15.69" data-duration="1.68" data-track-index="10">terus je ambil set combo macam ni</div>
+<div id="s15" class="clip sb" data-start="17.37" data-duration="1.52" data-track-index="11">sebab set combo macam ni senang</div>
+<div id="s16" class="clip sb" data-start="18.89" data-duration="1.04" data-track-index="10">tak perlu nak beli satu-satu</div>
+<div id="s17" class="clip sb" data-start="19.93" data-duration="0.76" data-track-index="11">semuanya lengkap</div>
+<div id="s18" class="clip sb" data-start="20.69" data-duration="1.26" data-track-index="10">Kita start dengan Ledakan Booster</div>
+<div id="s19" class="clip sb" data-start="21.95" data-duration="1.22" data-track-index="11">untuk latihan akademik</div>
+<div id="s20" class="clip sb" data-start="23.17" data-duration="2.28" data-track-index="10">Lepas tu, buku EQ &amp; SQ</div>
+<div id="s21" class="clip sb" data-start="25.45" data-duration="1.1" data-track-index="11">untuk psikometrik</div>
+<div id="s22" class="clip sb" data-start="26.55" data-duration="1.74" data-track-index="10">Buku Karangan Artikulasi</div>
+<div id="s23" class="clip sb" data-start="28.29" data-duration="1.66" data-track-index="11">lebih kurang 80 jenis karangan</div>
+<div id="s24" class="clip sb" data-start="30.71" data-duration="1.84" data-track-index="10">sebab memang sangat membantu anak-anak</div>
+<div id="s25" class="clip sb" data-start="32.55" data-duration="0.82" data-track-index="11">Lepas tu kita juga ada</div>
+<div id="s26" class="clip sb" data-start="33.37" data-duration="1.8" data-track-index="10">30 Tip Cemerlang Matematik</div>
+<div id="s27" class="clip sb" data-start="35.17" data-duration="2.12" data-track-index="11">bantu anak belajar teknik menjawab</div>
+<div id="s28" class="clip sb" data-start="37.29" data-duration="1.54" data-track-index="10">Dalam set combo ni ada ujian setara</div>
+<div id="s29" class="clip sb" data-start="38.83" data-duration="1.78" data-track-index="11">untuk bahagian A, B dan juga C</div>
+<div id="s30" class="clip sb" data-start="40.61" data-duration="1.4" data-track-index="10">Ibu ayah nak dapatkan set lengkap</div>
+<div id="s31" class="clip sb" data-start="42.01" data-duration="1.06" data-track-index="11">buku PKSK ni?</div>
+<div id="s32" class="clip sb" data-start="43.07" data-duration="0.92" data-track-index="10">Boleh tengok di akaun ni sekarang</div>
+<div id="s33" class="clip sb" data-start="43.99" data-duration="1.846" data-track-index="11">sebab set combo ni memang berbaloi</div>
+<div id="s34" class="clip sb" data-start="45.836" data-duration="1.474" data-track-index="10">Mula daripada sekarang tau ibu ayah!</div>
 </div>
 <script>
 const tl = gsap.timeline({ paused: true });
-tl.fromTo("#o0-in",{scale:1},{scale:1.03,duration:.35,ease:"sine.inOut",yoyo:true,repeat:1},0.25);
+tl.fromTo("#o0-in .tt",{scale:1},{scale:1.07,duration:.22,ease:"power2.out",yoyo:true,repeat:1},0.30);
+tl.fromTo("#o0",{y:0},{y:-8,duration:2.394,ease:"none"},0);
 tl.to("#o0-in",{opacity:0,filter:"blur(6px)",duration:.3,ease:"power2.in"},2.074);
-tl.fromTo("#o1-in",{opacity:0,y:28,filter:"blur(6px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.6,ease:"power3.out"},2.457);
-tl.fromTo("#o1",{y:0},{y:-8,duration:3.573,ease:"none"},2.457);
-tl.fromTo("#o1-sub",{opacity:0,y:10},{opacity:1,y:0,duration:.5,ease:"power2.out"},2.807);
-tl.to("#o1-in",{opacity:0,filter:"blur(6px)",duration:.3,ease:"power2.in"},5.71);
-tl.fromTo("#o2-in",{opacity:0,y:20},{opacity:1,y:0,duration:.5,ease:"power3.out"},7.121);
-tl.fromTo("#o2",{y:0},{y:-8,duration:3.454,ease:"none"},7.121);
-tl.fromTo("#o2-i0",{opacity:0,y:14,filter:"blur(4px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.4,ease:"power3.out"},7.853);
-tl.fromTo("#o2-i1",{opacity:0,y:14,filter:"blur(4px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.4,ease:"power3.out"},8.216);
-tl.fromTo("#o2-d1",{opacity:0},{opacity:.8,duration:.3},8.216);
-tl.fromTo("#o2-i2",{opacity:0,y:14,filter:"blur(4px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.4,ease:"power3.out"},8.544);
-tl.fromTo("#o2-d2",{opacity:0},{opacity:.8,duration:.3},8.544);
-tl.fromTo("#o2-i3",{opacity:0,y:14,filter:"blur(4px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.4,ease:"power3.out"},8.907);
-tl.fromTo("#o2-d3",{opacity:0},{opacity:.8,duration:.3},8.907);
-tl.to("#o2-in",{opacity:0,filter:"blur(6px)",duration:.3,ease:"power2.in"},10.255);
-tl.fromTo("#o3-in",{opacity:0,x:-46},{opacity:1,x:0,duration:.65,ease:"power3.out"},12.757);
-tl.fromTo("#o3",{y:0},{y:-8,duration:3.273,ease:"none"},12.757);
-tl.fromTo("#o3-sub",{opacity:0,y:10},{opacity:1,y:0,duration:.5,ease:"power2.out"},13.107);
-tl.to("#o3-in",{opacity:0,filter:"blur(6px)",duration:.3,ease:"power2.in"},15.71);
-tl.fromTo("#o4-in",{opacity:0,scale:1.08,filter:"blur(14px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:.7,ease:"power2.out"},17.848);
-tl.fromTo("#o4",{y:0},{y:-8,duration:4.182,ease:"none"},17.848);
-tl.fromTo("#o4-sub",{opacity:0,y:10},{opacity:1,y:0,duration:.5,ease:"power2.out"},18.198);
-tl.to("#o4-in",{opacity:0,filter:"blur(6px)",duration:.3,ease:"power2.in"},21.71);
-tl.fromTo("#o5-in",{opacity:1,clipPath:"inset(0% 100% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.8,ease:"power2.inOut"},23.212);
-tl.fromTo("#o5",{y:0},{y:-8,duration:2.954,ease:"none"},23.212);
-tl.fromTo("#o5-sub",{opacity:0,y:10},{opacity:1,y:0,duration:.5,ease:"power2.out"},23.562);
-tl.to("#o5-in",{opacity:0,filter:"blur(6px)",duration:.3,ease:"power2.in"},25.846);
-tl.fromTo("#o6-in",{opacity:0,x:46},{opacity:1,x:0,duration:.65,ease:"power3.out"},26.257);
-tl.fromTo("#o6",{y:0},{y:-8,duration:2.909,ease:"none"},26.257);
-tl.fromTo("#o6-sub",{opacity:0,y:10},{opacity:1,y:0,duration:.5,ease:"power2.out"},26.607);
-tl.to("#o6-in",{opacity:0,filter:"blur(6px)",duration:.3,ease:"power2.in"},28.846);
-tl.fromTo("#o7-in",{opacity:0,y:-26},{opacity:1,y:0,duration:.6,ease:"power3.out"},29.848);
-tl.fromTo("#o7",{y:0},{y:-8,duration:4.0,ease:"none"},29.848);
-tl.fromTo("#o7-sub",{opacity:0,y:10},{opacity:1,y:0,duration:.5,ease:"power2.out"},30.198);
-tl.to("#o7-in",{opacity:0,filter:"blur(6px)",duration:.3,ease:"power2.in"},33.528);
-tl.fromTo("#o8-in",{opacity:0,y:28,filter:"blur(6px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.6,ease:"power3.out"},36.212);
-tl.fromTo("#o8",{y:0},{y:-8,duration:4.0,ease:"none"},36.212);
-tl.fromTo("#o8-sub",{opacity:0,y:10},{opacity:1,y:0,duration:.5,ease:"power2.out"},36.562);
-tl.to("#o8-in",{opacity:0,filter:"blur(6px)",duration:.3,ease:"power2.in"},39.892);
-tl.fromTo("#o9-in",{opacity:0,y:20},{opacity:1,y:0,duration:.5,ease:"power3.out"},40.848);
-tl.fromTo("#o9",{y:0},{y:-8,duration:3.394,ease:"none"},40.848);
-tl.fromTo("#o9-i0",{opacity:0,y:14,filter:"blur(4px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.4,ease:"power3.out"},42.671);
-tl.fromTo("#o9-i1",{opacity:0,y:14,filter:"blur(4px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.4,ease:"power3.out"},43.253);
-tl.fromTo("#o9-d1",{opacity:0},{opacity:.8,duration:.3},43.253);
-tl.fromTo("#o9-i2",{opacity:0,y:14,filter:"blur(4px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.4,ease:"power3.out"},43.798);
-tl.fromTo("#o9-d2",{opacity:0},{opacity:.8,duration:.3},43.798);
-tl.to("#o9-in",{opacity:0,filter:"blur(6px)",duration:.3,ease:"power2.in"},43.922);
-tl.fromTo("#o10-in",{opacity:0,x:-46},{opacity:1,x:0,duration:.65,ease:"power3.out"},44.908);
-tl.fromTo("#o10",{y:0},{y:-8,duration:3.818,ease:"none"},44.908);
-tl.fromTo("#o10-sub",{opacity:0,y:10},{opacity:1,y:0,duration:.5,ease:"power2.out"},45.258);
-tl.to("#o10-in",{opacity:0,filter:"blur(6px)",duration:.3,ease:"power2.in"},48.406);
-tl.fromTo("#o11-in",{opacity:0,scale:1.08,filter:"blur(14px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:.7,ease:"power2.out"},48.999);
-tl.fromTo("#o11",{y:0},{y:-8,duration:3.636,ease:"none"},48.999);
-tl.fromTo("#o11-sub",{opacity:0,y:10},{opacity:1,y:0,duration:.5,ease:"power2.out"},49.349);
-tl.to("#o11-in",{opacity:0,filter:"blur(6px)",duration:.3,ease:"power2.in"},52.315);
-tl.fromTo("#o12-in",{opacity:1,clipPath:"inset(0% 100% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.8,ease:"power2.inOut"},52.999);
-tl.fromTo("#o12",{y:0},{y:-8,duration:2.694,ease:"none"},52.999);
-tl.fromTo("#o12-sub",{opacity:0,y:10},{opacity:1,y:0,duration:.5,ease:"power2.out"},53.349);
+tl.fromTo("#o1-in",{opacity:0,y:28,filter:"blur(6px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.6,ease:"power3.out"},2.494);
+tl.fromTo("#o1",{y:0},{y:-8,duration:3.415,ease:"none"},2.494);
+tl.fromTo("#o1-sub",{opacity:0,y:10},{opacity:1,y:0,duration:.5,ease:"power2.out"},2.844);
+tl.to("#o1-in",{opacity:0,filter:"blur(6px)",duration:.3,ease:"power2.in"},5.589);
+tl.fromTo("#o2-in",{opacity:0,y:20},{opacity:1,y:0,duration:.5,ease:"power3.out"},6.96);
+tl.fromTo("#o2",{y:0},{y:-8,duration:3.5,ease:"none"},6.96);
+tl.fromTo("#o2-i0",{opacity:0,y:14,filter:"blur(4px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.4,ease:"power3.out"},7.77);
+tl.fromTo("#o2-i1",{opacity:0,y:14,filter:"blur(4px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.4,ease:"power3.out"},8.11);
+tl.fromTo("#o2-d1",{opacity:0},{opacity:.8,duration:.3},8.11);
+tl.fromTo("#o2-i2",{opacity:0,y:14,filter:"blur(4px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.4,ease:"power3.out"},8.39);
+tl.fromTo("#o2-d2",{opacity:0},{opacity:.8,duration:.3},8.39);
+tl.fromTo("#o2-i3",{opacity:0,y:14,filter:"blur(4px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.4,ease:"power3.out"},8.79);
+tl.fromTo("#o2-d3",{opacity:0},{opacity:.8,duration:.3},8.79);
+tl.to("#o2-in",{opacity:0,filter:"blur(6px)",duration:.3,ease:"power2.in"},10.14);
+tl.fromTo("#o3-in",{opacity:0,x:-46},{opacity:1,x:0,duration:.65,ease:"power3.out"},12.49);
+tl.fromTo("#o3",{y:0},{y:-8,duration:3.65,ease:"none"},12.49);
+tl.fromTo("#o3-sub",{opacity:0,y:10},{opacity:1,y:0,duration:.5,ease:"power2.out"},12.84);
+tl.to("#o3-in",{opacity:0,filter:"blur(6px)",duration:.3,ease:"power2.in"},15.82);
+tl.fromTo("#o4-in",{opacity:0,scale:1.08,filter:"blur(14px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:.7,ease:"power2.out"},16.62);
+tl.fromTo("#o4",{y:0},{y:-8,duration:3.9,ease:"none"},16.62);
+tl.fromTo("#o4-pre",{opacity:0,y:-8},{opacity:.95,y:0,duration:.45,ease:"power2.out"},16.67);
+tl.fromTo("#o4-sub",{opacity:0,y:10},{opacity:1,y:0,duration:.5,ease:"power2.out"},16.97);
+tl.to("#o4-in",{opacity:0,filter:"blur(6px)",duration:.3,ease:"power2.in"},20.2);
+tl.fromTo("#o5-in",{clipPath:"inset(0% 100% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.8,ease:"power2.inOut"},21.18);
+tl.fromTo("#o5",{y:0},{y:-8,duration:3.15,ease:"none"},21.18);
+tl.fromTo("#o5-g0",{opacity:0,x:-14},{opacity:1,x:0,duration:.35,ease:"power2.out"},21.63);
+tl.fromTo("#o5-g1",{opacity:0,x:-14},{opacity:1,x:0,duration:.35,ease:"power2.out"},21.87);
+tl.fromTo("#o5-g2",{opacity:0,x:-14},{opacity:1,x:0,duration:.35,ease:"power2.out"},22.11);
+tl.fromTo("#o5-g3",{opacity:0,x:-14},{opacity:1,x:0,duration:.35,ease:"power2.out"},22.35);
+tl.fromTo("#o5-g4",{opacity:0,x:-14},{opacity:1,x:0,duration:.35,ease:"power2.out"},22.59);
+tl.fromTo("#o5-g5",{opacity:0,x:-14},{opacity:1,x:0,duration:.35,ease:"power2.out"},22.83);
+tl.fromTo("#o5-g6",{opacity:0,x:-14},{opacity:1,x:0,duration:.35,ease:"power2.out"},23.07);
+tl.fromTo("#o5-g7",{opacity:0,x:-14},{opacity:1,x:0,duration:.35,ease:"power2.out"},23.31);
+tl.to("#o5-in",{opacity:0,filter:"blur(6px)",duration:.3,ease:"power2.in"},24.01);
+tl.fromTo("#o6-in",{opacity:0,x:46},{opacity:1,x:0,duration:.65,ease:"power3.out"},24.38);
+tl.fromTo("#o6",{y:0},{y:-8,duration:2.74,ease:"none"},24.38);
+tl.fromTo("#o6-sub",{opacity:0,y:10},{opacity:1,y:0,duration:.5,ease:"power2.out"},24.73);
+tl.to("#o6-in",{opacity:0,filter:"blur(6px)",duration:.3,ease:"power2.in"},26.8);
+tl.fromTo("#o7-in",{opacity:0,y:-26},{opacity:1,y:0,duration:.6,ease:"power3.out"},27.2);
+tl.fromTo("#o7",{y:0},{y:-8,duration:3.8,ease:"none"},27.2);
+tl.fromTo("#o7-sub",{opacity:0,y:10},{opacity:1,y:0,duration:.5,ease:"power2.out"},27.55);
+tl.to("#o7-in",{opacity:0,filter:"blur(6px)",duration:.3,ease:"power2.in"},30.68);
+tl.fromTo("#o8-in",{opacity:0,y:28,filter:"blur(6px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.6,ease:"power3.out"},33.3);
+tl.fromTo("#o8",{y:0},{y:-8,duration:3.9,ease:"none"},33.3);
+tl.fromTo("#o8-sub",{opacity:0,y:10},{opacity:1,y:0,duration:.5,ease:"power2.out"},33.65);
+tl.to("#o8-in",{opacity:0,filter:"blur(6px)",duration:.3,ease:"power2.in"},36.88);
+tl.fromTo("#o9-in",{opacity:0,y:20},{opacity:1,y:0,duration:.5,ease:"power3.out"},37.4);
+tl.fromTo("#o9",{y:0},{y:-8,duration:3.4,ease:"none"},37.4);
+tl.fromTo("#o9-i0",{opacity:0,y:14,filter:"blur(4px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.4,ease:"power3.out"},39.21);
+tl.fromTo("#o9-i1",{opacity:0,y:14,filter:"blur(4px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.4,ease:"power3.out"},39.79);
+tl.fromTo("#o9-d1",{opacity:0},{opacity:.8,duration:.3},39.79);
+tl.fromTo("#o9-i2",{opacity:0,y:14,filter:"blur(4px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.4,ease:"power3.out"},40.33);
+tl.fromTo("#o9-d2",{opacity:0},{opacity:.8,duration:.3},40.33);
+tl.to("#o9-in",{opacity:0,filter:"blur(6px)",duration:.3,ease:"power2.in"},40.48);
+tl.fromTo("#o10-in",{opacity:1},{opacity:1,duration:.01},40.92);
+tl.fromTo("#o10",{y:0},{y:-8,duration:3.3,ease:"none"},40.92);
+tl.fromTo("#o10-l0",{opacity:0,y:22,filter:"blur(6px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.55,ease:"power3.out"},40.92);
+tl.fromTo("#o10-l1",{opacity:0,y:22,filter:"blur(6px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.55,ease:"power3.out"},41.47);
+tl.fromTo("#o10-l2",{opacity:0,y:22,filter:"blur(6px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.55,ease:"power3.out"},42.02);
+tl.to("#o10-in",{opacity:0,filter:"blur(6px)",duration:.3,ease:"power2.in"},43.9);
+tl.fromTo("#o11-in",{clipPath:"inset(0% 100% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.8,ease:"power2.inOut"},45.816);
+tl.fromTo("#o11",{y:0},{y:-8,duration:2.544,ease:"none"},45.816);
+tl.fromTo("#o11-pre",{opacity:0,y:-8},{opacity:.95,y:0,duration:.45,ease:"power2.out"},45.866);
+tl.fromTo("#o11-sub",{opacity:0,y:10},{opacity:1,y:0,duration:.5,ease:"power2.out"},46.166);
+tl.fromTo("#s0",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},-0.03);
+tl.fromTo("#s1",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},1.03);
+tl.fromTo("#s2",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},1.89);
+tl.fromTo("#s6",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},6.11);
+tl.fromTo("#s7",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},7.03);
+tl.fromTo("#s8",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},7.79);
+tl.fromTo("#s9",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},9.35);
+tl.fromTo("#s10",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},10.79);
+tl.fromTo("#s11",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},12.33);
+tl.fromTo("#s12",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},13.73);
+tl.fromTo("#s13",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},14.67);
+tl.fromTo("#s14",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},15.69);
+tl.fromTo("#s15",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},17.37);
+tl.fromTo("#s16",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},18.89);
+tl.fromTo("#s17",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},19.93);
+tl.fromTo("#s18",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},20.69);
+tl.fromTo("#s19",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},21.95);
+tl.fromTo("#s20",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},23.17);
+tl.fromTo("#s21",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},25.45);
+tl.fromTo("#s22",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},26.55);
+tl.fromTo("#s23",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},28.29);
+tl.fromTo("#s24",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},30.71);
+tl.fromTo("#s25",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},32.55);
+tl.fromTo("#s26",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},33.37);
+tl.fromTo("#s27",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},35.17);
+tl.fromTo("#s28",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},37.29);
+tl.fromTo("#s29",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},38.83);
+tl.fromTo("#s30",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},40.61);
+tl.fromTo("#s31",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},42.01);
+tl.fromTo("#s32",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},43.07);
+tl.fromTo("#s33",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},43.99);
+tl.fromTo("#s34",{opacity:0,y:8,scale:.97},{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"},45.836);
 window.__timelines["gfx"] = tl;
 </script>
 </template>

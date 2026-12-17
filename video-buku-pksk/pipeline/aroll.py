@@ -1,19 +1,26 @@
 #!/usr/bin/env python3
-"""assets/aroll.mp4: potong & susun segmen, speed 1.1x (pitch kekal), naik skala 576x1024 -> 1080x1920.
+"""assets/aroll.mp4 (dari footage yang dah dibersihkan oleh decap.py): potong & susun kepingan edl.json, speed 1.1x (pitch kekal), naik skala 576x1024 -> 1080x1920.
 Tiada ubah warna/cahaya (footage dah diedit). Fade audio 10 ms di setiap potongan.
 Guna: python3 pipeline/aroll.py /path/raw.mov"""
 import sys, os, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from edl import SEGS, SPEED, HOLD
+from edl import PIECES, SPEED, HOLD, BROLL
 src = sys.argv[1]
 out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets/aroll.mp4")
 fc, cat = [], ""
-for i, (a, b, _) in enumerate(SEGS):
+# pecah kepingan pada sempadan B-roll produk
+SEGS = []
+for lab, a, b in PIECES:
+    if a < BROLL[1] < b and lab == "cta": SEGS += [(lab, a, BROLL[1]), (lab, BROLL[1], b)]
+    else: SEGS.append((lab, a, b))
+CROP = "crop=368:654:104:370,scale=576:1024:flags=lanczos"   # close-up produk (buku + tangan), tanpa muka
+for i, (lab, a, b) in enumerate(SEGS):
     d = b - a
     if a == 0.0:   # 2 frame pertama footage = shot lain ("Set Combo PKSK") -> ganti dengan frame 0.067 (audio kekal)
         fc.append(f"[0:v]trim=0.0667:{b},setpts=PTS-STARTPTS,tpad=start_mode=clone:start_duration=0.0667[v{i}]")
     else:
-        fc.append(f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS[v{i}]")
+        cr = "," + CROP if (lab == "cta" and a < BROLL[1] - 1e-3) else ""
+        fc.append(f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS{cr}[v{i}]")
     fc.append(f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.010,afade=t=out:st={d-0.010:.3f}:d=0.010[a{i}]")
     cat += f"[v{i}][a{i}]"
 fc.append(f"{cat}concat=n={len(SEGS)}:v=1:a=1[vc][ac]")

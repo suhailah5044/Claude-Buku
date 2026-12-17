@@ -8,11 +8,13 @@
 @font-face{font-family:'Montserrat';src:url('assets/fonts/Montserrat-600.woff2') format('woff2');font-weight:600;font-display:block}
 @font-face{font-family:'Montserrat';src:url('assets/fonts/Montserrat-700.woff2') format('woff2');font-weight:700;font-display:block}
 @font-face{font-family:'Poppins';src:url('assets/fonts/Poppins-500.woff2') format('woff2');font-weight:500;font-display:block}
+@font-face{font-family:'Poppins';src:url('assets/fonts/Poppins-600.woff2') format('woff2');font-weight:600;font-display:block}
 * { margin:0; padding:0; box-sizing:border-box; }
 html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
 #root { position:relative; width:1080px; height:1920px; overflow:hidden; }
 #cam { position:absolute; left:0; top:0; width:1080px; height:1920px; z-index:2; }
-#inner { position:absolute; inset:0; }
+#inner, #punch { position:absolute; inset:0; }
+#punch { transform-origin:50% 45%; }
 #aroll { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
 .lg { position:absolute; filter:drop-shadow(0 3px 6px rgba(0,0,0,.30)); }
 #plate { position:absolute; left:70px; top:216px; width:995px; height:284px; }
@@ -20,40 +22,53 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="55.693" data-width="1080" data-height="1920">
-<div id="cam"><div id="inner"><video id="aroll" class="clip" src="assets/aroll.mp4" data-start="0" data-duration="55.693" data-media-start="0" data-track-index="1" playsinline data-has-audio="true"></video>
-<img id="plate" class="clip" src="assets/plate-logo.png" data-start="2.394" data-duration="3.636" data-track-index="5" />
-<img id="lg0" class="clip lg" src="assets/logo-mrsm.png" data-start="2.394" data-duration="3.636" data-track-index="6" style="left:80px;top:247px;width:230px;height:176px" />
-<img id="lg1" class="clip lg" src="assets/logo-smka.png" data-start="2.394" data-duration="3.636" data-track-index="7" style="left:395px;top:304px;width:290px;height:63px" />
-<img id="lg2" class="clip lg" src="assets/logo-sbp.png" data-start="2.394" data-duration="3.636" data-track-index="8" style="left:748px;top:265px;width:280px;height:140px" /></div></div>
-<div id="gfx" data-composition-id="gfx" data-composition-src="compositions/gfx.html" data-start="0" data-duration="55.693" data-track-index="30" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:20"></div>
-<div id="fade" class="clip" data-start="55.093" data-duration="0.6" data-track-index="40"></div>
+<div id="root" data-composition-id="main" data-start="0" data-duration="48.36" data-width="1080" data-height="1920">
+<div id="cam"><div id="inner"><div id="punch"><video id="aroll" class="clip" src="assets/aroll.mp4" data-start="0" data-duration="48.36" data-media-start="0" data-track-index="1" playsinline data-has-audio="true"></video>
+<img id="plate" class="clip" src="assets/plate-logo.png" data-start="2.394" data-duration="3.515" data-track-index="5" />
+<img id="lg0" class="clip lg" src="assets/logo-mrsm.png" data-start="2.394" data-duration="3.515" data-track-index="6" style="left:80px;top:247px;width:230px;height:176px" />
+<img id="lg1" class="clip lg" src="assets/logo-smka.png" data-start="2.394" data-duration="3.515" data-track-index="7" style="left:395px;top:304px;width:290px;height:63px" />
+<img id="lg2" class="clip lg" src="assets/logo-sbp.png" data-start="2.394" data-duration="3.515" data-track-index="8" style="left:748px;top:265px;width:280px;height:140px" /></div></div></div>
+<div id="gfx" data-composition-id="gfx" data-composition-src="compositions/gfx.html" data-start="0" data-duration="48.36" data-track-index="30" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:20"></div>
+<div id="fade" class="clip" data-start="47.76" data-duration="0.6" data-track-index="40"></div>
 </div>
 <script>
 const tl = gsap.timeline({ paused: true });
 tl.set("#cam",{scale:1,transformOrigin:"50% 58%"},0);
-tl.fromTo("#cam",{scale:1.0},{scale:1.035,duration:2.457,ease:"sine.inOut"},0);
-tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:4.664,ease:"sine.inOut",immediateRender:false},2.457);
-tl.fromTo("#cam",{scale:1.0},{scale:1.035,duration:5.636,ease:"sine.inOut",immediateRender:false},7.121);
-tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:5.091,ease:"sine.inOut",immediateRender:false},12.757);
-tl.fromTo("#cam",{scale:1.0},{scale:1.035,duration:5.364,ease:"sine.inOut",immediateRender:false},17.848);
-tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:3.045,ease:"sine.inOut",immediateRender:false},23.212);
-tl.fromTo("#cam",{scale:1.0},{scale:1.035,duration:3.591,ease:"sine.inOut",immediateRender:false},26.257);
-tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:6.364,ease:"sine.inOut",immediateRender:false},29.848);
-tl.fromTo("#cam",{scale:1.0},{scale:1.035,duration:4.636,ease:"sine.inOut",immediateRender:false},36.212);
-tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:4.06,ease:"sine.inOut",immediateRender:false},40.848);
-tl.fromTo("#cam",{scale:1.0},{scale:1.035,duration:4.091,ease:"sine.inOut",immediateRender:false},44.908);
-tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:4.0,ease:"sine.inOut",immediateRender:false},48.999);
-tl.fromTo("#cam",{scale:1.0},{scale:1.035,duration:2.694,ease:"sine.inOut",immediateRender:false},52.999);
+tl.fromTo("#cam",{scale:1.0},{scale:1.035,duration:2.494,ease:"sine.inOut"},0);
+tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:4.466,ease:"sine.inOut",immediateRender:false},2.494);
+tl.fromTo("#cam",{scale:1.0},{scale:1.035,duration:5.53,ease:"sine.inOut",immediateRender:false},6.96);
+tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:4.13,ease:"sine.inOut",immediateRender:false},12.49);
+tl.fromTo("#cam",{scale:1.0},{scale:1.035,duration:4.56,ease:"sine.inOut",immediateRender:false},16.62);
+tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:3.2,ease:"sine.inOut",immediateRender:false},21.18);
+tl.fromTo("#cam",{scale:1.0},{scale:1.035,duration:2.82,ease:"sine.inOut",immediateRender:false},24.38);
+tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:6.1,ease:"sine.inOut",immediateRender:false},27.2);
+tl.fromTo("#cam",{scale:1.0},{scale:1.035,duration:4.1,ease:"sine.inOut",immediateRender:false},33.3);
+tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:3.52,ease:"sine.inOut",immediateRender:false},37.4);
+tl.fromTo("#cam",{scale:1.0},{scale:1.035,duration:4.896,ease:"sine.inOut",immediateRender:false},40.92);
+tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:2.544,ease:"sine.inOut",immediateRender:false},45.816);
 tl.fromTo("#inner",{scale:1.06,filter:"blur(8px)"},{scale:1,filter:"blur(0px)",duration:.32,ease:"expo.out",immediateRender:false},2.394);
-tl.fromTo("#inner",{scale:1.06,filter:"blur(8px)"},{scale:1,filter:"blur(0px)",duration:.32,ease:"expo.out",immediateRender:false},44.242);
+tl.fromTo("#inner",{scale:1.06,filter:"blur(8px)"},{scale:1,filter:"blur(0px)",duration:.32,ease:"expo.out",immediateRender:false},40.545);
+tl.fromTo("#inner",{scale:1.06,filter:"blur(8px)"},{scale:1,filter:"blur(0px)",duration:.32,ease:"expo.out",immediateRender:false},45.727);
+tl.set("#punch",{scale:1.05},10.818);
+tl.set("#punch",{scale:1.0},13.485);
+tl.set("#punch",{scale:1.05},14.726);
+tl.set("#punch",{scale:1.0},17.363);
+tl.set("#punch",{scale:1.05},20.696);
+tl.set("#punch",{scale:1.0},23.12);
+tl.set("#punch",{scale:1.05},24.484);
+tl.set("#punch",{scale:1.0},25.847);
+tl.set("#punch",{scale:1.05},28.271);
+tl.set("#punch",{scale:1.0},32.362);
+tl.set("#punch",{scale:1.05},35.059);
+tl.set("#punch",{scale:1.0},37.181);
+tl.set("#punch",{scale:1.05},40.272);
 tl.fromTo("#lg0",{opacity:0,scale:.82,y:14},{opacity:1,scale:1,y:0,duration:.5,ease:"back.out(1.6)"},2.444);
-tl.to("#lg0",{opacity:0,duration:.22,ease:"power1.in"},5.77);
+tl.to("#lg0",{opacity:0,duration:.22,ease:"power1.in"},5.649);
 tl.fromTo("#lg1",{opacity:0,scale:.82,y:14},{opacity:1,scale:1,y:0,duration:.5,ease:"back.out(1.6)"},2.584);
-tl.to("#lg1",{opacity:0,duration:.22,ease:"power1.in"},5.77);
+tl.to("#lg1",{opacity:0,duration:.22,ease:"power1.in"},5.649);
 tl.fromTo("#lg2",{opacity:0,scale:.82,y:14},{opacity:1,scale:1,y:0,duration:.5,ease:"back.out(1.6)"},2.724);
-tl.to("#lg2",{opacity:0,duration:.22,ease:"power1.in"},5.77);
-tl.fromTo("#fade",{opacity:0},{opacity:1,duration:.5,ease:"power1.in"},55.193);
+tl.to("#lg2",{opacity:0,duration:.22,ease:"power1.in"},5.649);
+tl.fromTo("#fade",{opacity:0},{opacity:1,duration:.5,ease:"power1.in"},47.86);
 window.__timelines["main"] = tl;
 </script>
 </body>
