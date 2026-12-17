@@ -36,8 +36,19 @@ def tap(seed=0):
     x2 = np.zeros_like(x); k = int(0.018 * SR); x2[k:] = x[:-k] * 0.45   # dua lapis = 'selak kertas' halus
     return _norm(x + x2)
 
-KIT = {"whoosh": [whoosh(0), whoosh(1, .36)], "pop": [pop(0), pop(1)], "air": [air(0)], "tap": [tap(0)]}
-GAIN = {"whoosh": 0.13, "pop": 0.22, "air": 0.07, "tap": 0.18}
+def toing(var=0):
+    """'Bubble pop' bernada - pengguna suka untuk Gaya Kuning (bunyi pada setiap kotak)."""
+    k = [1.0, 1.12, 0.93][var % 3]
+    t = np.arange(int(0.13 * SR)) / SR
+    f = (320 + 980 * np.exp(-t / 0.016)) * k
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * (1 - np.exp(-t / 0.0012)) * np.exp(-t / 0.032)
+    thump = np.sin(2 * np.pi * 140 * k * t) * np.exp(-t / 0.022) * 0.35
+    rng = np.random.default_rng(7 + var)
+    click = np.diff(np.concatenate([[0], rng.standard_normal(len(t))])) * np.exp(-t / 0.0018) * 0.10
+    return _norm(body + thump + click)
+
+KIT = {"toing": [toing(i) for i in range(3)], "whoosh": [whoosh(0), whoosh(1, .36)], "pop": [pop(0), pop(1)], "air": [air(0)], "tap": [tap(0)]}
+GAIN = {"toing": 0.26, "whoosh": 0.13, "pop": 0.22, "air": 0.07, "tap": 0.18}
 LEAD = {"whoosh": 0.12, "air": 0.15}
 
 def make_track(events, dur):

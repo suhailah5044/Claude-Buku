@@ -1,13 +1,13 @@
 #!/bin/bash
 # Bina + render satu varian: bash pipeline/run_variant.sh N [snap]   (N = 2..5)
-# Perlu dalam $SRC: clean.mp4 (decap), a16.wav; model mediapipe dalam $MODEL.
+# Perlu dalam $SRC: clean_vox.mp4 (decap + suara sahaja, muzik dibuang Demucs htdemucs_ft), a16.wav; model mediapipe dalam $MODEL.
 set -e
 N=$1; P=$(cd "$(dirname "$0")/.." && pwd)
 SRC=${SRC:-/tmp/claude-0/s/068210415519/scratchpad/pksk}; MODEL=${MODEL:-/tmp/claude-0/s/068210415519/scratchpad/models/selfie_multiclass_256x256.tflite}
 export PKSK_V=$N
 cd $P
 python3 pipeline/cutlist.py $SRC/a16.wav | cut -c1-60
-python3 pipeline/aroll.py $SRC/clean.mp4 && mv assets/aroll_v$N.mp4 $SRC/aroll_base_v$N.mp4
+python3 pipeline/aroll.py $SRC/clean_vox.mp4 && mv assets/aroll_v$N.mp4 $SRC/aroll_base_v$N.mp4
 read LAB BIG END < <(python3 -c "import sys;sys.path.insert(0,'pipeline');from variants import CFG as c;print(c['wall'][0].replace(' ','_'),c['wall'][1].replace(' ','_'),c['end_wall'])")
 node pipeline/behind_text.cjs _v$N "${LAB//_/ }" "${BIG//_/ }" "$END"
 python3 pipeline/behind.py $SRC/aroll_base_v$N.mp4 $MODEL 2>&1 | grep frames

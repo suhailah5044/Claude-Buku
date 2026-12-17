@@ -129,7 +129,28 @@ def enter(sel, anim, t, js, dur):
 
 def esc(s): return html.escape(s)
 
+def build_gfx_v():
+    """Varian: gaya editing sendiri (pipeline/styles.py), overlay satu baris, tiada subtitle."""
+    import styles
+    st = CFG["style"]
+    body, js, sfx = styles.render(EL, st)
+    if st == "reel": body.insert(0, '<div id="topgrad"></div>')
+    doc = f"""<template>
+<style>#gfx{{{{position:absolute;inset:0;}}}}{styles.CSS[st]}</style>
+<div id="gfx" data-composition-id="gfx" data-width="{W}" data-height="{H}" data-layout-allow-overlap>
+{chr(10).join(body)}
+</div>
+<script>
+const tl = gsap.timeline({{{{ paused: true }}}});
+{chr(10).join(js)}
+window.__timelines["gfx"] = tl;
+</script>
+</template>
+"""
+    return doc.replace("{{", "{").replace("}}", "}"), sfx
+
 def build_gfx():
+    if CFG: return build_gfx_v()
     body, js, sfx = [], [], []
     for n, e in enumerate(EL):
         i = f"o{n}"; st, en = e["s"], e["e"]; d = round(en - st, 3)
@@ -226,6 +247,9 @@ def build_root():
     js.append(f'tl.fromTo("#fade",{{opacity:0}},{{opacity:1,duration:.5,ease:"power1.in"}},{round(DUR-.5,3)});')
     ff = "\n".join(f"@font-face{{font-family:'{f}';src:url('assets/fonts/{f}-{wt}.woff2') format('woff2');font-weight:{wt};font-display:block}}"
                    for f, wt in [("Montserrat", 600), ("Montserrat", 700), ("Poppins", 500)])
+    if CFG:
+        import styles
+        ff += "\n" + "\n".join(f"@font-face{{font-family:'{f}';src:url('assets/fonts/{fn}') format('woff2');font-weight:{wt};font-display:block}}" for f, fn, wt in styles.FONTS)
     ff += "\n@font-face{font-family:'Poppins';src:url('assets/fonts/Poppins-600.woff2') format('woff2');font-weight:600;font-display:block}"
     plate = f'<img id="plate" class="clip" src="assets/plate-logo.png" data-start="{L0}" data-duration="{LD}" data-track-index="5" />\n' if LOGO else ""
     return f"""<!doctype html>

@@ -9,7 +9,7 @@ await p.goto('file://'+path.resolve(__dirname,'behind_text.html'));
 for(const [n,items] of L){await p.evaluate(it=>{document.getElementById('c').innerHTML=it.map(([c,t,y])=>`<div class="${c}" style="top:${y}px">${t}</div>`).join('')},items);
 await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);
 await p.evaluate(()=>{for(const e of document.querySelectorAll('.big')){e.innerHTML=`<span>${e.textContent}</span>`;const w=e.firstChild.getBoundingClientRect().width;
- if(w>940){const fs=330*940/w;e.style.fontSize=fs+'px';e.style.top=(parseFloat(e.style.top)+(330-fs)*0.55)+'px';}}});
+ if(w>880){const fs=330*880/w;e.style.fontSize=fs+'px';e.style.top=(parseFloat(e.style.top)+(330-fs)*0.55)+'px';}}});
 await p.waitForTimeout(300);
 await p.screenshot({path:path.resolve(__dirname,`../assets/behind/${n}${sfx}.png`),omitBackground:true});}
 await b.close()})();

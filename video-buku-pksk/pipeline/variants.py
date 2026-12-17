@@ -1,7 +1,8 @@
 """4 video tambahan (v2-v5) dari footage yang sama. Pilih dengan env PKSK_V=2..5 (tiada = video utama).
 Setiap varian berbeza KESELURUHAN: hook (ayat pembuka lain), susunan ayat, panjang, tulisan dinding belakang kepala,
 teks overlay, animasi masuk, SFX, crop b-roll produk.
-Permintaan pengguna: "xbk dua 3 line, just overlay je" -> overlay SATU baris sahaja, tiada subtitle.
+Gaya editing lain setiap video (pipeline/styles.py): v2 kuning, v3 kaca, v4 reel, v5 algebra.
+Muzik latar footage asal dibuang (Demucs vocals). Permintaan pengguna: "xbk dua 3 line, just overlay je" -> overlay SATU baris sahaja, tiada subtitle.
 Semua suara asal pengguna. Tiada rujukan tarikh (bulan 8 / pendaftaran) - video untuk persediaan 2027."""
 import os
 
@@ -23,21 +24,23 @@ SENT = {
 # overlay: (indeks perkataan words_src, teks SATU baris, animasi, sfx|None)
 V = {
  "2": dict(
+    style="kuning",
     order=["S2", "S1", "S4", "S5", "S6", "S7", "S8", "SI", "SC1", "SC2"],
-    hook="Tahun 6 nak mula dengan apa?", hook_word=None,
+    hook="*Tahun 6* nak mula dengan apa?", hook_word=None,
     wall=("PERSEDIAAN PKSK TAHUN 6", "BOOSTER"), end_wall="2027",
     crop="crop=368:654:104:370",
-    ov=[(59, "Ledakan Booster PKSK", "drop", "whoosh"),
-        (34, "Bukan setakat BM · BI · Math · Sains", "pop", None),
-        (106, "Nota & Latihan", "slideL", None),
+    ov=[(59, "*Ledakan Booster* PKSK", "drop", "whoosh"),
+        (34, "Bukan setakat *BM · BI · Math · Sains*", "pop", None),
+        (106, "*Nota* & *Latihan*", "slideL", None),
         (116, "Kecerdasan Insaniah · Keperibadian", "zoom", "pop"),
-        (124, "Artikulasi Penulisan", "flip", None),
-        (151, "30 Tip Cemerlang Matematik", "slideR", None),
+        (124, "*Artikulasi* Penulisan", "flip", None),
+        (151, "*30 Tip* Cemerlang Matematik", "slideR", None),
         (170, "Contoh Soalan + Penerangan Jawapan", "pop", "tap"),
-        (1, "Pengetahuan Am pun ada!", "drop", None),
+        (1, "*Pengetahuan Am* pun ada!", "drop", None),
         (184, "Set Combo PKSK lengkap", "zoom", "air"),
-        (214, "Target MRSM · SBP · SMKA", "rise", "whoosh")]),
+        (214, "Target *MRSM · SBP · SMKA*", "rise", "whoosh")]),
  "3": dict(
+    style="kaca",
     order=["S3", "SI", "S1", "S4", "S5", "S6", "S8", "SC1", "SC2"],
     hook="Tak nak pening? Ambil Set Combo!", hook_word=None,
     wall=("SET LENGKAP PKSK", "COMBO"), end_wall="PKSK",
@@ -52,31 +55,33 @@ V = {
         (183, "Nota · Latihan · Contoh Soalan", "rise", None),
         (214, "Khusus calon PKSK Tahun 6", "zoom", "air")]),
  "4": dict(
+    style="reel",
     order=["S6", "S1", "S2", "S5", "S7", "S8", "SC1", "SC2"],
-    hook="80 jenis karangan untuk PKSK!", hook_word=None,
+    hook="*80 jenis* karangan PKSK!", hook_word=None,
     wall=("JENIS KARANGAN", "80"), end_wall="2027",
     crop="crop=360:640:120:384",
-    ov=[(125, "Artikulasi Penulisan", "slideL", "pop"),
+    ov=[(125, "*Artikulasi* Penulisan", "slideL", "pop"),
         (38, "Bukan setakat BM · BI · Math · Sains", "rise", None),
         (59, "Mula dengan Ledakan Booster", "drop", "whoosh"),
-        (116, "EQ · SQ · Psikometrik", "zoom", None),
-        (151, "30 Tip Cemerlang Matematik", "flip", "tap"),
+        (116, "*EQ · SQ* · Psikometrik", "zoom", None),
+        (151, "*30 Tip* Cemerlang Matematik", "flip", "tap"),
         (170, "Ujian Setara Bahagian A · B · C", "rise", None),
         (183, "Ada Penerangan Jawapan", "pop", None),
-        (214, "Target MRSM · SBP · SMKA", "slideR", "air")]),
+        (214, "Target *MRSM · SBP · SMKA*", "slideR", "air")]),
  "5": dict(
+    style="algebra",
     order=["S1", "S7", "SI", "S8", "S3", "S5", "SC1", "SC2"],
-    hook="PKSK bukan setakat 4 subjek!", hook_word=None,
+    hook="PKSK bukan setakat *4 subjek!*", hook_word=None,
     wall=("PERSEDIAAN AWAL PKSK", "TAHUN 6"), end_wall="PKSK",
     crop="crop=356:633:112:385",
-    ov=[(151, "30 Tip Cemerlang Matematik", "drop", "whoosh"),
-        (5, "Pengetahuan Am", "pop", None),
+    ov=[(151, "*30 Tip* Cemerlang Matematik", "drop", "whoosh"),
+        (5, "*Pengetahuan Am*", "pop", None),
         (170, "Ujian Setara A · B · C", "slideL", None),
-        (82, "Set Combo PKSK", "zoom", "pop"),
+        (82, "Set *Combo* PKSK", "zoom", "pop"),
         (96, "Tak perlu beli satu-satu", "rise", None),
         (116, "Kecerdasan Insaniah · Keperibadian", "flip", "tap"),
         (183, "Nota & Latihan · Contoh Soalan", "slideR", None),
-        (214, "Persediaan awal untuk 2027", "pop", "air")]),
+        (214, "Persediaan awal *2027*", "pop", "air")]),
 }
 
 CUR = os.environ.get("PKSK_V")
