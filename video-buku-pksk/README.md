@@ -25,3 +25,10 @@ npx hyperframes check && npx hyperframes render --quality delivery -o hf.mp4
 python3 pipeline/mux.py hf.mp4 final/pksk-2027.mp4
 ```
 `pipeline/words_src.json` = perkataan (masa sumber) untuk subtitle. Storyboard / transkrip / pilihan font dalam `storyboard/`.
+
+## Gaya C — tulisan besar belakang kepala (pengguna pilih C)
+- Hook (0–2.4 s): "PERSEDIAAN AWAL 2027" + **PKSK** besar di dinding, kepala/tangan/buku di depan. Penutup: **2027** di dinding.
+- `pipeline/wallplate.py` → `assets/wall-plate.png` (dinding tanpa orang). `node pipeline/behind_text.cjs` → `assets/behind/*.png`.
+- `pipeline/behind.py aroll_base.mp4 selfie_multiclass_256x256.tflite` → `assets/aroll.mp4` (matte mediapipe + beza plate; bayang diabaikan, bintik dibuang).
+  Model: storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/latest/. Container perlu `apt-get install libegl1 libgles2`.
+- Subtitle disorok masa hook & penutup (tak double / tak serabut).

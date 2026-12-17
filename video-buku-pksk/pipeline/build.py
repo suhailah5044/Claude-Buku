@@ -46,7 +46,7 @@ LOGO = (out_t(0.0, "main"), out_t(4.0, "main"))
 B0, B1 = out_t(BROLL[0], "cta"), out_t(BROLL[1], "cta")
 CHECK = ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Pengetahuan Am", "Kecerdasan Insaniah", "Keperibadian", "Artikulasi Penulisan"]
 EL = [
- o(0.0, INTRO_END, "Anak Tahun 6 nak masuk|MRSM · SMKA · SBP?", "Persediaan awal PKSK 2027", y=400, anim="hook", sfx="pop", cls="hook"),
+ o(0.0, INTRO_END, "Anak Tahun 6 nak masuk|MRSM · SMKA · SBP?", None, y=262, anim="hook", sfx="pop", cls="hook"),
  o(LOGO[0] + .1, LOGO[1], "Jangan tunggu bulan 8!", "Target MRSM · SBP · SMKA", y=620, anim="rise"),
  o(w(34) - .1, w(34) + 3.4, "Bukan setakat", items=[("BM", w(38)), ("BI", w(39)), ("Math", w(40)), ("Sains", w(42))], anim="words", sfx="pop"),
  o(w(60) - .15, w(60) + 3.5, "Ledakan Booster PKSK", "Khusus untuk calon PKSK Tahun 6", anim="slideL"),
@@ -57,7 +57,7 @@ EL = [
  o(w(151) - .1, w(151) + 3.8, "30 Tip Cemerlang", "Matematik · Teknik menjawab", anim="rise", sfx="whoosh"),
  o(w(165) - .1, w(179) + .42, "Ujian Setara", items=[("Bahagian A", w(174)), ("B", w(176)), ("C", w(179))], anim="words"),
  o(w(183), w(183) + 3.3, None, lines=["Nota & Latihan", "Contoh Soalan", "Penerangan Jawapan"], y=290, anim="lines", sfx="pop"),
- o(w(214) - .05, None, "Mula dari sekarang!", "Target MRSM · SBP · SMKA", pre="Khusus untuk calon PKSK", y=400, anim="mask", sfx="whoosh", final=True),
+ o(w(214) - .05, None, "Mula dari sekarang!", "Target MRSM · SBP · SMKA", pre="Khusus untuk calon PKSK", y=300, anim="mask", sfx="whoosh", final=True),
 ]
 CUTS = [INTRO_END, B0, B1]
 
@@ -144,7 +144,7 @@ def build_gfx():
         if not e["final"]:
             js.append(f'tl.to("#{i}-in",{{opacity:0,filter:"blur(6px)",duration:.3,ease:"power2.in"}},{round(en-.32,3)});')
     # subtitle baru: disorok semasa logo/hook kedua (sama dengan suara -> tak double)
-    hide = [(LOGO[0], LOGO[1])]
+    hide = [(LOGO[0], LOGO[1]), (0.0, INTRO_END), (EL[-1]["s"], DUR + 1)]   # hook: teks hook + tulisan dinding sahaja (tak serabut)
     for n, (a, b, text) in enumerate(SUBS):
         s0 = w(a) - .03
         s1 = (w(SUBS[n + 1][0]) - .03) if n + 1 < len(SUBS) and w(SUBS[n + 1][0]) - we(b) < .6 else we(b) + .25
