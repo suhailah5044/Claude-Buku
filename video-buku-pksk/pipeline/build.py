@@ -36,7 +36,7 @@ EL = [
  o("cta", 59.00, None, "Mula dari sekarang", "Persediaan PKSK 2027", y=430, anim="mask", sfx="whoosh", final=True),
 ]
 CUTS = [out_t(49.40, "intro"), out_t(46.033, "main")]   # potongan baru -> transisi zoom-blur lembut
-LOGO = (out_t(0.067, "main"), out_t(4.0, "main"))       # logo rosak dalam footage kelihatan
+LOGO = (out_t(0.0, "main"), out_t(4.0, "main"))       # logo rosak dalam footage kelihatan
 
 TS = "text-shadow:0 2px 14px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.55),0 0 1px rgba(0,0,0,.4);"
 CSS = f"""
@@ -121,7 +121,14 @@ window.__timelines["gfx"] = tl;
     return doc, sfx
 
 def build_root():
-    lw = 248; lh = round(lw * 754 / 986); lx = round(104 * 1.875 - lw / 2); ly = round(176 * 1.875 - lh / 2)
+    # baris logo: plate (dinding bersih dari sumber 4.1 s) padam logo+label lama, kemudian 3 logo sebenar
+    from PIL import Image
+    L0, L1 = LOGO; LD = round(L1 - L0, 3)
+    logos = []
+    for k, (f, w, cx) in enumerate([("logo-mrsm", 230, 195), ("logo-smka", 290, 540), ("logo-sbp", 280, 888)]):
+        iw, ih = Image.open(f"{PROJ}/assets/{f}.png").size; h = round(w * ih / iw)
+        logos.append(f'<img id="lg{k}" class="clip lg" src="assets/{f}.png" data-start="{L0}" data-duration="{LD}" data-track-index="{6+k}" '
+                     f'style="left:{round(cx-w/2)}px;top:{round(335-h/2)}px;width:{w}px;height:{h}px" />')
     js = ['tl.set("#cam",{scale:1,transformOrigin:"50% 58%"},0);']
     # gerak kamera perlahan & berbeza setiap bahagian (maks 1.04 supaya tak kabur)
     marks = [0] + [e["s"] for e in EL[1:]] + [DUR]
@@ -132,7 +139,10 @@ def build_root():
         js.append(f'tl.fromTo("#cam",{{scale:{z0}}},{{scale:{z1},duration:{round(b-a,3)},ease:"sine.inOut"{ir}}},{a});')
     for k, c in enumerate(CUTS):
         ir = ",immediateRender:false"
-        js.append(f'tl.fromTo("#aroll",{{scale:1.06,filter:"blur(8px)"}},{{scale:1,filter:"blur(0px)",duration:.32,ease:"expo.out"{ir}}},{round(c,3)});')
+        js.append(f'tl.fromTo("#inner",{{scale:1.06,filter:"blur(8px)"}},{{scale:1,filter:"blur(0px)",duration:.32,ease:"expo.out"{ir}}},{round(c,3)});')
+    for k in range(3):
+        js.append(f'tl.fromTo("#lg{k}",{{opacity:0,scale:.82,y:14}},{{opacity:1,scale:1,y:0,duration:.5,ease:"back.out(1.6)"}},{round(L0+.05+k*.14,3)});')
+        js.append(f'tl.to("#lg{k}",{{opacity:0,duration:.22,ease:"power1.in"}},{round(L1-.26,3)});')
     js.append(f'tl.fromTo("#fade",{{opacity:0}},{{opacity:1,duration:.5,ease:"power1.in"}},{round(DUR-.5,3)});')
     ff = "\n".join(f"@font-face{{font-family:'{f}';src:url('assets/fonts/{f}-{w}.woff2') format('woff2');font-weight:{w};font-display:block}}"
                    for f, w in [("Montserrat", 600), ("Montserrat", 700), ("Poppins", 500)])
@@ -148,15 +158,18 @@ def build_root():
 html, body {{ width:{W}px; height:{H}px; overflow:hidden; background:#000; }}
 #root {{ position:relative; width:{W}px; height:{H}px; overflow:hidden; }}
 #cam {{ position:absolute; left:0; top:0; width:{W}px; height:{H}px; z-index:2; }}
+#inner {{ position:absolute; inset:0; }}
 #aroll {{ position:absolute; left:0; top:0; width:{W}px; height:{H}px; object-fit:cover; }}
-#logo {{ position:absolute; left:{lx}px; top:{ly}px; width:{lw}px; height:{lh}px; filter:drop-shadow(0 3px 6px rgba(0,0,0,.35)); }}
+.lg {{ position:absolute; filter:drop-shadow(0 3px 6px rgba(0,0,0,.30)); }}
+#plate {{ position:absolute; left:70px; top:216px; width:995px; height:284px; }}
 #fade {{ position:absolute; inset:0; background:#000; opacity:0; z-index:40; }}
 </style>
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-width="{W}" data-height="{H}">
-<div id="cam"><video id="aroll" class="clip" src="assets/aroll.mp4" data-start="0" data-duration="{DUR}" data-media-start="0" data-track-index="1" playsinline data-has-audio="true"></video>
-<img id="logo" class="clip" src="assets/logo-mrsm.png" data-start="{LOGO[0]}" data-duration="{round(LOGO[1]-LOGO[0],3)}" data-track-index="5" /></div>
+<div id="cam"><div id="inner"><video id="aroll" class="clip" src="assets/aroll.mp4" data-start="0" data-duration="{DUR}" data-media-start="0" data-track-index="1" playsinline data-has-audio="true"></video>
+<img id="plate" class="clip" src="assets/plate-logo.png" data-start="{L0}" data-duration="{LD}" data-track-index="5" />
+{chr(10).join(logos)}</div></div>
 <div id="gfx" data-composition-id="gfx" data-composition-src="compositions/gfx.html" data-start="0" data-duration="{DUR}" data-track-index="30" data-track-kind="graphics" data-width="{W}" data-height="{H}" style="z-index:20"></div>
 <div id="fade" class="clip" data-start="{round(DUR-.6,3)}" data-duration="0.6" data-track-index="40"></div>
 </div>

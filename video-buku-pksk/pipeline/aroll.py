@@ -10,7 +10,10 @@ out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 
 fc, cat = [], ""
 for i, (a, b, _) in enumerate(SEGS):
     d = b - a
-    fc.append(f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS[v{i}]")
+    if a == 0.0:   # 2 frame pertama footage = shot lain ("Set Combo PKSK") -> ganti dengan frame 0.067 (audio kekal)
+        fc.append(f"[0:v]trim=0.0667:{b},setpts=PTS-STARTPTS,tpad=start_mode=clone:start_duration=0.0667[v{i}]")
+    else:
+        fc.append(f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS[v{i}]")
     fc.append(f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.010,afade=t=out:st={d-0.010:.3f}:d=0.010[a{i}]")
     cat += f"[v{i}][a{i}]"
 fc.append(f"{cat}concat=n={len(SEGS)}:v=1:a=1[vc][ac]")

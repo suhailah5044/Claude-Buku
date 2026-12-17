@@ -12,15 +12,20 @@
 html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
 #root { position:relative; width:1080px; height:1920px; overflow:hidden; }
 #cam { position:absolute; left:0; top:0; width:1080px; height:1920px; z-index:2; }
+#inner { position:absolute; inset:0; }
 #aroll { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
-#logo { position:absolute; left:71px; top:235px; width:248px; height:190px; filter:drop-shadow(0 3px 6px rgba(0,0,0,.35)); }
+.lg { position:absolute; filter:drop-shadow(0 3px 6px rgba(0,0,0,.30)); }
+#plate { position:absolute; left:70px; top:216px; width:995px; height:284px; }
 #fade { position:absolute; inset:0; background:#000; opacity:0; z-index:40; }
 </style>
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="55.693" data-width="1080" data-height="1920">
-<div id="cam"><video id="aroll" class="clip" src="assets/aroll.mp4" data-start="0" data-duration="55.693" data-media-start="0" data-track-index="1" playsinline data-has-audio="true"></video>
-<img id="logo" class="clip" src="assets/logo-mrsm.png" data-start="2.455" data-duration="3.575" data-track-index="5" /></div>
+<div id="cam"><div id="inner"><video id="aroll" class="clip" src="assets/aroll.mp4" data-start="0" data-duration="55.693" data-media-start="0" data-track-index="1" playsinline data-has-audio="true"></video>
+<img id="plate" class="clip" src="assets/plate-logo.png" data-start="2.394" data-duration="3.636" data-track-index="5" />
+<img id="lg0" class="clip lg" src="assets/logo-mrsm.png" data-start="2.394" data-duration="3.636" data-track-index="6" style="left:80px;top:247px;width:230px;height:176px" />
+<img id="lg1" class="clip lg" src="assets/logo-smka.png" data-start="2.394" data-duration="3.636" data-track-index="7" style="left:395px;top:304px;width:290px;height:63px" />
+<img id="lg2" class="clip lg" src="assets/logo-sbp.png" data-start="2.394" data-duration="3.636" data-track-index="8" style="left:748px;top:265px;width:280px;height:140px" /></div></div>
 <div id="gfx" data-composition-id="gfx" data-composition-src="compositions/gfx.html" data-start="0" data-duration="55.693" data-track-index="30" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:20"></div>
 <div id="fade" class="clip" data-start="55.093" data-duration="0.6" data-track-index="40"></div>
 </div>
@@ -40,8 +45,14 @@ tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:4.06,ease:"sine.inOut",immedi
 tl.fromTo("#cam",{scale:1.0},{scale:1.035,duration:4.091,ease:"sine.inOut",immediateRender:false},44.908);
 tl.fromTo("#cam",{scale:1.035},{scale:1.0,duration:4.0,ease:"sine.inOut",immediateRender:false},48.999);
 tl.fromTo("#cam",{scale:1.0},{scale:1.035,duration:2.694,ease:"sine.inOut",immediateRender:false},52.999);
-tl.fromTo("#aroll",{scale:1.06,filter:"blur(8px)"},{scale:1,filter:"blur(0px)",duration:.32,ease:"expo.out",immediateRender:false},2.394);
-tl.fromTo("#aroll",{scale:1.06,filter:"blur(8px)"},{scale:1,filter:"blur(0px)",duration:.32,ease:"expo.out",immediateRender:false},44.242);
+tl.fromTo("#inner",{scale:1.06,filter:"blur(8px)"},{scale:1,filter:"blur(0px)",duration:.32,ease:"expo.out",immediateRender:false},2.394);
+tl.fromTo("#inner",{scale:1.06,filter:"blur(8px)"},{scale:1,filter:"blur(0px)",duration:.32,ease:"expo.out",immediateRender:false},44.242);
+tl.fromTo("#lg0",{opacity:0,scale:.82,y:14},{opacity:1,scale:1,y:0,duration:.5,ease:"back.out(1.6)"},2.444);
+tl.to("#lg0",{opacity:0,duration:.22,ease:"power1.in"},5.77);
+tl.fromTo("#lg1",{opacity:0,scale:.82,y:14},{opacity:1,scale:1,y:0,duration:.5,ease:"back.out(1.6)"},2.584);
+tl.to("#lg1",{opacity:0,duration:.22,ease:"power1.in"},5.77);
+tl.fromTo("#lg2",{opacity:0,scale:.82,y:14},{opacity:1,scale:1,y:0,duration:.5,ease:"back.out(1.6)"},2.724);
+tl.to("#lg2",{opacity:0,duration:.22,ease:"power1.in"},5.77);
 tl.fromTo("#fade",{opacity:0},{opacity:1,duration:.5,ease:"power1.in"},55.193);
 window.__timelines["main"] = tl;
 </script>
