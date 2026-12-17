@@ -5,25 +5,26 @@ Guna: python3 pipeline/aroll.py /path/raw.mov"""
 import sys, os, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from edl import PIECES, SPEED, HOLD, BROLL
+from variants import CFG, SUFFIX
 src = sys.argv[1]
-out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets/aroll.mp4")
+out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), f"assets/aroll{SUFFIX}.mp4")
 fc, cat = [], ""
 # pecah kepingan pada sempadan B-roll produk
 SEGS = []
 for lab, a, b in PIECES:
-    if a < BROLL[1] < b and lab == "cta": SEGS += [(lab, a, BROLL[1]), (lab, BROLL[1], b)]
+    if a < BROLL[1] < b and a >= 49.3: SEGS += [(lab, a, BROLL[1]), (lab, BROLL[1], b)]
     else: SEGS.append((lab, a, b))
-CROP = "crop=368:654:104:370,scale=576:1024:flags=lanczos"   # close-up produk (buku + tangan), tanpa muka
+CROP = (CFG["crop"] if CFG else "crop=368:654:104:370") + ",scale=576:1024:flags=lanczos"   # close-up produk (buku + tangan), tanpa muka
 for i, (lab, a, b) in enumerate(SEGS):
     d = b - a
     if a == 0.0:   # 2 frame pertama footage = shot lain ("Set Combo PKSK") -> ganti dengan frame 0.067 (audio kekal)
         fc.append(f"[0:v]trim=0.0667:{b},setpts=PTS-STARTPTS,tpad=start_mode=clone:start_duration=0.0667[v{i}]")
-    elif lab == "intro" and b > 49.06:   # crossfade asal TikTok mula 49.1 -> beku frame bersih terakhir
+    elif a < 49.06 < b:   # crossfade asal TikTok mula 49.1 -> beku frame bersih terakhir
         fc.append(f"[0:v]trim={a}:49.067,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={b-49.067:.3f}[v{i}]")
-    elif lab == "cta" and a < 49.5:      # hujung crossfade -> mula video pada 49.5
+    elif 49.3 <= a < 49.5:      # hujung crossfade -> mula video pada 49.5
         fc.append(f"[0:v]trim=49.5:{b},setpts=PTS-STARTPTS,{CROP},tpad=start_mode=clone:start_duration={49.5-a:.3f}[v{i}]")
     else:
-        cr = "," + CROP if (lab == "cta" and a < BROLL[1] - 1e-3) else ""
+        cr = "," + CROP if (49.3 <= a < BROLL[1] - 1e-3) else ""
         fc.append(f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS{cr}[v{i}]")
     fc.append(f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.010,afade=t=out:st={d-0.010:.3f}:d=0.010[a{i}]")
     cat += f"[v{i}][a{i}]"

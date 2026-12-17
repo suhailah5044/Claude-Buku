@@ -3,7 +3,7 @@
 Guna: python3 pipeline/cutlist.py audio16k.wav"""
 import sys, os, json, numpy as np, soundfile as sf
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from edl import PARTS, DROP, FPS
+from edl import PARTS, DROP, FPS, EDLF
 a, sr = sf.read(sys.argv[1], dtype="float32")
 db = np.array([20 * np.log10(np.sqrt(np.mean(a[i:i + 320] ** 2)) + 1e-9) for i in range(0, len(a) - 320, 160)])  # 10 ms
 low = db < -24
@@ -24,6 +24,6 @@ for lab, A, B in PARTS:
         if q(x) - cur > 0.1: pieces.append([lab, q(cur), q(x)])
         cur = max(cur, q(y))
     if B - cur > 0.05: pieces.append([lab, q(cur), B])
-json.dump(pieces, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "edl.json"), "w"), indent=0)
+json.dump(pieces, open(EDLF, "w"), indent=0)
 cut = sum(B - A for _, A, B in PARTS) - sum(b - a for _, a, b in pieces)
 print(len(pieces), "kepingan; dibuang", round(cut, 2), "s; jeda:", [(round(x, 2), round(y, 2)) for x, y in gaps])

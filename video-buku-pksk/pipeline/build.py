@@ -9,12 +9,16 @@ Semua masa = saat output (assets/aroll.mp4)."""
 import json, html, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); PROJ = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from edl import out_t, total, PIECES, SPEED, BROLL
+from edl import out_t, out_src, total, PIECES, SPEED, BROLL, PARTS
+from variants import CFG, SUFFIX
 W, H = 1080, 1920
 DUR = total()
 WD = json.load(open(f"{HERE}/words_src.json"))   # [bahagian, mula_sumber, tamat_sumber, perkataan]
 w = lambda i: out_t(WD[i][1], WD[i][0])          # mula perkataan i (saat output)
 we = lambda i: out_t(WD[i][2], WD[i][0])         # tamat perkataan i
+if CFG:   # varian: cari perkataan ikut masa sumber (None jika ayat tiada dalam varian)
+    w = lambda i: out_src(WD[i][1])
+    we = lambda i: out_src(WD[i][2])
 
 # ------------------------------------------------------------------ subtitle baru (indeks perkataan, teks betul)
 SUBS = [(0, 4, "Selalunya anak-anak kita mesti"), (5, 8, "blank kalau dapat soalan"), (9, 11, "Pengetahuan Am"),
@@ -39,11 +43,11 @@ def o(s, e, title, sub=None, items=None, y=380, anim="rise", sfx=None, pre=None,
     return dict(s=round(s, 3), e=round(DUR if final else e, 3), title=title, sub=sub, items=items, y=y, anim=anim, sfx=sfx,
                 pre=pre, align=align, final=final, lines=lines, grid=grid, cls=cls)
 
-INTRO_END = out_t(49.40, "intro")
+INTRO_END = None if CFG else out_t(49.40, "intro")
 LOGO = None   # ayat "bulan 8 / pendaftaran" (rujukan tarikh) dibuang -> logo terbakar pun tiada lagi
-B0, B1 = out_t(BROLL[0], "cta"), out_t(BROLL[1], "cta")
+B0, B1 = (None, None) if CFG else (out_t(BROLL[0], "cta"), out_t(BROLL[1], "cta"))
 CHECK = ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Pengetahuan Am", "Kecerdasan Insaniah", "Keperibadian", "Artikulasi Penulisan"]
-EL = [
+EL = [] if CFG else [
  o(0.0, INTRO_END, "Anak Tahun 6 nak masuk|MRSM · SMKA · SBP?", None, y=262, anim="hook", sfx="pop", cls="hook"),
  o(w(34) - .1, w(34) + 3.4, "Bukan setakat", items=[("BM", w(38)), ("BI", w(39)), ("Math", w(40)), ("Sains", w(42))], anim="words", sfx="pop"),
  o(w(60) - .15, w(60) + 3.5, "Ledakan Booster PKSK", "Khusus untuk calon PKSK Tahun 6", anim="slideL"),
@@ -57,6 +61,21 @@ EL = [
  o(w(214) - .05, None, "Mula dari sekarang!", "Target MRSM · SBP · SMKA", pre="Khusus untuk calon PKSK", y=300, anim="mask", sfx="whoosh", final=True),
 ]
 CUTS = [INTRO_END, B0, B1]
+if CFG:   # varian: overlay SATU baris sahaja, tiada subtitle ("xbk dua 3 line, just overlay je")
+    SUBS = []
+    HOOK_END = out_t(PARTS[0][2], PARTS[0][0])
+    B0, B1 = out_t(BROLL[0], "SC1"), out_t(BROLL[1], "SC1")
+    INTRO_END = HOOK_END
+    CUTS = [HOOK_END, B0, B1]
+    fs = lambda t, mx=54: min(mx, round(960 / (0.6 * len(t))))
+    ovs = sorted([(w(i) - .1, t, a, x) for i, t, a, x in CFG["ov"] if w(i) is not None])
+    hook_e = min(HOOK_END, ovs[0][0] - .12, 4.2)
+    EL = [dict(o(0.0, hook_e, CFG["hook"], None, y=262, anim="hookv", sfx="pop", cls="hook one"), fs=fs(CFG["hook"], 62))]
+    for k, (st, t, a, x) in enumerate(ovs):
+        last = k == len(ovs) - 1
+        en = DUR if last else min(st + 3.6, ovs[k + 1][0] - .12)
+        y = 300 if (B0 - .2 <= st <= B1) else 360
+        EL.append(dict(o(st, en, t, None, y=y, anim=a, sfx=x, final=last, cls="one"), fs=fs(t)))
 
 TS = "text-shadow:0 2px 14px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.6),0 0 1px rgba(0,0,0,.45);"
 CSS = f"""
@@ -83,6 +102,10 @@ CSS = f"""
 
 def enter(sel, anim, t, js, dur):
     t = round(t, 3)
+    if anim == "hookv":   # varian: frame 0 penuh (thumbnail) + punch pada seluruh baris
+        js.append(f'tl.fromTo("{sel}",{{scale:1}},{{scale:1.1,duration:.16,ease:"power3.out",yoyo:true,repeat:1}},0.12);')
+        js.append(f'tl.fromTo("{sel[:-3]}",{{y:0}},{{y:-8,duration:{round(dur,3)},ease:"none"}},0);')
+        return
     if anim == "hook":   # frame 0 penuh (thumbnail) -> punch kuat pada MRSM · SMKA · SBP + denyut kedua pada "blank"
         js.append(f'tl.fromTo("{sel[:-3]}-t1",{{scale:1}},{{scale:1.12,duration:.16,ease:"power3.out",yoyo:true,repeat:1}},0.12);')
         js.append(f'tl.fromTo("{sel[:-3]}-t1",{{scale:1}},{{scale:1.06,duration:.18,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false}},{round(w(5),3)});')
@@ -97,6 +120,9 @@ def enter(sel, anim, t, js, dur):
      "drop":   ('{opacity:0,y:-26}', '{opacity:1,y:0,duration:.6,ease:"power3.out"}'),
      "words":  ('{opacity:0,y:20}', '{opacity:1,y:0,duration:.5,ease:"power3.out"}'),
      "lines":  ('{opacity:1}', '{opacity:1,duration:.01}'),
+     "pop":    ('{opacity:0,scale:.6}', '{opacity:1,scale:1,duration:.5,ease:"back.out(2)"}'),
+     "zoom":   ('{opacity:0,scale:1.35,filter:"blur(8px)"}', '{opacity:1,scale:1,filter:"blur(0px)",duration:.55,ease:"expo.out"}'),
+     "flip":   ('{opacity:0,rotationX:-80,transformPerspective:700}', '{opacity:1,rotationX:0,duration:.6,ease:"power3.out"}'),
     }[anim]
     js.append(f'tl.fromTo("{sel}",{m[0]},{m[1]},{t});')
     js.append(f'tl.fromTo("{sel[:-3]}",{{y:0}},{{y:-8,duration:{round(dur,3)},ease:"none"}},{t});')
@@ -109,7 +135,8 @@ def build_gfx():
         i = f"o{n}"; st, en = e["s"], e["e"]; d = round(en - st, 3)
         parts = []
         if e["pre"]: parts.append(f'<span class="pre" id="{i}-pre">{esc(e["pre"])}</span>')
-        if e["title"]: parts.append('<span class="tt">' + "<br>".join(f'<span class="tl tl{k}" id="{i}-t{k}">{esc(x)}</span>' for k, x in enumerate(e["title"].split("|"))) + '</span>')
+        fsz = f' style="font-size:{e["fs"]}px;white-space:nowrap"' if e.get("fs") else ""
+        if e["title"]: parts.append(f'<span class="tt"{fsz}>' + "<br>".join(f'<span class="tl tl{k}" id="{i}-t{k}">{esc(x)}</span>' for k, x in enumerate(e["title"].split("|"))) + '</span>')
         if e["sub"]: parts.append(f'<span class="sub" id="{i}-sub">{esc(e["sub"])}</span>')
         if e["items"]:
             its = []
@@ -223,7 +250,7 @@ html, body {{ width:{W}px; height:{H}px; overflow:hidden; background:#000; }}
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-width="{W}" data-height="{H}">
-<div id="cam"><div id="inner"><div id="punch"><video id="aroll" class="clip" src="assets/aroll.mp4" data-start="0" data-duration="{DUR}" data-media-start="0" data-track-index="1" playsinline data-has-audio="true"></video>
+<div id="cam"><div id="inner"><div id="punch"><video id="aroll" class="clip" src="assets/aroll{SUFFIX}.mp4" data-start="0" data-duration="{DUR}" data-media-start="0" data-track-index="1" playsinline data-has-audio="true"></video>
 {plate}{chr(10).join(logos)}</div></div></div>
 <div id="gfx" data-composition-id="gfx" data-composition-src="compositions/gfx.html" data-start="0" data-duration="{DUR}" data-track-index="30" data-track-kind="graphics" data-width="{W}" data-height="{H}" style="z-index:20"></div>
 <div id="fade" class="clip" data-start="{round(DUR-.6,3)}" data-duration="0.6" data-track-index="40"></div>
@@ -240,7 +267,7 @@ window.__timelines["main"] = tl;
 if __name__ == "__main__":
     doc, sfx = build_gfx()
     open(f"{PROJ}/compositions/gfx.html", "w").write(doc)
-    json.dump(sfx, open(f"{HERE}/sfx.json", "w"))
+    json.dump(sfx, open(f"{HERE}/sfx{SUFFIX}.json", "w"))
     open(f"{PROJ}/index.html", "w").write(build_root())
     print("ok dur", DUR, "overlays", len(EL), "subs", len(SUBS), "sfx", len(sfx))
     for e in EL: print(f'{e["s"]:6.2f}-{e["e"]:6.2f} ({e["e"]-e["s"]:.1f}s) {e["title"] or e["lines"]}')

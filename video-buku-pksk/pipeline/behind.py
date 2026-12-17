@@ -4,14 +4,18 @@ Guna: python3 pipeline/behind.py aroll_base.mp4 /path/selfie_multiclass_256x256.
 import sys, os, subprocess, json, cv2, numpy as np, mediapipe as mp
 from mediapipe.tasks.python import vision, BaseOptions
 sys.path.insert(0, os.path.dirname(__file__))
-from edl import out_t, BROLL
+from edl import out_t, out_src, BROLL, PARTS, SPEED
+from variants import CFG, SUFFIX, SENT
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src, model = sys.argv[1], sys.argv[2]
 W, H, FPS = 1080, 1920, 30
-HOOK_END = out_t(49.40, "intro")
-B1 = out_t(BROLL[1], "cta")
+HOOK_END = out_src(49.40)
+B1 = out_src(BROLL[1]) or 0
 # (mula, tamat, png, animasi)
 WIN = [(0.0, HOOK_END, "hook", "settle"), (B1 + 0.25, 99, "end", "rise")]
+if CFG:   # varian: tulisan dinding semasa ayat hook (maks 3.6 s) + masa ayat penutup (SC2)
+    WIN = [(0.0, min(out_t(PARTS[0][2], PARTS[0][0]), 3.6), "hook" + SUFFIX, "settle"),
+           (out_src(SENT["SC2"][0]) + 0.2, 99, "end" + SUFFIX, "rise")]
 TXT = {n: cv2.imread(f"{ROOT}/assets/behind/{n}.png", -1).astype(np.float32) for _, _, n, _ in WIN}
 plate = cv2.GaussianBlur(cv2.resize(cv2.imread(f"{ROOT}/assets/wall-plate.png"), (W, H)).astype(np.float32), (0, 0), 3)
 seg = vision.ImageSegmenter.create_from_options(vision.ImageSegmenterOptions(
@@ -51,7 +55,7 @@ def layer(name, kind, t, t0, t1):
 
 dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src]))
 dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", src, "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
-out = f"{ROOT}/assets/aroll.mp4"
+out = f"{ROOT}/assets/aroll{SUFFIX}.mp4"
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                         "-i", src, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-g", "15",
                         "-pix_fmt", "yuv420p", "-c:a", "copy", out + ".tmp.mp4"], stdin=subprocess.PIPE)

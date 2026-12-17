@@ -13,8 +13,17 @@ PARTS = [  # (label, mula, tamat)
 DROP = [(14.43, 14.77, "So"), (17.68, 18.00, "terus (ulang)"), (21.98, 22.37, "Okey,"),
         (55.57, 59.02, "sangat-sangat lengkap... beli satu-satu (ulang; subtitle lama atas mata)")]
 BROLL = (49.367, 55.6)   # close-up: subtitle lama atas mata -> potong ke close-up produk (buku + tangan)
-PIECES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "edl.json"))) if os.path.exists(
-    os.path.join(os.path.dirname(os.path.abspath(__file__)), "edl.json")) else []
+HERE = os.path.dirname(os.path.abspath(__file__))
+from variants import CFG, SUFFIX, parts as _vparts
+if CFG: PARTS = _vparts()          # varian v2-v5: susunan ayat sendiri (label = S1..SC2)
+EDLF = os.path.join(HERE, f"edl{SUFFIX}.json")
+PIECES = json.load(open(EDLF)) if os.path.exists(EDLF) else []
+
+def out_src(src):
+    """Saat sumber -> saat output, cari bahagian yang mengandungi src (None jika ayat itu tiada dalam video ni)."""
+    for lab, a, b in PARTS:
+        if a - 1e-3 <= src <= b + 1e-3: return out_t(src, lab)
+    return None
 
 def out_t(src, part):
     """Saat sumber (dalam bahagian `part`) -> saat output. Masa dalam jeda yang dibuang -> titik potong."""
