@@ -48,6 +48,7 @@ Balas pengguna dalam Bahasa Melayu santai.
 | **Gaya Kuning** | Kotak gelap kecil border kuning mustard, nombor kuning, perkataan penting warna kuning, bunyi "toing" setiap kotak/item, kad halaman terapung, transition wipe | `video-modul-transisi/pipeline/style_v1.py` + `variants.py` (9 varian Modul Transisi) |
 | **Gaya Algebra** | Teks besar kinetic tanpa kotak + aksen kuning, header gelap atas kepala | `video-kuasai-algebra/pipeline/build.py` |
 | **Gaya Reel** | (rujukan pengguna: iklan "Footage Raw vs Hasil AI Edit") Caption kecil HURUF BESAR putih + kuning tanpa kotak, tajuk font condensed **Anton** di bawahnya (zoom-blur + punch), senarai bernombor 01/02 baris kaca gelap + ikon garis + bar kuning pada baris aktif, gradient gelap atas. **Saiz KECIL** (pengguna minta kecil 3 kali): caption 27 px, tajuk ≤ 92 px, baris senarai 46 px / teks 20 px | `video-kuasai-algebra-dua/pipeline/build.py` + `variants.py` |
+| **Gaya Putih Bersih** | Teks PUTIH sahaja tanpa kotak, Montserrat 700 tajuk + Poppins 500 sub (huruf besar jarak lebar), **tiada font berlengkar** ("takut ibu ayah tak faham"), overlay 3–4 s satu-satu di dinding kosong, animasi masuk berbeza (rise/blur/slide/mask/drop/stagger), SFX lembut ~1/3 overlay, tiada muzik | `video-buku-pksk/pipeline/build.py` |
 
 Gaya baru: minta screenshot/link contoh + warna; tambah ke jadual ni selepas dibuat.
 
