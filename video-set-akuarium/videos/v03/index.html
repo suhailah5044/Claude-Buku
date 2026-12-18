@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#0d0c0b; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:'Montserrat',sans-serif; }
+#cam { position:absolute; inset:0; transform-origin:50% 55%; }
+.bw { position:absolute; left:0; top:0; width:1080px; height:1920px; opacity:0; overflow:hidden; }
+#flash { position:absolute; inset:0; background:#fff; opacity:0; z-index:70; pointer-events:none; }
+.mv { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+.bw video, .bw img { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+#timer { position:absolute; right:56px; top:170px; z-index:75; display:flex; align-items:center; gap:12px;
+  background:rgba(16,15,18,.82); border:3px solid #FFC21A; border-radius:999px; padding:8px 22px 10px 18px;
+  color:#fff; font-weight:900; font-size:38px; font-variant-numeric:tabular-nums; box-shadow:0 10px 28px rgba(0,0,0,.4); }
+#timer .dot { width:16px; height:16px; border-radius:50%; background:#ff3b30; box-shadow:0 0 10px #ff3b30; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="13.9333" data-width="1080" data-height="1920">
+<div id="cam">
+<div class="bw" id="b0w" style="z-index:2"><div class="mv" id="b0m" style="transform-origin:45% 55%"><img id="b0" src="assets/after.jpg" data-start="0.0" data-duration="2.0" data-track-index="2" class="clip" /></div></div>
+<div class="bw" id="b1w" style="z-index:3"><div class="mv" id="b1m" style="transform-origin:50% 50%"><video id="b1" src="assets/c_00.00_21.13_13.00_r.mp4" data-start="1.7" data-duration="1.9" data-media-start="0" data-track-index="3" class="clip" muted playsinline></video></div></div>
+<div class="bw" id="b2w" style="z-index:4"><div class="mv" id="b2m" style="transform-origin:50% 50%"><video id="b2" src="assets/c_00.00_02.50_1.60.mp4" data-start="3.3" data-duration="1.833" data-media-start="0" data-track-index="4" class="clip" muted playsinline></video></div></div>
+<div class="bw" id="b3w" style="z-index:5"><div class="mv" id="b3m" style="transform-origin:30% 58%"><video id="b3" src="assets/c_08.00_09.40_1.10.mp4" data-start="4.8333" data-duration="1.533" data-media-start="0" data-track-index="5" class="clip" muted playsinline></video></div></div>
+<div class="bw" id="b4w" style="z-index:6"><div class="mv" id="b4m" style="transform-origin:50% 50%"><video id="b4" src="assets/c_09.40_15.50_2.60.mp4" data-start="6.0667" data-duration="2.6" data-media-start="0" data-track-index="6" class="clip" muted playsinline></video></div></div>
+<div class="bw" id="b5w" style="z-index:7"><div class="mv" id="b5m" style="transform-origin:50% 50%"><video id="b5" src="assets/c_15.50_18.20_1.80.mp4" data-start="8.3667" data-duration="1.767" data-media-start="0" data-track-index="7" class="clip" muted playsinline></video></div></div>
+<div class="bw" id="b6w" style="z-index:8"><div class="mv" id="b6m" style="transform-origin:50% 50%"><video id="b6" src="assets/c_20.60_21.13_1.00.mp4" data-start="9.8333" data-duration="0.8" data-media-start="0" data-track-index="8" class="clip" muted playsinline></video></div></div>
+<div class="bw" id="b7w" style="z-index:9"><div class="mv" id="b7m" style="transform-origin:45% 55%"><img id="b7" src="assets/full.jpg" data-start="10.3333" data-duration="1.9" data-track-index="9" class="clip" /></div></div>
+<div class="bw" id="b8w" style="z-index:10"><div class="mv" id="b8m" style="transform-origin:45% 55%"><img id="b8" src="assets/after.jpg" data-start="11.9333" data-duration="2.0" data-track-index="10" class="clip" /></div></div>
+</div>
+<div id="flash"></div>
+
+<div id="gfx" data-composition-id="gfx" data-composition-src="compositions/gfx.html" data-start="0" data-duration="13.9333"
+  data-track-index="30" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:80"></div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+tl.set("#b0w",{opacity:1},0);
+tl.fromTo("#b0m",{scale:1.0},{scale:1.1,duration:2.0,ease:"sine.inOut"},0.0);
+tl.fromTo("#b1w",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.2,ease:"power2.out"},1.7);
+tl.fromTo("#flash",{opacity:0},{opacity:.85,duration:.07,ease:"power1.out",yoyo:true,repeat:1,immediateRender:false},1.7);
+tl.fromTo("#b1m",{scale:1.0},{scale:1.04,duration:1.9,ease:"sine.inOut"},1.7);
+tl.fromTo("#b2w",{opacity:0,scale:1.35,filter:"blur(14px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:.28,ease:"expo.out"},3.3);
+tl.fromTo("#b2m",{scale:1.0},{scale:1.04,duration:1.833,ease:"sine.inOut"},3.3);
+tl.fromTo("#b3w",{opacity:1,x:760,filter:"blur(22px)"},{x:0,filter:"blur(0px)",duration:.26,ease:"power3.out"},4.8333);
+tl.fromTo("#b3m",{scale:1.12},{scale:1.0,duration:1.533,ease:"sine.inOut"},4.8333);
+tl.fromTo("#b4w",{opacity:0,rotation:-9,scale:1.4,filter:"blur(10px)"},{opacity:1,rotation:0,scale:1,filter:"blur(0px)",duration:.3,ease:"back.out(1.6)"},6.0667);
+tl.fromTo("#b4m",{scale:1.0},{scale:1.04,duration:2.6,ease:"sine.inOut"},6.0667);
+tl.fromTo("#b5w",{opacity:1,x:-760,filter:"blur(22px)"},{x:0,filter:"blur(0px)",duration:.26,ease:"power3.out"},8.3667);
+tl.fromTo("#b5m",{scale:1.0},{scale:1.04,duration:1.767,ease:"sine.inOut"},8.3667);
+tl.fromTo("#b6w",{opacity:0,scale:1.35,filter:"blur(14px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:.28,ease:"expo.out"},9.8333);
+tl.fromTo("#b6m",{scale:1.0},{scale:1.04,duration:0.8,ease:"sine.inOut"},9.8333);
+tl.fromTo("#b7w",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.2,ease:"power2.out"},10.3333);
+tl.fromTo("#flash",{opacity:0},{opacity:.85,duration:.07,ease:"power1.out",yoyo:true,repeat:1,immediateRender:false},10.3333);
+tl.fromTo("#b7m",{scale:1.0},{scale:1.08,duration:1.9,ease:"sine.inOut"},10.3333);
+tl.fromTo("#b8w",{opacity:0,scale:1.35,filter:"blur(14px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:.28,ease:"expo.out"},11.9333);
+tl.fromTo("#b8m",{scale:1.08},{scale:1.0,duration:2.0,ease:"sine.inOut"},11.9333);
+tl.fromTo("#cam",{scale:1},{scale:1.06,duration:.14,ease:"expo.out",yoyo:true,repeat:1},10.4833);
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

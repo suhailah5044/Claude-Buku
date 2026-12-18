@@ -1,0 +1,197 @@
+{
+ "dur": 13.9333,
+ "shots": [
+  {
+   "kind": "i",
+   "img": "after.jpg",
+   "d": 1.7,
+   "mv": [
+    {
+     "scale": 1.0
+    },
+    {
+     "scale": 1.1
+    }
+   ],
+   "o": "45% 55%",
+   "f": "after.jpg",
+   "s": 0.0,
+   "e": 1.7
+  },
+  {
+   "kind": "v",
+   "a": 0.0,
+   "b": 21.13,
+   "sp": 13.0,
+   "rev": true,
+   "tr": "flash",
+   "f": "c_00.00_21.13_13.00_r.mp4",
+   "s": 1.7,
+   "e": 3.3
+  },
+  {
+   "kind": "v",
+   "a": 0.0,
+   "b": 2.5,
+   "sp": 1.6,
+   "rev": false,
+   "tr": "zoomblur",
+   "f": "c_00.00_02.50_1.60.mp4",
+   "s": 3.3,
+   "e": 4.8333
+  },
+  {
+   "kind": "v",
+   "a": 8.0,
+   "b": 9.4,
+   "sp": 1.1,
+   "rev": false,
+   "tr": "whipL",
+   "mv": [
+    {
+     "scale": 1.12
+    },
+    {
+     "scale": 1.0
+    }
+   ],
+   "o": "30% 58%",
+   "f": "c_08.00_09.40_1.10.mp4",
+   "s": 4.8333,
+   "e": 6.0667
+  },
+  {
+   "kind": "v",
+   "a": 9.4,
+   "b": 15.5,
+   "sp": 2.6,
+   "rev": false,
+   "tr": "spin",
+   "f": "c_09.40_15.50_2.60.mp4",
+   "s": 6.0667,
+   "e": 8.3667
+  },
+  {
+   "kind": "v",
+   "a": 15.5,
+   "b": 18.2,
+   "sp": 1.8,
+   "rev": false,
+   "tr": "whipR",
+   "f": "c_15.50_18.20_1.80.mp4",
+   "s": 8.3667,
+   "e": 9.8333
+  },
+  {
+   "kind": "v",
+   "a": 20.6,
+   "b": 21.13,
+   "sp": 1.0,
+   "rev": false,
+   "tr": "zoomblur",
+   "f": "c_20.60_21.13_1.00.mp4",
+   "s": 9.8333,
+   "e": 10.3333
+  },
+  {
+   "kind": "i",
+   "img": "full.jpg",
+   "d": 1.6,
+   "tr": "flash",
+   "mv": [
+    {
+     "scale": 1.0
+    },
+    {
+     "scale": 1.08
+    }
+   ],
+   "o": "45% 55%",
+   "f": "full.jpg",
+   "s": 10.3333,
+   "e": 11.9333
+  },
+  {
+   "kind": "i",
+   "img": "after.jpg",
+   "d": 2.0,
+   "tr": "zoomblur",
+   "mv": [
+    {
+     "scale": 1.08
+    },
+    {
+     "scale": 1.0
+    }
+   ],
+   "o": "45% 55%",
+   "f": "after.jpg",
+   "s": 11.9333,
+   "e": 13.9333
+  }
+ ],
+ "els": [
+  {
+   "k": "hook",
+   "label": "SET AKUARIUM LENGKAP",
+   "lines": [
+    "NAK RUMAH",
+    "NAMPAK *MEWAH*?"
+   ],
+   "s": 0,
+   "e": 1.7,
+   "y": 230
+  },
+  {
+   "k": "cap",
+   "text": "« *REWIND* DARI MULA",
+   "s": 1.75,
+   "e": 3.3,
+   "y": 330,
+   "sfx": "ov"
+  },
+  {
+   "k": "cap",
+   "text": "MULA DENGAN *PASIR*",
+   "s": 3.4499999999999997,
+   "e": 4.8333,
+   "y": 330,
+   "sfx": "ov"
+  },
+  {
+   "k": "cap",
+   "text": "TAMBAH *HIASAN KAPAL*",
+   "s": 4.9333,
+   "e": 6.0667,
+   "y": 330,
+   "sfx": "ov"
+  },
+  {
+   "k": "cap",
+   "text": "ISI AIR *PERLAHAN*",
+   "s": 6.2667,
+   "e": 9.8333,
+   "y": 330,
+   "sfx": "ov"
+  },
+  {
+   "k": "cap",
+   "text": "TERUS JADI *TUMPUAN*",
+   "big": true,
+   "s": 10.4333,
+   "e": 11.9333,
+   "y": 330,
+   "sfx": "ov"
+  },
+  {
+   "k": "cap",
+   "text": "JOM DAPATKAN *SET NI*!",
+   "big": true,
+   "s": 12.033299999999999,
+   "e": 13.9333,
+   "y": 330,
+   "sfx": "ov",
+   "final": true
+  }
+ ]
+}

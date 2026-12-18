@@ -1,0 +1,161 @@
+{
+ "dur": 15.2,
+ "shots": [
+  {
+   "kind": "i",
+   "img": "split.jpg",
+   "d": 2.4,
+   "mv": [
+    {
+     "scale": 1.0
+    },
+    {
+     "scale": 1.04
+    }
+   ],
+   "o": "50% 50%",
+   "f": "split.jpg",
+   "s": 0.0,
+   "e": 2.4
+  },
+  {
+   "kind": "v",
+   "a": 0.0,
+   "b": 4.4,
+   "sp": 1.6,
+   "rev": false,
+   "tr": "zoomblur",
+   "f": "c_00.00_04.40_1.60.mp4",
+   "s": 2.4,
+   "e": 5.1333
+  },
+  {
+   "kind": "v",
+   "a": 8.0,
+   "b": 9.4,
+   "sp": 1.2,
+   "rev": false,
+   "tr": "whipR",
+   "f": "c_08.00_09.40_1.20.mp4",
+   "s": 5.1333,
+   "e": 6.2667
+  },
+  {
+   "kind": "v",
+   "a": 9.4,
+   "b": 15.5,
+   "sp": 1.8,
+   "rev": false,
+   "tr": "whipL",
+   "f": "c_09.40_15.50_1.80.mp4",
+   "s": 6.2667,
+   "e": 9.6333
+  },
+  {
+   "kind": "v",
+   "a": 15.5,
+   "b": 18.2,
+   "sp": 1.6,
+   "rev": false,
+   "tr": "zoomblur",
+   "f": "c_15.50_18.20_1.60.mp4",
+   "s": 9.6333,
+   "e": 11.3
+  },
+  {
+   "kind": "v",
+   "a": 20.6,
+   "b": 21.13,
+   "sp": 1.0,
+   "rev": false,
+   "tr": "spin",
+   "f": "c_20.60_21.13_1.00.mp4",
+   "s": 11.3,
+   "e": 11.8
+  },
+  {
+   "kind": "i",
+   "img": "after.jpg",
+   "d": 3.4,
+   "tr": "flash",
+   "mv": [
+    {
+     "scale": 1.14
+    },
+    {
+     "scale": 1.0
+    }
+   ],
+   "o": "45% 55%",
+   "f": "after.jpg",
+   "s": 11.8,
+   "e": 15.2
+  }
+ ],
+ "els": [
+  {
+   "k": "hook",
+   "label": "SET AKUARIUM LENGKAP",
+   "lines": [
+    "BEZA DIA",
+    "*NAMPAK* TAK?"
+   ],
+   "s": 0,
+   "e": 2.4,
+   "y": 210
+  },
+  {
+   "k": "cap",
+   "text": "SEBELUM",
+   "s": 0.5,
+   "e": 2.4,
+   "y": 470,
+   "nohide": true,
+   "sfx": "ov"
+  },
+  {
+   "k": "cap",
+   "text": "*SELEPAS*",
+   "s": 1.0,
+   "e": 2.4,
+   "y": 1005,
+   "nohide": true,
+   "sfx": "ov"
+  },
+  {
+   "k": "cap",
+   "text": "TENGOK *PROSES* DIA",
+   "s": 2.55,
+   "e": 6.2667,
+   "y": 330,
+   "sfx": "ov"
+  },
+  {
+   "k": "cap",
+   "text": "AIR *JERNIH*, LAMPU *TERANG*",
+   "s": 6.4667,
+   "e": 11.3,
+   "y": 330,
+   "sfx": "ov"
+  },
+  {
+   "k": "cap",
+   "text": "RUANG TERUS *HIDUP*",
+   "big": true,
+   "s": 11.950000000000001,
+   "e": 13.4,
+   "y": 330,
+   "sfx": "ov"
+  },
+  {
+   "k": "cap",
+   "text": "SET LENGKAP, *JOM GRAB*!",
+   "big": true,
+   "s": 13.5,
+   "e": 15.2,
+   "y": 330,
+   "sfx": "ov",
+   "final": true
+  }
+ ]
+}

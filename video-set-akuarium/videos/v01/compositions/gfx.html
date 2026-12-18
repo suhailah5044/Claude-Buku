@@ -1,0 +1,62 @@
+<template>
+<style>
+#gfx{position:absolute;inset:0;font-family:'Montserrat',sans-serif;color:#fff;}
+.clip.slot{position:absolute;left:0;width:1080px;text-align:center;}
+.g{display:inline-block;position:relative;background:rgba(16,15,18,.82);border:3.5px solid #FFC21A;box-shadow:0 12px 34px rgba(0,0,0,.45),0 0 22px rgba(255,194,26,.22);text-shadow:0 2px 8px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.35);}
+.sh{display:none;}
+.hi{color:#FFC21A;font-weight:inherit;text-shadow:0 0 1px #3a2a00,0 1px 1px #3a2a00,0 2px 6px rgba(0,0,0,.75);}
+.cap .g{font-weight:800;font-size:36px;line-height:1.15;padding:12px 28px 14px;border-radius:999px;white-space:nowrap;}
+.cap.big .g{font-size:42px;padding:14px 32px 16px;}
+.hook .g{font-weight:900;line-height:1.06;padding:18px 32px 22px;border-radius:30px;border-width:4px;}
+.hook .ln{display:block;white-space:nowrap;}
+.hook .lab{display:block;font-weight:800;font-size:24px;letter-spacing:.16em;color:#FFC21A;margin-bottom:6px;}
+.hook .sub{display:block;margin-top:8px;font-weight:700;font-size:26px;}
+.card .g{text-align:left;padding:18px 28px 20px;border-radius:28px;max-width:960px;}
+.head{display:flex;align-items:center;gap:14px;}
+.num{width:48px;height:48px;flex:none;border-radius:50%;background:#FFC21A;color:#141414;font-weight:900;font-size:27px;
+  display:flex;align-items:center;justify-content:center;text-shadow:none;}
+.tt{font-weight:900;font-size:40px;line-height:1.05;white-space:nowrap;}
+.sub{display:block;margin-top:10px;font-weight:600;font-size:29px;line-height:1.25;color:rgba(255,255,255,.94);}
+.items{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;max-width:900px;}
+.it{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:29px;padding:2px 6px;white-space:nowrap;}  /* tiada kotak dalam kotak */
+.it i{width:30px;height:30px;border-radius:50%;background:#FFC21A;display:flex;align-items:center;justify-content:center;flex:none;}
+.row .wrap{display:inline-flex;gap:12px;}
+.row .g{font-weight:800;font-size:34px;padding:10px 24px 12px;border-radius:999px;white-space:nowrap;}
+.tag .g{font-weight:800;font-size:30px;padding:9px 24px 11px;border-radius:999px;white-space:nowrap;border-width:2.5px;}
+</style>
+<div id="gfx" data-composition-id="gfx" data-width="1080" data-height="1920" data-layout-allow-overlap>
+<div id="gfx-hook0" class="clip slot hook" data-start="0.0" data-duration="1.9" data-track-index="2" style="top:220px"><div class="g" id="gfx-hook0-in" style="font-size:60px"><span class="sh"></span><span class="lab">SET AKUARIUM LENGKAP</span><span class="ln">DARI <b class="hi">KOSONG</b></span><span class="ln">JADI MACAM NI</span></div></div>
+<div id="gfx-card1" class="clip slot card" data-start="2.0" data-duration="2.067" data-track-index="3" style="top:320px"><div class="g" id="gfx-card1-in"><span class="sh"></span><div class="head"><span class="num">1</span><span class="tt">LETAK PASIR</span></div></div></div>
+<div id="gfx-card2" class="clip slot card" data-start="4.167" data-duration="1.133" data-track-index="3" style="top:320px"><div class="g" id="gfx-card2-in"><span class="sh"></span><div class="head"><span class="num">2</span><span class="tt">SUSUN HIASAN</span></div></div></div>
+<div id="gfx-card3" class="clip slot card" data-start="5.4" data-duration="2.933" data-track-index="3" style="top:320px"><div class="g" id="gfx-card3-in"><span class="sh"></span><div class="head"><span class="num">3</span><span class="tt">ISI AIR</span></div></div></div>
+<div id="gfx-card4" class="clip slot card" data-start="8.433" data-duration="1.734" data-track-index="3" style="top:320px"><div class="g" id="gfx-card4-in"><span class="sh"></span><div class="head"><span class="num">4</span><span class="tt">HIDUPKAN LAMPU</span></div></div></div>
+<div id="gfx-cap5" class="clip slot cap big" data-start="10.317" data-duration="1.55" data-track-index="2" style="top:330px"><div class="g" id="gfx-cap5-in"><span class="sh"></span>SIAP! <b class="hi">CANTIK GILA</b></div></div>
+<div id="gfx-cap6" class="clip slot cap big" data-start="11.967" data-duration="1.8" data-track-index="2" style="top:330px"><div class="g" id="gfx-cap6-in"><span class="sh"></span>JOM SET UP <b class="hi">SENDIRI</b>!</div></div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#gfx-hook0-in",{scale:1},{scale:1.04,duration:.25,ease:"power2.out",yoyo:true,repeat:1},0.35);
+tl.to("#gfx-hook0-in",{opacity:0,y:-16,scale:.94,duration:.24,ease:"power2.in"},1.64);
+tl.fromTo("#gfx-card1-in",{opacity:0,scale:.2,rotation:-8,y:40},{opacity:1,scale:1,rotation:0,y:0,duration:.5,ease:"back.out(3.2)"},2.0);
+tl.fromTo("#gfx-card1 .num",{rotation:-140,scale:.2},{rotation:0,scale:1,duration:.5,ease:"back.out(2.2)"},2.08);
+tl.fromTo("#gfx-card1 .tt",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:.45,ease:"power3.out"},2.15);
+tl.to("#gfx-card1-in",{opacity:0,y:-16,scale:.94,duration:.24,ease:"power2.in"},3.807);
+tl.fromTo("#gfx-card2-in",{opacity:0,scale:.2,rotation:-8,y:40},{opacity:1,scale:1,rotation:0,y:0,duration:.5,ease:"back.out(3.2)"},4.167);
+tl.fromTo("#gfx-card2 .num",{rotation:-140,scale:.2},{rotation:0,scale:1,duration:.5,ease:"back.out(2.2)"},4.247);
+tl.fromTo("#gfx-card2 .tt",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:.45,ease:"power3.out"},4.317);
+tl.to("#gfx-card2-in",{opacity:0,y:-16,scale:.94,duration:.24,ease:"power2.in"},5.04);
+tl.fromTo("#gfx-card3-in",{opacity:0,scale:.2,rotation:-8,y:40},{opacity:1,scale:1,rotation:0,y:0,duration:.5,ease:"back.out(3.2)"},5.4);
+tl.fromTo("#gfx-card3 .num",{rotation:-140,scale:.2},{rotation:0,scale:1,duration:.5,ease:"back.out(2.2)"},5.48);
+tl.fromTo("#gfx-card3 .tt",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:.45,ease:"power3.out"},5.55);
+tl.to("#gfx-card3-in",{opacity:0,y:-16,scale:.94,duration:.24,ease:"power2.in"},8.073);
+tl.fromTo("#gfx-card4-in",{opacity:0,scale:.2,rotation:-8,y:40},{opacity:1,scale:1,rotation:0,y:0,duration:.5,ease:"back.out(3.2)"},8.433);
+tl.fromTo("#gfx-card4 .num",{rotation:-140,scale:.2},{rotation:0,scale:1,duration:.5,ease:"back.out(2.2)"},8.513);
+tl.fromTo("#gfx-card4 .tt",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:.45,ease:"power3.out"},8.583);
+tl.to("#gfx-card4-in",{opacity:0,y:-16,scale:.94,duration:.24,ease:"power2.in"},9.907);
+tl.fromTo("#gfx-cap5-in",{opacity:0,scale:.2,rotation:-8,y:40},{opacity:1,scale:1,rotation:0,y:0,duration:.5,ease:"back.out(3.2)"},10.317);
+tl.to("#gfx-cap5-in",{opacity:0,y:-16,scale:.94,duration:.24,ease:"power2.in"},11.607);
+tl.fromTo("#gfx-cap6-in",{opacity:0,scale:.2,rotation:-8,y:40},{opacity:1,scale:1,rotation:0,y:0,duration:.5,ease:"back.out(3.2)"},11.967);
+window.__timelines["gfx"] = tl;
+</script>
+</template>
