@@ -13,7 +13,7 @@
      "scale": 1.1
     }
    ],
-   "o": "45% 55%",
+   "o": "45% 88%",
    "f": "after.jpg",
    "s": 0.0,
    "e": 1.7
@@ -36,6 +36,15 @@
    "sp": 1.6,
    "rev": false,
    "tr": "zoomblur",
+   "mv": [
+    {
+     "scale": 1.15
+    },
+    {
+     "scale": 1.05
+    }
+   ],
+   "o": "45% 92%",
    "f": "c_00.00_02.50_1.60.mp4",
    "s": 3.3,
    "e": 4.8333
@@ -55,7 +64,7 @@
      "scale": 1.0
     }
    ],
-   "o": "30% 58%",
+   "o": "45% 57%",
    "f": "c_08.00_09.40_1.10.mp4",
    "s": 4.8333,
    "e": 6.0667
@@ -100,13 +109,13 @@
    "tr": "flash",
    "mv": [
     {
-     "scale": 1.0
+     "scale": 1.05
     },
     {
-     "scale": 1.08
+     "scale": 1.2
     }
    ],
-   "o": "45% 55%",
+   "o": "45% 88%",
    "f": "full.jpg",
    "s": 10.3333,
    "e": 11.9333
@@ -124,7 +133,7 @@
      "scale": 1.0
     }
    ],
-   "o": "45% 55%",
+   "o": "45% 88%",
    "f": "after.jpg",
    "s": 11.9333,
    "e": 13.9333
@@ -133,10 +142,10 @@
  "els": [
   {
    "k": "hook",
-   "label": "SET AKUARIUM LENGKAP",
+   "label": "SOLID WOOD CABINET",
    "lines": [
-    "NAK RUMAH",
-    "NAMPAK *MEWAH*?"
+    "KABINET AKUARIUM",
+    "YANG *NAMPAK MEWAH*"
    ],
    "s": 0,
    "e": 1.7,
@@ -152,7 +161,7 @@
   },
   {
    "k": "cap",
-   "text": "MULA DENGAN *PASIR*",
+   "text": "KABINET *KAYU SOLID*",
    "s": 3.4499999999999997,
    "e": 4.8333,
    "y": 330,
@@ -160,7 +169,7 @@
   },
   {
    "k": "cap",
-   "text": "TAMBAH *HIASAN KAPAL*",
+   "text": "TANGKI BESAR? *NO HAL*",
    "s": 4.9333,
    "e": 6.0667,
    "y": 330,
@@ -168,7 +177,7 @@
   },
   {
    "k": "cap",
-   "text": "ISI AIR *PERLAHAN*",
+   "text": "ISI AIR, *TETAP KUKUH*",
    "s": 6.2667,
    "e": 9.8333,
    "y": 330,
@@ -176,7 +185,7 @@
   },
   {
    "k": "cap",
-   "text": "TERUS JADI *TUMPUAN*",
+   "text": "ADA RUANG *STORAGE*",
    "big": true,
    "s": 10.4333,
    "e": 11.9333,
@@ -185,7 +194,7 @@
   },
   {
    "k": "cap",
-   "text": "JOM DAPATKAN *SET NI*!",
+   "text": "JOM DAPATKAN *KABINET NI*!",
    "big": true,
    "s": 12.033299999999999,
    "e": 13.9333,

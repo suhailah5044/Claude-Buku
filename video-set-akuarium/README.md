@@ -4,13 +4,16 @@ Sumber: `Aquarium.mp4` (Google Drive, footage pembekal) — 21 s, 720×1280, tim
 Output: 9:16, 1080×1920, 30 fps, 14–19 s. Audio asal dibuang → **SFX sahaja** (muzik boleh tambah dalam Shopee).
 Gaya Kuning kecil (kotak gelap + border kuning mustard). Warna footage asal tak diubah (scale lanczos sahaja).
 
-| Video | Konsep | Hook | Penutup |
-| --- | --- | --- | --- |
-| v01 | Before→After + langkah 1–4 | DARI KOSONG JADI MACAM NI | JOM SET UP SENDIRI! |
-| v02 | Timer 00:00→00:15, main 1× | 15 SAAT SET UP PENUH | NAK SET MACAM NI? |
-| v03 | Rewind dari hasil ke mula | NAK RUMAH NAMPAK MEWAH? | JOM DAPATKAN SET NI! |
-| v04 | Detail + senarai isi set (Tangki/Pasir/Hiasan/Lampu) | TERUS CANTIK MACAM KEDAI | JOM UPGRADE RUMAH! |
-| v05 | Split sebelum/selepas | BEZA DIA NAMPAK TAK? | SET LENGKAP, JOM GRAB! |
+**Produk: Kabinet Akuarium** (Solid Wood Aquarium Cabinet, Heavy Duty Fish Tank Stand, Storage, Tempered Glass).
+Font lain setiap video (`FONTS` dalam `pipeline/build.py`, semua font terbina HyperFrames).
+
+| Video | Konsep | Font (hook / caption) | Hook | Penutup |
+| --- | --- | --- | --- | --- |
+| v01 | Before→After + 4 sebab | League Gothic / Montserrat | TANGKI BESAR? KABINET NI TAHAN | JOM UPGRADE KABINET! |
+| v02 | Timer 00:00→00:15, main 1× | Archivo Black / Poppins | 15 SAAT TENGOK DIA TAHAN | NAK KABINET MACAM NI? |
+| v03 | Rewind | Playfair Display italik / Outfit | KABINET AKUARIUM YANG NAMPAK MEWAH | JOM DAPATKAN KABINET NI! |
+| v04 | Detail + "Kenapa kabinet ni?" | Oswald / Nunito | KABINET KAYU SOLID UNTUK AKUARIUM | JOM UPGRADE SEKARANG! |
+| v05 | Split kiri/kanan sebelum/selepas | Poppins / Oswald | KOSONG ATAU PENUH, TETAP KUKUH | HEAVY DUTY, JOM GRAB! |
 
 ## Pipeline
 ```bash

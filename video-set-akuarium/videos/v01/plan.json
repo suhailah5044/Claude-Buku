@@ -13,7 +13,7 @@
      "scale": 1.0
     }
    ],
-   "o": "45% 55%",
+   "o": "45% 88%",
    "f": "after.jpg",
    "s": 0.0,
    "e": 1.9
@@ -25,6 +25,15 @@
    "sp": 1.0,
    "rev": false,
    "tr": "zoomblur",
+   "mv": [
+    {
+     "scale": 1.12
+    },
+    {
+     "scale": 1.2
+    }
+   ],
+   "o": "45% 92%",
    "f": "c_00.00_01.40_1.00.mp4",
    "s": 1.9,
    "e": 3.2667
@@ -52,10 +61,10 @@
      "scale": 1.0
     },
     {
-     "scale": 1.12
+     "scale": 1.1
     }
    ],
-   "o": "45% 57%",
+   "o": "45% 88%",
    "f": "c_08.00_09.40_1.10.mp4",
    "s": 4.0667,
    "e": 5.3
@@ -78,6 +87,15 @@
    "sp": 2.0,
    "rev": false,
    "tr": "spin",
+   "mv": [
+    {
+     "scale": 1.0
+    },
+    {
+     "scale": 1.12
+    }
+   ],
+   "o": "45% 88%",
    "f": "c_15.50_18.20_2.00.mp4",
    "s": 8.3333,
    "e": 9.6667
@@ -103,10 +121,10 @@
      "scale": 1.0
     },
     {
-     "scale": 1.1
+     "scale": 1.14
     }
    ],
-   "o": "45% 55%",
+   "o": "45% 88%",
    "f": "after.jpg",
    "s": 10.1667,
    "e": 13.7667
@@ -115,10 +133,10 @@
  "els": [
   {
    "k": "hook",
-   "label": "SET AKUARIUM LENGKAP",
+   "label": "KABINET AKUARIUM",
    "lines": [
-    "DARI *KOSONG*",
-    "JADI MACAM NI"
+    "TANGKI BESAR?",
+    "KABINET NI *TAHAN*"
    ],
    "s": 0,
    "e": 1.9,
@@ -128,7 +146,7 @@
   {
    "k": "card",
    "num": "1",
-   "title": "LETAK PASIR",
+   "title": "KAYU SOLID",
    "s": 2.0,
    "e": 4.0667,
    "y": 330
@@ -136,7 +154,7 @@
   {
    "k": "card",
    "num": "2",
-   "title": "SUSUN HIASAN",
+   "title": "HEAVY DUTY",
    "s": 4.1667,
    "e": 5.3,
    "y": 330
@@ -144,7 +162,7 @@
   {
    "k": "card",
    "num": "3",
-   "title": "ISI AIR",
+   "title": "TAMPUNG TANGKI PENUH AIR",
    "s": 5.3999999999999995,
    "e": 8.3333,
    "y": 330
@@ -152,14 +170,14 @@
   {
    "k": "card",
    "num": "4",
-   "title": "HIDUPKAN LAMPU",
+   "title": "KEMAS & MODEN",
    "s": 8.4333,
    "e": 10.1667,
    "y": 330
   },
   {
    "k": "cap",
-   "text": "SIAP! *CANTIK GILA*",
+   "text": "KABINET *KAYU SOLID*",
    "big": true,
    "s": 10.3167,
    "e": 11.8667,
@@ -168,7 +186,7 @@
   },
   {
    "k": "cap",
-   "text": "JOM SET UP *SENDIRI*!",
+   "text": "JOM UPGRADE *KABINET*!",
    "big": true,
    "s": 11.966700000000001,
    "e": 13.7667,

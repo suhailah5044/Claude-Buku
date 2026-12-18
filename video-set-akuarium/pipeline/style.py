@@ -46,6 +46,8 @@ CSS = f"""
 CHECK = ('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#141414" stroke-width="3" '
          'stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>')
 
+FONT_CSS = ""     # diisi oleh build.py: font paparan (hook/tajuk) + font caption, lain setiap video
+HOOK_K = 1.0      # faktor saiz hook (font condensed boleh lebih besar)
 SH = '<span class="sh"></span>'
 ANIM = "pop"   # animasi masuk (peraturan #14: lain setiap video)
 ENTRY = {   # animasi masuk caption - POWER (pengguna: "animation tu nak power")
@@ -76,13 +78,13 @@ def build_gfx(els, sid="gfx", t0=0.0, dur=20.0, broll=(), y0=200):
         SLOTS.append((i, st, en))
         if el.get("nohide"): NOHIDE.add(i)
         if k == "cap":
-            body.append(f'<div id="{i}" class="clip slot cap{" big" if el.get("big") else ""}" data-start="{st}" data-duration="{d}" data-track-index="2" style="top:{y}px">'
+            body.append(f'<div id="{i}" class="clip slot cap{" big" if el.get("big") else ""}" data-start="{st}" data-duration="{d}" data-track-index="2" style="top:{y}px;left:{el.get("x", 540) - 540}px">'
                         f'<div class="g" id="{i}-in">{SH}{rich(el["text"])}</div></div>')
             pop_in(f"#{i}-in", st, js, sfx, sound=el.get("sfx"))
         elif k == "hook":
             longest = max(len(l) for l in el["lines"])
             longest = max(len(l.replace("*", "")) for l in el["lines"])
-            fs = min(60, int(820 / (longest * 0.70)))
+            fs = int(min(60, int(820 / (longest * 0.70))) * HOOK_K)
             lines = "".join(f'<span class="ln">{rich(l)}</span>' for l in el["lines"])
             lab = f'<span class="lab">{html.escape(el["label"])}</span>' if el.get("label") else ""
             sub = f'<span class="sub">{html.escape(el["sub"])}</span>' if el.get("sub") else ""
@@ -134,7 +136,7 @@ def build_gfx(els, sid="gfx", t0=0.0, dur=20.0, broll=(), y0=200):
                        f'tl.to("#{el_id}",{{opacity:1,duration:.25,ease:"power2.out"}},{round(be-.3,3)});']
     sfx = sorted(e for e in sfx if 0 <= e[0] < dur)
     doc = f"""<template>
-<style>{CSS}</style>
+<style>{CSS}{FONT_CSS}</style>
 <div id="gfx" data-composition-id="{sid}" data-width="{W}" data-height="{H}" data-layout-allow-overlap>
 {chr(10).join(body)}
 </div>

@@ -25,6 +25,15 @@
    "sp": 1.6,
    "rev": false,
    "tr": "zoomblur",
+   "mv": [
+    {
+     "scale": 1.1
+    },
+    {
+     "scale": 1.0
+    }
+   ],
+   "o": "45% 92%",
    "f": "c_00.00_04.40_1.60.mp4",
    "s": 2.4,
    "e": 5.1333
@@ -58,6 +67,15 @@
    "sp": 1.6,
    "rev": false,
    "tr": "zoomblur",
+   "mv": [
+    {
+     "scale": 1.0
+    },
+    {
+     "scale": 1.12
+    }
+   ],
+   "o": "45% 88%",
    "f": "c_15.50_18.20_1.60.mp4",
    "s": 9.6333,
    "e": 11.3
@@ -86,7 +104,7 @@
      "scale": 1.0
     }
    ],
-   "o": "45% 55%",
+   "o": "45% 88%",
    "f": "after.jpg",
    "s": 11.8,
    "e": 15.2
@@ -95,21 +113,22 @@
  "els": [
   {
    "k": "hook",
-   "label": "SET AKUARIUM LENGKAP",
+   "label": "KABINET AKUARIUM",
    "lines": [
-    "BEZA DIA",
-    "*NAMPAK* TAK?"
+    "KOSONG ATAU PENUH,",
+    "*TETAP KUKUH*"
    ],
    "s": 0,
    "e": 2.4,
-   "y": 210
+   "y": 200
   },
   {
    "k": "cap",
    "text": "SEBELUM",
    "s": 0.5,
    "e": 2.4,
-   "y": 470,
+   "y": 590,
+   "x": 270,
    "nohide": true,
    "sfx": "ov"
   },
@@ -118,7 +137,8 @@
    "text": "*SELEPAS*",
    "s": 1.0,
    "e": 2.4,
-   "y": 1005,
+   "y": 590,
+   "x": 810,
    "nohide": true,
    "sfx": "ov"
   },
@@ -132,7 +152,7 @@
   },
   {
    "k": "cap",
-   "text": "AIR *JERNIH*, LAMPU *TERANG*",
+   "text": "TAMPUNG *TANGKI PENUH AIR*",
    "s": 6.4667,
    "e": 11.3,
    "y": 330,
@@ -140,7 +160,7 @@
   },
   {
    "k": "cap",
-   "text": "RUANG TERUS *HIDUP*",
+   "text": "KABINET *KAYU SOLID*",
    "big": true,
    "s": 11.950000000000001,
    "e": 13.4,
@@ -149,7 +169,7 @@
   },
   {
    "k": "cap",
-   "text": "SET LENGKAP, *JOM GRAB*!",
+   "text": "HEAVY DUTY, *JOM GRAB*!",
    "big": true,
    "s": 13.5,
    "e": 15.2,

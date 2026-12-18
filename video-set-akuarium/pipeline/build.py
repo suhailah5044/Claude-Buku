@@ -39,15 +39,15 @@ def still(t, name):
     return name
 
 def split_img():
-    """Dua panel 900x517 (atas = sebelum, bawah = selepas) atas latar 'after' kabur gelap.
-    Ruang y 150-440 kosong untuk hook; label SEBELUM/SELEPAS atas bingkai panel."""
+    """Kiri = sebelum, kanan = selepas: tangki + KABINET penuh (produk = kabinet). Panel 520x768 atas latar kabur gelap.
+    Ruang y 150-500 untuk hook; label SEBELUM/SELEPAS atas panel."""
     p = f"{A}/split.jpg"
     if not os.path.exists(p):
         bef, aft = f"{A}/before.jpg", f"{A}/after.jpg"
         fc = ("[1]boxblur=40:3,eq=brightness=-0.28[bg];"
-              "[0]crop=1080:620:0:740,scale=900:517:flags=lanczos,pad=912:529:6:6:color=0xFFC21A[a];"
-              "[1]crop=1080:620:0:720,scale=900:517:flags=lanczos,pad=912:529:6:6:color=0xFFC21A[b];"
-              "[bg][a]overlay=84:444[t];[t][b]overlay=84:979")
+              "[0]crop=840:1240:30:680,scale=520:768:flags=lanczos,pad=532:780:6:6:color=0xFFC21A[a];"
+              "[1]crop=840:1240:20:680,scale=520:768:flags=lanczos,pad=532:780:6:6:color=0xFFC21A[b];"
+              "[bg][a]overlay=4:560[t];[t][b]overlay=544:560")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", bef, "-i", aft, "-filter_complex", fc, "-q:v", "1", p], check=True)
     return "split.jpg"
 
@@ -62,106 +62,125 @@ def I(img, d, **kw):
     return dict(kind="i", img=img, d=d, **kw)
 
 # Pusat tangki/kapal dalam bingkai 1080x1920 (transform-origin untuk zoom)
-O_TANK = "45% 55%"; O_SHIP = "45% 57%"; O_SHIP_A = "38% 58%"   # kapal dalam still siap / klip kering
+O_TANK = "45% 55%"; O_CAB = "45% 88%"; O_CAB0 = "45% 92%"; O_SHIP = "45% 57%"; O_SHIP_A = "38% 58%"   # kapal dalam still siap / klip kering
+
+# Produk = KABINET AKUARIUM (Solid Wood Aquarium Cabinet, Heavy Duty Fish Tank Stand, Storage, Tempered Glass).
+# Font lain setiap video (pengguna: "pelbagaikan font"): (font paparan hook/tajuk/caption besar, font caption kecil, faktor saiz hook)
+FONTS = {
+    "v01": ("League Gothic", "Montserrat", 1.45),
+    "v02": ("Archivo Black", "Poppins", 0.95),
+    "v03": ("Playfair Display", "Outfit", 1.0),
+    "v04": ("Oswald", "Nunito", 1.2),
+    "v05": ("Poppins", "Oswald", 1.0),
+}
+def font_css(disp, body):
+    up = "" if disp != "Playfair Display" else "font-style:italic;"
+    return (f"#gfx{{font-family:'{body}',sans-serif;}}"
+            f".hook .ln,.cap.big .g,.tt,#timer{{font-family:'{disp}',sans-serif;{up}letter-spacing:.01em;}}"
+            + (".hook .ln,.cap.big .g,.tt{font-weight:400;letter-spacing:.03em;}" if disp == "League Gothic" else "")
+            + (".hook .ln,.cap.big .g,.tt{font-weight:400;}" if disp == "Archivo Black" else "")
+            + (".hook .ln,.cap.big .g,.tt{font-weight:700;letter-spacing:.02em;}" if disp == "Oswald" else "")
+            + (".cap .g{font-weight:600;letter-spacing:.02em;}" if body == "Oswald" else "")
+            + (".cap.big .g{font-size:52px;}.tt{font-size:52px;}" if disp == "League Gothic" else ""))
 
 def VIDEOS():
-    bef = still(3.2, "before.jpg"); aft = still(21.0, "after.jpg"); shp = still(8.6, "ship.jpg"); full = still(17.2, "full.jpg")
+    bef = still(3.2, "before.jpg"); aft = still(21.0, "after.jpg"); full = still(17.2, "full.jpg")
     spl = split_img()
     return {
-    # ---------------- v01: Before -> After + 4 langkah ----------------
+    # ---------------- v01: Before -> After + 4 sebab ----------------
     "v01": dict(anim="pop", shots=[
-        I(aft, 1.9, mv=({"scale": 1.16}, {"scale": 1.0}), o=O_TANK),
-        V("empty", 1.0, tr="zoomblur"),
+        I(aft, 1.9, mv=({"scale": 1.16}, {"scale": 1.0}), o=O_CAB),
+        V("empty", 1.0, tr="zoomblur", mv=({"scale": 1.12}, {"scale": 1.2}), o=O_CAB0),
         V("pour", 1.3, tr="whipL"),
-        V("ship", 1.1, tr="whipR", mv=({"scale": 1.0}, {"scale": 1.12}), o=O_SHIP),
+        V("ship", 1.1, tr="whipR", mv=({"scale": 1.0}, {"scale": 1.1}), o=O_CAB),
         V("fill", 2.0, tr="zoomblur"),
-        V("full", 2.0, tr="spin"),
+        V("full", 2.0, tr="spin", mv=({"scale": 1.0}, {"scale": 1.12}), o=O_CAB),
         V("end", 1.0, tr="zoomblur"),
-        I(aft, 3.6, tr="flash", mv=({"scale": 1.0}, {"scale": 1.1}), o=O_TANK),
+        I(aft, 3.6, tr="flash", mv=({"scale": 1.0}, {"scale": 1.14}), o=O_CAB),
     ], els=lambda T: [
-        dict(k="hook", label="SET AKUARIUM LENGKAP", lines=["DARI *KOSONG*", "JADI MACAM NI"], s=0, e=T[1], y=230, sfx="ov"),
-        dict(k="card", num="1", title="LETAK PASIR", s=T[1] + .1, e=T[3], y=330),
-        dict(k="card", num="2", title="SUSUN HIASAN", s=T[3] + .1, e=T[4], y=330),
-        dict(k="card", num="3", title="ISI AIR", s=T[4] + .1, e=T[5], y=330),
-        dict(k="card", num="4", title="HIDUPKAN LAMPU", s=T[5] + .1, e=T[7], y=330),
-        dict(k="cap", text="SIAP! *CANTIK GILA*", big=True, s=T[7] + .15, e=T[7] + 1.7, y=330, sfx="ov"),
-        dict(k="cap", text="JOM SET UP *SENDIRI*!", big=True, s=T[7] + 1.8, e=T[8], y=330, sfx="ov", final=True),
+        dict(k="hook", label="KABINET AKUARIUM", lines=["TANGKI BESAR?", "KABINET NI *TAHAN*"], s=0, e=T[1], y=230, sfx="ov"),
+        dict(k="card", num="1", title="KAYU SOLID", s=T[1] + .1, e=T[3], y=330),
+        dict(k="card", num="2", title="HEAVY DUTY", s=T[3] + .1, e=T[4], y=330),
+        dict(k="card", num="3", title="TAMPUNG TANGKI PENUH AIR", s=T[4] + .1, e=T[5], y=330),
+        dict(k="card", num="4", title="KEMAS & MODEN", s=T[5] + .1, e=T[7], y=330),
+        dict(k="cap", text="KABINET *KAYU SOLID*", big=True, s=T[7] + .15, e=T[7] + 1.7, y=330, sfx="ov"),
+        dict(k="cap", text="JOM UPGRADE *KABINET*!", big=True, s=T[7] + 1.8, e=T[8], y=330, sfx="ov", final=True),
     ], punch=lambda T: [(T[7] + .2, 1.06)]),
 
     # ---------------- v02: Timer - main 1x, 15 saat penuh ----------------
     "v02": dict(anim="slide", timer=True, shots=[
-        I(bef, 1.6, mv=({"scale": 1.0}, {"scale": 1.08}), o=O_TANK),
+        I(bef, 1.6, mv=({"scale": 1.0}, {"scale": 1.08}), o=O_CAB0),
         V("empty", 1.0, tr="flash"), V("pour", 1.0, tr="zoomblur"), V("sand", 1.0, tr="whipL"),
         V("ship", 1.0, tr="whipR"), V("fill", 1.0, tr="zoomblur"), V("full", 1.0, tr="spin"), V("end", 1.0, tr="zoomblur"),
-        I(aft, 2.9, tr="flash", mv=({"scale": 1.12}, {"scale": 1.0}), o=O_TANK),
+        I(aft, 2.9, tr="flash", mv=({"scale": 1.12}, {"scale": 1.0}), o=O_CAB),
     ], els=lambda T: [
-        dict(k="hook", label="TENGOK SAMPAI HABIS", lines=["15 SAAT", "SET UP *PENUH*"], s=0, e=T[1], y=230),
-        dict(k="cap", text="TANGKI + *PASIR*", s=T[1] + .2, e=T[4] - .1, y=430, sfx="ov"),
-        dict(k="cap", text="MASUK *HIASAN*", s=T[4] + .1, e=T[5] - .1, y=430, sfx="ov"),
-        dict(k="cap", text="ISI *AIR*", s=T[5] + .3, e=T[6] - .1, y=430, sfx="ov"),
-        dict(k="cap", text="LAMPU *ON*", s=T[6] + .1, e=T[8], y=430, sfx="ov"),
-        dict(k="cap", text="HASILNYA *MEWAH*!", big=True, s=T[8] + .15, e=T[8] + 1.5, y=330, sfx="ov"),
-        dict(k="cap", text="NAK SET *MACAM NI*?", big=True, s=T[8] + 1.6, e=T[9], y=330, sfx="ov", final=True),
+        dict(k="hook", label="KABINET HEAVY DUTY", lines=["15 SAAT", "TENGOK DIA *TAHAN*"], s=0, e=T[1], y=230),
+        dict(k="cap", text="KABINET *KAYU SOLID*", s=T[1] + .2, e=T[4] - .1, y=430, sfx="ov"),
+        dict(k="cap", text="TAMPUNG *TANGKI BESAR*", s=T[4] + .1, e=T[5] - .1, y=430, sfx="ov"),
+        dict(k="cap", text="ISI AIR *PENUH*", s=T[5] + .3, e=T[6] - .1, y=430, sfx="ov"),
+        dict(k="cap", text="TETAP *STABIL*", s=T[6] + .1, e=T[8], y=430, sfx="ov"),
+        dict(k="cap", text="KABINET *HEAVY DUTY*!", big=True, s=T[8] + .15, e=T[8] + 1.5, y=330, sfx="ov"),
+        dict(k="cap", text="NAK KABINET *MACAM NI*?", big=True, s=T[8] + 1.6, e=T[9], y=330, sfx="ov", final=True),
     ], punch=lambda T: [(T[8] + .2, 1.07)]),
 
     # ---------------- v03: Rewind ----------------
     "v03": dict(anim="drop", shots=[
-        I(aft, 1.7, mv=({"scale": 1.0}, {"scale": 1.1}), o=O_TANK),
+        I(aft, 1.7, mv=({"scale": 1.0}, {"scale": 1.1}), o=O_CAB),
         V(None, 13.0, rev=True, a=0.0, b=21.13, tr="flash"),
-        V(None, 1.6, a=0.0, b=2.5, tr="zoomblur"),
+        V(None, 1.6, a=0.0, b=2.5, tr="zoomblur", mv=({"scale": 1.15}, {"scale": 1.05}), o=O_CAB0),
         V("ship", 1.1, tr="whipL", mv=({"scale": 1.12}, {"scale": 1.0}), o=O_SHIP),
         V("fill", 2.6, tr="spin"),
         V("full", 1.8, tr="whipR"),
         V("end", 1.0, tr="zoomblur"),
-        I(full, 1.6, tr="flash", mv=({"scale": 1.0}, {"scale": 1.08}), o=O_TANK),
-        I(aft, 2.0, tr="zoomblur", mv=({"scale": 1.08}, {"scale": 1.0}), o=O_TANK),
+        I(full, 1.6, tr="flash", mv=({"scale": 1.05}, {"scale": 1.2}), o=O_CAB),
+        I(aft, 2.0, tr="zoomblur", mv=({"scale": 1.08}, {"scale": 1.0}), o=O_CAB),
     ], els=lambda T: [
-        dict(k="hook", label="SET AKUARIUM LENGKAP", lines=["NAK RUMAH", "NAMPAK *MEWAH*?"], s=0, e=T[1], y=230),
+        dict(k="hook", label="SOLID WOOD CABINET", lines=["KABINET AKUARIUM", "YANG *NAMPAK MEWAH*"], s=0, e=T[1], y=230),
         dict(k="cap", text="« *REWIND* DARI MULA", s=T[1] + .05, e=T[2], y=330, sfx="ov"),
-        dict(k="cap", text="MULA DENGAN *PASIR*", s=T[2] + .15, e=T[3], y=330, sfx="ov"),
-        dict(k="cap", text="TAMBAH *HIASAN KAPAL*", s=T[3] + .1, e=T[4], y=330, sfx="ov"),
-        dict(k="cap", text="ISI AIR *PERLAHAN*", s=T[4] + .2, e=T[6], y=330, sfx="ov"),
-        dict(k="cap", text="TERUS JADI *TUMPUAN*", big=True, s=T[7] + .1, e=T[8], y=330, sfx="ov"),
-        dict(k="cap", text="JOM DAPATKAN *SET NI*!", big=True, s=T[8] + .1, e=T[9], y=330, sfx="ov", final=True),
+        dict(k="cap", text="KABINET *KAYU SOLID*", s=T[2] + .15, e=T[3], y=330, sfx="ov"),
+        dict(k="cap", text="TANGKI BESAR? *NO HAL*", s=T[3] + .1, e=T[4], y=330, sfx="ov"),
+        dict(k="cap", text="ISI AIR, *TETAP KUKUH*", s=T[4] + .2, e=T[6], y=330, sfx="ov"),
+        dict(k="cap", text="ADA RUANG *STORAGE*", big=True, s=T[7] + .1, e=T[8], y=330, sfx="ov"),
+        dict(k="cap", text="JOM DAPATKAN *KABINET NI*!", big=True, s=T[8] + .1, e=T[9], y=330, sfx="ov", final=True),
     ], punch=lambda T: [(T[7] + .15, 1.06)]),
 
-    # ---------------- v04: Detail + isi set ----------------
+    # ---------------- v04: Detail + kenapa kabinet ni ----------------
     "v04": dict(anim="zoom", shots=[
-        I(aft, 2.0, mv=({"scale": 1.0}, {"scale": 1.3}), o=O_SHIP_A),
-        V("full", 1.5, tr="whipL", mv=({"scale": 1.15}, {"scale": 1.0}), o=O_TANK),
-        V("ship", 1.0, tr="zoomblur", mv=({"scale": 1.25}, {"scale": 1.35}), o=O_SHIP),
-        V(None, 1.0, a=0.0, b=2.5, tr="whipR", mv=({"scale": 1.2}, {"scale": 1.1}), o="50% 62%"),
+        I(aft, 2.0, mv=({"scale": 1.0}, {"scale": 1.25}), o=O_CAB),
+        V("full", 1.5, tr="whipL", mv=({"scale": 1.15}, {"scale": 1.0}), o=O_CAB),
+        V("ship", 1.0, tr="zoomblur", mv=({"scale": 1.1}, {"scale": 1.2}), o=O_CAB),
+        V(None, 1.0, a=0.0, b=2.5, tr="whipR", mv=({"scale": 1.2}, {"scale": 1.1}), o=O_CAB0),
         V("fill", 3.0, tr="spin"),
         V("end", 1.0, tr="zoomblur"),
-        I(aft, 4.2, tr="flash", mv=({"scale": 1.0}, {"scale": 1.1}), o=O_TANK),
+        I(aft, 4.2, tr="flash", mv=({"scale": 1.0}, {"scale": 1.12}), o=O_CAB),
     ], els=lambda T: [
-        dict(k="hook", label="SET AKUARIUM LENGKAP", lines=["TERUS *CANTIK*", "MACAM KEDAI"], s=0, e=T[1], y=230),
-        dict(k="cap", text="LAMPU *TERANG*", s=T[1] + .15, e=T[2], y=330, sfx="ov"),
-        dict(k="cap", text="HIASAN *KAPAL* SEKALI", s=T[2] + .1, e=T[3], y=330, sfx="ov"),
-        dict(k="cap", text="PASIR *DAH ADA*", s=T[3] + .1, e=T[4], y=330, sfx="ov"),
-        dict(k="cap", text="ISI AIR, *SIAP!*", s=T[4] + .3, e=T[6], y=330, sfx="ov"),
-        dict(k="card", num="✓", title="SEMUA DALAM SET", s=T[6] + .15, e=T[6] + 2.7, y=300,
-             items=[("Tangki", T[6] + .6), ("Pasir", T[6] + .9), ("Hiasan", T[6] + 1.2), ("Lampu", T[6] + 1.5)]),
-        dict(k="cap", text="JOM *UPGRADE* RUMAH!", big=True, s=T[6] + 2.8, e=T[7], y=330, sfx="ov", final=True),
+        dict(k="hook", label="FISH TANK CABINET", lines=["KABINET *KAYU SOLID*", "UNTUK AKUARIUM"], s=0, e=T[1], y=230),
+        dict(k="cap", text="BINAAN *HEAVY DUTY*", s=T[1] + .15, e=T[2], y=330, sfx="ov"),
+        dict(k="cap", text="TAMPUNG *TANGKI BESAR*", s=T[2] + .1, e=T[3], y=330, sfx="ov"),
+        dict(k="cap", text="PERMUKAAN *KEMAS*", s=T[3] + .1, e=T[4], y=330, sfx="ov"),
+        dict(k="cap", text="ISI AIR, *TETAP STABIL*", s=T[4] + .3, e=T[6], y=330, sfx="ov"),
+        dict(k="card", num="✓", title="KENAPA KABINET NI?", s=T[6] + .15, e=T[6] + 2.7, y=300,
+             items=[("Kayu Solid", T[6] + .6), ("Heavy Duty", T[6] + .9), ("Storage", T[6] + 1.2), ("Kaca Tempered", T[6] + 1.5)]),
+        dict(k="cap", text="JOM *UPGRADE* SEKARANG!", big=True, s=T[6] + 2.8, e=T[7], y=330, sfx="ov", final=True),
     ], punch=lambda T: [(T[6] + .2, 1.05)]),
 
     # ---------------- v05: Split sebelum / selepas ----------------
     "v05": dict(anim="flip", shots=[
         I(spl, 2.4, mv=({"scale": 1.0}, {"scale": 1.04}), o="50% 50%"),
-        V(None, 1.6, a=0.0, b=4.4, tr="zoomblur"),
+        V(None, 1.6, a=0.0, b=4.4, tr="zoomblur", mv=({"scale": 1.1}, {"scale": 1.0}), o=O_CAB0),
         V("ship", 1.2, tr="whipR"),
         V("fill", 1.8, tr="whipL"),
-        V("full", 1.6, tr="zoomblur"),
+        V("full", 1.6, tr="zoomblur", mv=({"scale": 1.0}, {"scale": 1.12}), o=O_CAB),
         V("end", 1.0, tr="spin"),
-        I(aft, 3.4, tr="flash", mv=({"scale": 1.14}, {"scale": 1.0}), o=O_TANK),
+        I(aft, 3.4, tr="flash", mv=({"scale": 1.14}, {"scale": 1.0}), o=O_CAB),
     ], els=lambda T: [
-        dict(k="hook", label="SET AKUARIUM LENGKAP", lines=["BEZA DIA", "*NAMPAK* TAK?"], s=0, e=T[1], y=210),
-        dict(k="cap", text="SEBELUM", s=.5, e=T[1], y=470, nohide=True, sfx="ov"),
-        dict(k="cap", text="*SELEPAS*", s=1.0, e=T[1], y=1005, nohide=True, sfx="ov"),
+        dict(k="hook", label="KABINET AKUARIUM", lines=["KOSONG ATAU PENUH,", "*TETAP KUKUH*"], s=0, e=T[1], y=200),
+        dict(k="cap", text="SEBELUM", s=.5, e=T[1], y=590, x=270, nohide=True, sfx="ov"),
+        dict(k="cap", text="*SELEPAS*", s=1.0, e=T[1], y=590, x=810, nohide=True, sfx="ov"),
         dict(k="cap", text="TENGOK *PROSES* DIA", s=T[1] + .15, e=T[3], y=330, sfx="ov"),
-        dict(k="cap", text="AIR *JERNIH*, LAMPU *TERANG*", s=T[3] + .2, e=T[5], y=330, sfx="ov"),
-        dict(k="cap", text="RUANG TERUS *HIDUP*", big=True, s=T[6] + .15, e=T[6] + 1.6, y=330, sfx="ov"),
-        dict(k="cap", text="SET LENGKAP, *JOM GRAB*!", big=True, s=T[6] + 1.7, e=T[7], y=330, sfx="ov", final=True),
+        dict(k="cap", text="TAMPUNG *TANGKI PENUH AIR*", s=T[3] + .2, e=T[5], y=330, sfx="ov"),
+        dict(k="cap", text="KABINET *KAYU SOLID*", big=True, s=T[6] + .15, e=T[6] + 1.6, y=330, sfx="ov"),
+        dict(k="cap", text="HEAVY DUTY, *JOM GRAB*!", big=True, s=T[6] + 1.7, e=T[7], y=330, sfx="ov", final=True),
     ], punch=lambda T: [(T[6] + .2, 1.06)]),
     }
 
@@ -269,11 +288,14 @@ def build(vid, cfg):
         shutil.copy(f"{PROJ}/{f}", P)
     json.dump({"name": f"set-akuarium-{vid}"}, open(f"{P}/meta.json", "w"))
     S.SOUND_ALL = "ov"; S.ANIM = cfg["anim"]
+    disp, body, k = FONTS[vid]; S.FONT_CSS = font_css(disp, body); S.HOOK_K = k
     doc, sfx = S.build_gfx(els, dur=dur, y0=330)
     doc = doc.replace("<script>\nconst tl", "<script>\nwindow.__timelines = window.__timelines || {};\nconst tl")
     open(f"{P}/compositions/gfx.html", "w").write(doc)
     timer = (T[1], T[8]) if cfg.get("timer") else None
-    open(f"{P}/index.html", "w").write(root_html(dur, shots, cfg["punch"](T), timer))
+    html = root_html(dur, shots, cfg["punch"](T), timer).replace("#timer {{", "#timer {{").replace(
+        "color:#fff; font-weight:900; font-size:38px;", f"color:#fff; font-family:'{disp}',sans-serif; font-weight:{400 if disp in ('Archivo Black','League Gothic') else 900}; font-size:38px;")
+    open(f"{P}/index.html", "w").write(html)
     sfx = sorted(sfx + [[sh["s"], "tr"] for sh in shots[1:]])
     json.dump(sfx, open(f"{P}/sfx.json", "w"))
     json.dump(dict(dur=dur, shots=shots, els=els), open(f"{P}/plan.json", "w"), ensure_ascii=False, indent=1, default=str)
