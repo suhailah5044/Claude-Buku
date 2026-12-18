@@ -119,8 +119,8 @@
    "k": "hook",
    "label": "KABINET HEAVY DUTY",
    "lines": [
-    "15 SAAT",
-    "TENGOK DIA *TAHAN*"
+    "15 SAAT JE",
+    "TENGOK SAMPAI *HABIS*"
    ],
    "s": 0,
    "e": 1.6,
@@ -128,7 +128,7 @@
   },
   {
    "k": "cap",
-   "text": "KABINET *KAYU SOLID*",
+   "text": "KAYU *SOLID* WEH",
    "s": 1.8,
    "e": 5.800000000000001,
    "y": 430,
@@ -136,7 +136,7 @@
   },
   {
    "k": "cap",
-   "text": "TAMPUNG *TANGKI BESAR*",
+   "text": "TANGKI BESAR? *NO HAL*",
    "s": 6.0,
    "e": 7.1667000000000005,
    "y": 430,
@@ -152,7 +152,7 @@
   },
   {
    "k": "cap",
-   "text": "TETAP *STABIL*",
+   "text": "MASIH *STEADY*",
    "s": 13.4333,
    "e": 16.5,
    "y": 430,
@@ -160,7 +160,7 @@
   },
   {
    "k": "cap",
-   "text": "KABINET *HEAVY DUTY*!",
+   "text": "KUAT *GILA*!",
    "big": true,
    "s": 16.65,
    "e": 18.0,
@@ -169,7 +169,7 @@
   },
   {
    "k": "cap",
-   "text": "NAK KABINET *MACAM NI*?",
+   "text": "NAK *SATU* TAK?",
    "big": true,
    "s": 18.1,
    "e": 19.4,

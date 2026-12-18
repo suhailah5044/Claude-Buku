@@ -136,7 +136,7 @@
    "label": "KABINET AKUARIUM",
    "lines": [
     "TANGKI BESAR?",
-    "KABINET NI *TAHAN*"
+    "KABINET NI *STEADY JE*"
    ],
    "s": 0,
    "e": 1.9,
@@ -162,7 +162,7 @@
   {
    "k": "card",
    "num": "3",
-   "title": "TAMPUNG TANGKI PENUH AIR",
+   "title": "ISI AIR PENUH PUN OK",
    "s": 5.3999999999999995,
    "e": 8.3333,
    "y": 330
@@ -170,14 +170,14 @@
   {
    "k": "card",
    "num": "4",
-   "title": "KEMAS & MODEN",
+   "title": "LAWA & KEMAS",
    "s": 8.4333,
    "e": 10.1667,
    "y": 330
   },
   {
    "k": "cap",
-   "text": "KABINET *KAYU SOLID*",
+   "text": "TAK GOYANG *LANGSUNG*",
    "big": true,
    "s": 10.3167,
    "e": 11.8667,
@@ -186,7 +186,7 @@
   },
   {
    "k": "cap",
-   "text": "JOM UPGRADE *KABINET*!",
+   "text": "CONFIRM *WORTH IT*!",
    "big": true,
    "s": 11.966700000000001,
    "e": 13.7667,

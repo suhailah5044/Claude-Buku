@@ -144,8 +144,8 @@
    "k": "hook",
    "label": "SOLID WOOD CABINET",
    "lines": [
-    "KABINET AKUARIUM",
-    "YANG *NAMPAK MEWAH*"
+    "RUMAH TERUS",
+    "NAMPAK *MAHAL*"
    ],
    "s": 0,
    "e": 1.7,
@@ -153,7 +153,7 @@
   },
   {
    "k": "cap",
-   "text": "« *REWIND* DARI MULA",
+   "text": "« *REWIND* JAP",
    "s": 1.75,
    "e": 3.3,
    "y": 330,
@@ -161,7 +161,7 @@
   },
   {
    "k": "cap",
-   "text": "KABINET *KAYU SOLID*",
+   "text": "KAYU *SOLID*, PADU",
    "s": 3.4499999999999997,
    "e": 4.8333,
    "y": 330,
@@ -169,7 +169,7 @@
   },
   {
    "k": "cap",
-   "text": "TANGKI BESAR? *NO HAL*",
+   "text": "TANGKI BESAR? *SETTLE*",
    "s": 4.9333,
    "e": 6.0667,
    "y": 330,
@@ -177,7 +177,7 @@
   },
   {
    "k": "cap",
-   "text": "ISI AIR, *TETAP KUKUH*",
+   "text": "AIR PENUH PUN *TAK GOYANG*",
    "s": 6.2667,
    "e": 9.8333,
    "y": 330,
@@ -185,7 +185,7 @@
   },
   {
    "k": "cap",
-   "text": "ADA RUANG *STORAGE*",
+   "text": "ADA *STORAGE* SEKALI",
    "big": true,
    "s": 10.4333,
    "e": 11.9333,
@@ -194,7 +194,7 @@
   },
   {
    "k": "cap",
-   "text": "JOM DAPATKAN *KABINET NI*!",
+   "text": "CONFIRM *TAK MENYESAL*!",
    "big": true,
    "s": 12.033299999999999,
    "e": 13.9333,

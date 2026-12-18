@@ -125,7 +125,7 @@
    "label": "FISH TANK CABINET",
    "lines": [
     "KABINET *KAYU SOLID*",
-    "UNTUK AKUARIUM"
+    "PADU GILA"
    ],
    "s": 0,
    "e": 2.0,
@@ -133,7 +133,7 @@
   },
   {
    "k": "cap",
-   "text": "BINAAN *HEAVY DUTY*",
+   "text": "*HEAVY DUTY* BETUL",
    "s": 2.15,
    "e": 3.7667,
    "y": 330,
@@ -141,7 +141,7 @@
   },
   {
    "k": "cap",
-   "text": "TAMPUNG *TANGKI BESAR*",
+   "text": "TANGKI BESAR PUN *MUAT*",
    "s": 3.8667000000000002,
    "e": 5.1333,
    "y": 330,
@@ -149,7 +149,7 @@
   },
   {
    "k": "cap",
-   "text": "PERMUKAAN *KEMAS*",
+   "text": "SIMPLE, *KEMAS*",
    "s": 5.2333,
    "e": 7.6,
    "y": 330,
@@ -157,7 +157,7 @@
   },
   {
    "k": "cap",
-   "text": "ISI AIR, *TETAP STABIL*",
+   "text": "ISI AIR PUN *STEADY*",
    "s": 7.8999999999999995,
    "e": 10.1,
    "y": 330,
@@ -166,7 +166,7 @@
   {
    "k": "card",
    "num": "✓",
-   "title": "KENAPA KABINET NI?",
+   "title": "SEBAB APA PILIH NI?",
    "s": 10.25,
    "e": 12.8,
    "y": 300,
@@ -191,7 +191,7 @@
   },
   {
    "k": "cap",
-   "text": "JOM *UPGRADE* SEKARANG!",
+   "text": "RUMAH TERUS *LEVEL UP*!",
    "big": true,
    "s": 12.899999999999999,
    "e": 14.3,

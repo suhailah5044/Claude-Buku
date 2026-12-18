@@ -115,8 +115,8 @@
    "k": "hook",
    "label": "KABINET AKUARIUM",
    "lines": [
-    "KOSONG ATAU PENUH,",
-    "*TETAP KUKUH*"
+    "KOSONG KE PENUH,",
+    "*STEADY JE*"
    ],
    "s": 0,
    "e": 2.4,
@@ -152,7 +152,7 @@
   },
   {
    "k": "cap",
-   "text": "TAMPUNG *TANGKI PENUH AIR*",
+   "text": "AIR PENUH PUN *TAK GOYANG*",
    "s": 6.4667,
    "e": 11.3,
    "y": 330,
@@ -160,7 +160,7 @@
   },
   {
    "k": "cap",
-   "text": "KABINET *KAYU SOLID*",
+   "text": "KAYU *SOLID*, PADU!",
    "big": true,
    "s": 11.950000000000001,
    "e": 13.4,
@@ -169,7 +169,7 @@
   },
   {
    "k": "cap",
-   "text": "HEAVY DUTY, *JOM GRAB*!",
+   "text": "*GRAB* CEPAT!",
    "big": true,
    "s": 13.5,
    "e": 15.2,

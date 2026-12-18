@@ -9,11 +9,11 @@ Font lain setiap video (`FONTS` dalam `pipeline/build.py`, semua font terbina Hy
 
 | Video | Konsep | Font (hook / caption) | Hook | Penutup |
 | --- | --- | --- | --- | --- |
-| v01 | Before→After + 4 sebab | League Gothic / Montserrat | TANGKI BESAR? KABINET NI TAHAN | JOM UPGRADE KABINET! |
-| v02 | Timer 00:00→00:15, main 1× | Archivo Black / Poppins | 15 SAAT TENGOK DIA TAHAN | NAK KABINET MACAM NI? |
-| v03 | Rewind | Playfair Display italik / Outfit | KABINET AKUARIUM YANG NAMPAK MEWAH | JOM DAPATKAN KABINET NI! |
-| v04 | Detail + "Kenapa kabinet ni?" | Oswald / Nunito | KABINET KAYU SOLID UNTUK AKUARIUM | JOM UPGRADE SEKARANG! |
-| v05 | Split kiri/kanan sebelum/selepas | Poppins / Oswald | KOSONG ATAU PENUH, TETAP KUKUH | HEAVY DUTY, JOM GRAB! |
+| v01 | Before→After + 4 sebab | League Gothic / Montserrat | TANGKI BESAR? KABINET NI STEADY JE | CONFIRM WORTH IT! |
+| v02 | Timer 00:00→00:15, main 1× | Archivo Black / Poppins | 15 SAAT JE, TENGOK SAMPAI HABIS | NAK SATU TAK? |
+| v03 | Rewind | Playfair Display italik / Outfit | RUMAH TERUS NAMPAK MAHAL | CONFIRM TAK MENYESAL! |
+| v04 | Detail + "Kenapa kabinet ni?" | Oswald / Nunito | KABINET KAYU SOLID, PADU GILA | RUMAH TERUS LEVEL UP! |
+| v05 | Split kiri/kanan sebelum/selepas | Poppins / Oswald | KOSONG KE PENUH, STEADY JE | GRAB CEPAT! |
 
 ## Pipeline
 ```bash

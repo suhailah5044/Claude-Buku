@@ -98,13 +98,13 @@ def VIDEOS():
         V("end", 1.0, tr="zoomblur"),
         I(aft, 3.6, tr="flash", mv=({"scale": 1.0}, {"scale": 1.14}), o=O_CAB),
     ], els=lambda T: [
-        dict(k="hook", label="KABINET AKUARIUM", lines=["TANGKI BESAR?", "KABINET NI *TAHAN*"], s=0, e=T[1], y=230, sfx="ov"),
+        dict(k="hook", label="KABINET AKUARIUM", lines=["TANGKI BESAR?", "KABINET NI *STEADY JE*"], s=0, e=T[1], y=230, sfx="ov"),
         dict(k="card", num="1", title="KAYU SOLID", s=T[1] + .1, e=T[3], y=330),
         dict(k="card", num="2", title="HEAVY DUTY", s=T[3] + .1, e=T[4], y=330),
-        dict(k="card", num="3", title="TAMPUNG TANGKI PENUH AIR", s=T[4] + .1, e=T[5], y=330),
-        dict(k="card", num="4", title="KEMAS & MODEN", s=T[5] + .1, e=T[7], y=330),
-        dict(k="cap", text="KABINET *KAYU SOLID*", big=True, s=T[7] + .15, e=T[7] + 1.7, y=330, sfx="ov"),
-        dict(k="cap", text="JOM UPGRADE *KABINET*!", big=True, s=T[7] + 1.8, e=T[8], y=330, sfx="ov", final=True),
+        dict(k="card", num="3", title="ISI AIR PENUH PUN OK", s=T[4] + .1, e=T[5], y=330),
+        dict(k="card", num="4", title="LAWA & KEMAS", s=T[5] + .1, e=T[7], y=330),
+        dict(k="cap", text="TAK GOYANG *LANGSUNG*", big=True, s=T[7] + .15, e=T[7] + 1.7, y=330, sfx="ov"),
+        dict(k="cap", text="CONFIRM *WORTH IT*!", big=True, s=T[7] + 1.8, e=T[8], y=330, sfx="ov", final=True),
     ], punch=lambda T: [(T[7] + .2, 1.06)]),
 
     # ---------------- v02: Timer - main 1x, 15 saat penuh ----------------
@@ -114,13 +114,13 @@ def VIDEOS():
         V("ship", 1.0, tr="whipR"), V("fill", 1.0, tr="zoomblur"), V("full", 1.0, tr="spin"), V("end", 1.0, tr="zoomblur"),
         I(aft, 2.9, tr="flash", mv=({"scale": 1.12}, {"scale": 1.0}), o=O_CAB),
     ], els=lambda T: [
-        dict(k="hook", label="KABINET HEAVY DUTY", lines=["15 SAAT", "TENGOK DIA *TAHAN*"], s=0, e=T[1], y=230),
-        dict(k="cap", text="KABINET *KAYU SOLID*", s=T[1] + .2, e=T[4] - .1, y=430, sfx="ov"),
-        dict(k="cap", text="TAMPUNG *TANGKI BESAR*", s=T[4] + .1, e=T[5] - .1, y=430, sfx="ov"),
+        dict(k="hook", label="KABINET HEAVY DUTY", lines=["15 SAAT JE", "TENGOK SAMPAI *HABIS*"], s=0, e=T[1], y=230),
+        dict(k="cap", text="KAYU *SOLID* WEH", s=T[1] + .2, e=T[4] - .1, y=430, sfx="ov"),
+        dict(k="cap", text="TANGKI BESAR? *NO HAL*", s=T[4] + .1, e=T[5] - .1, y=430, sfx="ov"),
         dict(k="cap", text="ISI AIR *PENUH*", s=T[5] + .3, e=T[6] - .1, y=430, sfx="ov"),
-        dict(k="cap", text="TETAP *STABIL*", s=T[6] + .1, e=T[8], y=430, sfx="ov"),
-        dict(k="cap", text="KABINET *HEAVY DUTY*!", big=True, s=T[8] + .15, e=T[8] + 1.5, y=330, sfx="ov"),
-        dict(k="cap", text="NAK KABINET *MACAM NI*?", big=True, s=T[8] + 1.6, e=T[9], y=330, sfx="ov", final=True),
+        dict(k="cap", text="MASIH *STEADY*", s=T[6] + .1, e=T[8], y=430, sfx="ov"),
+        dict(k="cap", text="KUAT *GILA*!", big=True, s=T[8] + .15, e=T[8] + 1.5, y=330, sfx="ov"),
+        dict(k="cap", text="NAK *SATU* TAK?", big=True, s=T[8] + 1.6, e=T[9], y=330, sfx="ov", final=True),
     ], punch=lambda T: [(T[8] + .2, 1.07)]),
 
     # ---------------- v03: Rewind ----------------
@@ -135,13 +135,13 @@ def VIDEOS():
         I(full, 1.6, tr="flash", mv=({"scale": 1.05}, {"scale": 1.2}), o=O_CAB),
         I(aft, 2.0, tr="zoomblur", mv=({"scale": 1.08}, {"scale": 1.0}), o=O_CAB),
     ], els=lambda T: [
-        dict(k="hook", label="SOLID WOOD CABINET", lines=["KABINET AKUARIUM", "YANG *NAMPAK MEWAH*"], s=0, e=T[1], y=230),
-        dict(k="cap", text="« *REWIND* DARI MULA", s=T[1] + .05, e=T[2], y=330, sfx="ov"),
-        dict(k="cap", text="KABINET *KAYU SOLID*", s=T[2] + .15, e=T[3], y=330, sfx="ov"),
-        dict(k="cap", text="TANGKI BESAR? *NO HAL*", s=T[3] + .1, e=T[4], y=330, sfx="ov"),
-        dict(k="cap", text="ISI AIR, *TETAP KUKUH*", s=T[4] + .2, e=T[6], y=330, sfx="ov"),
-        dict(k="cap", text="ADA RUANG *STORAGE*", big=True, s=T[7] + .1, e=T[8], y=330, sfx="ov"),
-        dict(k="cap", text="JOM DAPATKAN *KABINET NI*!", big=True, s=T[8] + .1, e=T[9], y=330, sfx="ov", final=True),
+        dict(k="hook", label="SOLID WOOD CABINET", lines=["RUMAH TERUS", "NAMPAK *MAHAL*"], s=0, e=T[1], y=230),
+        dict(k="cap", text="« *REWIND* JAP", s=T[1] + .05, e=T[2], y=330, sfx="ov"),
+        dict(k="cap", text="KAYU *SOLID*, PADU", s=T[2] + .15, e=T[3], y=330, sfx="ov"),
+        dict(k="cap", text="TANGKI BESAR? *SETTLE*", s=T[3] + .1, e=T[4], y=330, sfx="ov"),
+        dict(k="cap", text="AIR PENUH PUN *TAK GOYANG*", s=T[4] + .2, e=T[6], y=330, sfx="ov"),
+        dict(k="cap", text="ADA *STORAGE* SEKALI", big=True, s=T[7] + .1, e=T[8], y=330, sfx="ov"),
+        dict(k="cap", text="CONFIRM *TAK MENYESAL*!", big=True, s=T[8] + .1, e=T[9], y=330, sfx="ov", final=True),
     ], punch=lambda T: [(T[7] + .15, 1.06)]),
 
     # ---------------- v04: Detail + kenapa kabinet ni ----------------
@@ -154,14 +154,14 @@ def VIDEOS():
         V("end", 1.0, tr="zoomblur"),
         I(aft, 4.2, tr="flash", mv=({"scale": 1.0}, {"scale": 1.12}), o=O_CAB),
     ], els=lambda T: [
-        dict(k="hook", label="FISH TANK CABINET", lines=["KABINET *KAYU SOLID*", "UNTUK AKUARIUM"], s=0, e=T[1], y=230),
-        dict(k="cap", text="BINAAN *HEAVY DUTY*", s=T[1] + .15, e=T[2], y=330, sfx="ov"),
-        dict(k="cap", text="TAMPUNG *TANGKI BESAR*", s=T[2] + .1, e=T[3], y=330, sfx="ov"),
-        dict(k="cap", text="PERMUKAAN *KEMAS*", s=T[3] + .1, e=T[4], y=330, sfx="ov"),
-        dict(k="cap", text="ISI AIR, *TETAP STABIL*", s=T[4] + .3, e=T[6], y=330, sfx="ov"),
-        dict(k="card", num="✓", title="KENAPA KABINET NI?", s=T[6] + .15, e=T[6] + 2.7, y=300,
+        dict(k="hook", label="FISH TANK CABINET", lines=["KABINET *KAYU SOLID*", "PADU GILA"], s=0, e=T[1], y=230),
+        dict(k="cap", text="*HEAVY DUTY* BETUL", s=T[1] + .15, e=T[2], y=330, sfx="ov"),
+        dict(k="cap", text="TANGKI BESAR PUN *MUAT*", s=T[2] + .1, e=T[3], y=330, sfx="ov"),
+        dict(k="cap", text="SIMPLE, *KEMAS*", s=T[3] + .1, e=T[4], y=330, sfx="ov"),
+        dict(k="cap", text="ISI AIR PUN *STEADY*", s=T[4] + .3, e=T[6], y=330, sfx="ov"),
+        dict(k="card", num="✓", title="SEBAB APA PILIH NI?", s=T[6] + .15, e=T[6] + 2.7, y=300,
              items=[("Kayu Solid", T[6] + .6), ("Heavy Duty", T[6] + .9), ("Storage", T[6] + 1.2), ("Kaca Tempered", T[6] + 1.5)]),
-        dict(k="cap", text="JOM *UPGRADE* SEKARANG!", big=True, s=T[6] + 2.8, e=T[7], y=330, sfx="ov", final=True),
+        dict(k="cap", text="RUMAH TERUS *LEVEL UP*!", big=True, s=T[6] + 2.8, e=T[7], y=330, sfx="ov", final=True),
     ], punch=lambda T: [(T[6] + .2, 1.05)]),
 
     # ---------------- v05: Split sebelum / selepas ----------------
@@ -174,13 +174,13 @@ def VIDEOS():
         V("end", 1.0, tr="spin"),
         I(aft, 3.4, tr="flash", mv=({"scale": 1.14}, {"scale": 1.0}), o=O_CAB),
     ], els=lambda T: [
-        dict(k="hook", label="KABINET AKUARIUM", lines=["KOSONG ATAU PENUH,", "*TETAP KUKUH*"], s=0, e=T[1], y=200),
+        dict(k="hook", label="KABINET AKUARIUM", lines=["KOSONG KE PENUH,", "*STEADY JE*"], s=0, e=T[1], y=200),
         dict(k="cap", text="SEBELUM", s=.5, e=T[1], y=590, x=270, nohide=True, sfx="ov"),
         dict(k="cap", text="*SELEPAS*", s=1.0, e=T[1], y=590, x=810, nohide=True, sfx="ov"),
         dict(k="cap", text="TENGOK *PROSES* DIA", s=T[1] + .15, e=T[3], y=330, sfx="ov"),
-        dict(k="cap", text="TAMPUNG *TANGKI PENUH AIR*", s=T[3] + .2, e=T[5], y=330, sfx="ov"),
-        dict(k="cap", text="KABINET *KAYU SOLID*", big=True, s=T[6] + .15, e=T[6] + 1.6, y=330, sfx="ov"),
-        dict(k="cap", text="HEAVY DUTY, *JOM GRAB*!", big=True, s=T[6] + 1.7, e=T[7], y=330, sfx="ov", final=True),
+        dict(k="cap", text="AIR PENUH PUN *TAK GOYANG*", s=T[3] + .2, e=T[5], y=330, sfx="ov"),
+        dict(k="cap", text="KAYU *SOLID*, PADU!", big=True, s=T[6] + .15, e=T[6] + 1.6, y=330, sfx="ov"),
+        dict(k="cap", text="*GRAB* CEPAT!", big=True, s=T[6] + 1.7, e=T[7], y=330, sfx="ov", final=True),
     ], punch=lambda T: [(T[6] + .2, 1.06)]),
     }
 
